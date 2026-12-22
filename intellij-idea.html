@@ -13,6 +13,40 @@
 @media print{header,.sidebar,.backtop,.skip{display:none}.layout{display:block;padding:0}.main{max-width:none;border:0;padding:0;box-shadow:none}.screenshot,.box,table,pre,.note{break-inside:avoid}body{background:white;font-size:11pt}pre{color:#111;background:#f2f4f7;white-space:pre-wrap}}
 .main .return{display:inline-block;font-size:14px;margin-bottom:12px}
 .main img.hero-banner{width:100%;height:auto;max-height:none;aspect-ratio:3/1;object-fit:contain;border-radius:12px;margin:0 0 23px}
+
+/* Adaptación a pantallas pequeñas: sin desplazamiento horizontal de la página. */
+@media screen and (max-width:850px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .layout{width:100%;min-width:0;grid-template-columns:minmax(0,1fr)}
+  .layout>*{min-width:0;max-width:100%}
+  .sidebar details[open] nav{grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))}
+  .main,.main section,.box,.note,.choice,.choice>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .split,.nameflow,.choices{grid-template-columns:minmax(0,1fr)}
+  .choice{grid-template-columns:11px minmax(0,1fr)}
+  .path span{max-width:100%;min-width:0}
+  .main pre,.tablewrap{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .main pre{white-space:pre;overflow-wrap:normal}
+  .main pre code{overflow-wrap:normal}
+  .tablewrap:not(.wide-table) table{min-width:0;width:100%;table-layout:fixed}
+  .tablewrap:not(.wide-table) th:first-child,.tablewrap:not(.wide-table) td:first-child{width:36%;min-width:0}
+  .tablewrap th,.tablewrap td{padding:9px 10px;overflow-wrap:anywhere}
+  .wide-table table{min-width:450px}
+  .main img,.main img.hero-banner{max-width:100%;height:auto}
+  header .brand{min-width:0;white-space:normal;flex:1}
+  header a{max-width:44%;text-align:right;overflow-wrap:anywhere}
+}
+@media screen and (max-width:430px){
+  header{padding:10px 12px;gap:8px}
+  header .brand{font-size:14px;gap:6px}
+  header .mark{width:20px;height:20px}
+  header a{font-size:12px}
+  .layout{padding:16px 12px 40px}
+  .main{padding:23px 15px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  h1{font-size:clamp(28px,8.5vw,34px)}
+  .tablewrap th,.tablewrap td{font-size:13px;padding:8px 7px}
+  .note{padding:12px 13px}
+}
 </style>
 </head>
 <body id="inicio">
@@ -80,7 +114,7 @@
 <div class="box"><div class="tag">Dominio (ejemplo educativo)</div><p><code>iesrafaelalberti.es</code></p><p>Notación web de partida.</p></div><div class="arrow" aria-hidden="true">→</div>
 <div class="box"><div class="tag">Dominio invertido</div><p><code>es.iesrafaelalberti</code></p><p>Convención para identificar una organización.</p></div>
 </div>
-<div class="tablewrap"><table><thead><tr><th>Identificador</th><th>Ejemplo</th><th>Finalidad</th></tr></thead><tbody>
+<div class="tablewrap wide-table"><table><thead><tr><th>Identificador</th><th>Ejemplo</th><th>Finalidad</th></tr></thead><tbody>
 <tr><td>Name</td><td><code>gestion-stock</code></td><td>Nombre elegido para el proyecto. Usa nombres simples, fáciles de leer, sin espacios o tildes si vas a trabajar con scripts o Git.</td></tr>
 <tr><td>Group / GroupId</td><td><code>es.iesrafaelalberti</code></td><td>Identifica el grupo u organización en sistemas de construcción y publicación de artefactos. Suele seguir la notación de dominio invertido. No es una dirección web que el programa tenga que visitar.</td></tr>
 <tr><td>Artifact / ArtifactId</td><td><code>gestion-stock</code></td><td>Identifica el producto o módulo dentro del grupo. En Maven forma parte de sus coordenadas junto con groupId y version. Puede contener guiones; no es un identificador de paquete.</td></tr>

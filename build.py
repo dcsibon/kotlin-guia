@@ -93,6 +93,41 @@ prompt_css=css+r"""
 
 .layout.prompt-layout{display:block;max-width:1070px}.prompt-page .btn{font:inherit;font-weight:650;font-size:14px;cursor:pointer}.prompt-page .prompt-tools{flex-wrap:wrap;margin-top:8px;top:64px}.prompt-page .prompt-content{max-width:80ch}.prompt-page .prompt-intro{font-size:17px;color:var(--muted)}.prompt-page .return{display:inline-block;font-size:14px;margin-bottom:12px}.prompt-page .prompt-tools .btn:hover{color:white}.prompt-page #copy-status{font-size:13px;color:var(--muted)}@media(max-width:680px){.prompt-page .prompt-tools{top:58px}.prompt-page .prompt-tools .btn{font-size:13px}.topbar .actions a:first-child{display:inline}}
 """
+prompt_css+=r"""
+
+/* Adaptación a pantallas pequeñas: acciones legibles y contenido sin desbordamientos. */
+@media screen and (max-width:850px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .layout.prompt-layout{width:100%;min-width:0;padding:16px 12px 40px}
+  .prompt-layout .main,.prompt-page,.prompt-page .prompt-content,.prompt-page .tutor-ide{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .topbar .brand{min-width:0;white-space:normal;flex:1}
+  .topbar .brandmark{flex-shrink:0}
+  .topbar .actions{min-width:0;max-width:44%;text-align:right}
+  .topbar .actions a{white-space:normal;overflow-wrap:anywhere}
+  .prompt-page .return{max-width:100%}
+  .prompt-page textarea{top:0;left:0;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .prompt-page .prompt-tools{min-width:0;max-width:100%;top:64px}
+  .prompt-page .prompt-tools .btn{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center}
+}
+@media screen and (max-width:680px){
+  .prompt-page .prompt-tools{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 0}
+  .prompt-page .prompt-tools .btn{width:100%;padding:10px 8px;line-height:1.35}
+  .prompt-page #copy-status{grid-column:1/-1}
+  .prompt-page #copy-status:empty{display:none}
+}
+@media screen and (max-width:430px){
+  .topbar{padding:10px 12px;gap:8px}
+  .topbar .brand{font-size:15px;gap:8px}
+  .topbar .brandmark{width:22px;height:22px}
+  .main .prompt-page h1{font-size:clamp(28px,8.5vw,34px)}
+  .prompt-page .tutor-ide{padding:14px}
+  .prompt-page .tutor-ide ol{padding-left:19px}
+  .prompt-page blockquote{padding:12px 14px}
+}
+@media screen and (max-width:350px){
+  .prompt-page .prompt-tools{grid-template-columns:minmax(0,1fr)}
+}
+"""
 prompt_js=r"""
 const promptText=document.getElementById("prompt-raw");
 document.getElementById("copy-prompt").addEventListener("click",async()=>{
