@@ -126,7 +126,7 @@ dato = "Hola"   // Error de compilación
 
 | Tipo | Significado |
 |---|---|
-| `Any` | Supertipo de todos los tipos no anulables. |
+| `Any` | Supertipo de todos los tipos no nulables. |
 | `Any?` | Admite cualquier valor, incluido `null`. |
 | `Unit` | Ausencia de un resultado significativo, similar a `void`. |
 | `Nothing` | Representa una ejecución que nunca retorna normalmente. |
@@ -160,9 +160,7 @@ texto.split("a")
 texto[0]
 ```
 
-> **Aclaración 1 — ¿Estos métodos modifican la cadena original?**
->
-> No. Una `String` es inmutable: `uppercase()`, `lowercase()`, `replace()`, `trim()` y `substring()` retornan una cadena con el resultado, sin alterar el contenido de la original. No se garantiza una nueva instancia de memoria en todos los casos (por ejemplo, si el resultado no cambia); lo importante es que no hay modificación in situ. `length` es una propiedad, `contains()` devuelve un booleano, `split()` devuelve una lista y los corchetes permiten acceder a un `Char`.
+Las cadenas de caracteres son **inmutables**. Métodos como `uppercase()`, `lowercase()`, `replace()`, `trim()` y `substring()` devuelven una cadena con el resultado de la operación sin modificar el contenido de la cadena original. No se garantiza una nueva instancia de memoria en todos los casos (por ejemplo, si el resultado no cambia); lo importante es que no hay modificación in situ. `length` es una propiedad, `contains()` devuelve un booleano, `split()` devuelve una lista y los corchetes permiten acceder a un `Char`.
 
 ```kotlin
 val texto = "Programación"
@@ -229,11 +227,9 @@ fun main() {
 
 `const val` se puede declarar a nivel de fichero, en un `object` o en un `companion object`, y debe tener un tipo primitivo o `String` y un valor constante de compilación. No puede tener un getter personalizado.
 
-> **Aclaración 2 — Diferencia entre val y const val**
->
-> Un `val` es una referencia o propiedad de solo lectura (una variable local no se puede reasignar una vez inicializada). Su valor puede obtenerse durante la ejecución, p. ej., mediante una función, entrada por teclado o cálculo con otros valores.
->
-> En cambio, `const val` exige que el valor se pueda conocer al compilar; es una constante auténtica de compilación. El compilador puede incorporar su valor directamente donde se utiliza. No admite llamadas a funciones como inicializador, ni se puede declarar dentro de `main()`.
+La principal diferencia entre `val` y `const val` es el momento en el que debe conocerse su valor. Un `val` es una referencia o propiedad de solo lectura (una variable local no se puede reasignar una vez inicializada) y puede inicializarse durante la ejecución, por ejemplo, mediante una función, entrada por teclado o cálculo con otros valores.
+
+En cambio, `const val` exige un valor conocido en tiempo de compilación. El compilador puede incorporar su valor directamente donde se utiliza. No admite llamadas a funciones como inicializador, ni se puede declarar dentro de `main()`.
 
 ```kotlin
 const val LIMITE = 100
@@ -260,9 +256,11 @@ numeros = mutableListOf(5) // Error
 
 Como buena práctica, se recomienda utilizar `val` por defecto y recurrir a `var` únicamente cuando sea necesario reasignar.
 
-> **Aclaración 3 — ¿Declaramos variables globales?**
->
-> En programación estructurada, como norma didáctica para nuestros programas, evitaremos variables globales y mantendremos el estado en `main()` o en funciones, pasándolo mediante parámetros y devolviendo resultados. Las constantes generales sí pueden estar a nivel de fichero. Kotlin permite propiedades de nivel superior tanto `val` como `var`; no es una prohibición del lenguaje. Pueden tener sentido en otros diseños (por ejemplo, una configuración de solo lectura), pero el estado global mutable tiene dependencias ocultas y dificulta las pruebas. Además, `private` a nivel de fichero limita la visibilidad a ese fichero.
+### Buenas prácticas en programación estructurada
+
+Se recomienda evitar las variables globales y mantener el estado del programa dentro de `main()` o de las funciones, utilizando parámetros y valores de retorno para intercambiar información. Las constantes de uso general se pueden declarar a nivel de fichero.
+
+Kotlin permite propiedades de nivel superior tanto `val` como `var`; no es una prohibición del lenguaje. Pueden tener sentido en otros diseños (por ejemplo, una configuración de solo lectura), pero el estado global mutable tiene dependencias ocultas y dificulta las pruebas. Además, `private` a nivel de fichero limita la visibilidad a ese fichero.
 
 ```kotlin
 private const val STOCK_MINIMO = 3
@@ -298,7 +296,7 @@ var nombre: String? = null
 
 | Operador o sintaxis | Función |
 |---|---|
-| `?` | Declara un tipo anulable. |
+| `?` | Declara un tipo nulable. |
 | `?.` | Acceso seguro. |
 | `?:` | Operador Elvis: valor alternativo. |
 | `!!` | Fuerza el tratamiento como no nulo. |
@@ -323,9 +321,11 @@ if (nombre != null) {
 
 Conviene evitar `!!` siempre que sea posible, ya que puede provocar una excepción `NullPointerException`.
 
-> **Aclaración 4 — Operador de acceso seguro ?. y comprobaciones del IDE**
->
-> La expresión `nombre?.length` es perfectamente válida, incluso sin proporcionar un valor alternativo. Su significado es: si `nombre` no es nulo, accede a su propiedad `length`; si es nulo, no accede a ella y el resultado es `null`. El tipo inferido de `longitud` será `Int?` (entero anulable).
+### Operador de acceso seguro (`?.`)
+
+El operador de acceso seguro permite acceder a las propiedades o métodos de una referencia nulable sin provocar una excepción cuando esta contiene `null`.
+
+La expresión `nombre?.length` devuelve la longitud si `nombre` no es nulo. Si contiene `null`, no se accede a la propiedad y se obtiene `null`. El tipo inferido de `longitud` será `Int?` (entero nulable). No es obligatorio proporcionar un valor alternativo.
 
 ![Flujo del acceso seguro](assets/acceso-seguro.svg)
 
@@ -353,11 +353,11 @@ El compilador comprueba los tipos **antes de ejecutar** el programa; el IDE dete
 |---|:---:|---|
 | `val n = nombre.length` | No | Se intenta acceder sin comprobar si es nulo. |
 | `val n = nombre?.length` | Sí | n es Int?; puede ser null. |
-| `val n: Int? = nombre?.length` | Sí | Se acepta el resultado anulable. |
+| `val n: Int? = nombre?.length` | Sí | Se acepta el resultado nulable. |
 | `val n: Int = nombre?.length` | No | No se puede asignar Int? a Int. |
 | `val n: Int = nombre?.length ?: 0` | Sí | 0 es el valor alternativo si nombre es null. |
 
-Una vez tienes una referencia anulable, Kotlin te obliga a gestionarla si deseas usarla como no anulable:
+Una vez tienes una referencia nulable, Kotlin te obliga a gestionarla si deseas usarla como no nulable:
 
 ```kotlin
 val longitud = nombre?.length
@@ -408,9 +408,11 @@ val entero = 3.99.toInt() // 3
 val texto = 123.toString()
 ```
 
-> **Aclaración 5 — ¿Y una operación aritmética que mezcla Int y Double?**
->
-> Sí, el ejemplo de la pregunta es válido. Hay que separar una asignación de una operación: los operadores aritméticos numéricos están sobrecargados para diferentes combinaciones de tipos y determinan el tipo del resultado. En este caso, la división de un Int por un Double retorna Double. En términos prácticos, se efectúa la operación en coma flotante (en la JVM se convierte el operando entero al tipo adecuado para calcularla), sin cambiar el tipo de la variable original.
+### Conversiones en operaciones aritméticas
+
+Aunque Kotlin no realiza conversiones numéricas implícitas en las asignaciones entre variables de distinto tipo, los operadores aritméticos admiten diferentes combinaciones de tipos numéricos. Están sobrecargados para estas combinaciones y el tipo resultante depende de los operandos y de la operación realizada.
+
+Por ejemplo, la división de un `Int` por un `Double` devuelve un `Double`. En la JVM se convierte el operando entero al tipo adecuado para calcular la operación en coma flotante, sin cambiar el tipo de la variable original.
 
 ```kotlin
 val num = 10
@@ -497,11 +499,11 @@ val edad = readln().toIntOrNull()
 | `println()` | `print()` |
 | `print()` | `print(..., end="")` |
 
-También existe `readlnOrNull()`, que devuelve `null` si se alcanza el final de la entrada.
+Para los programas interactivos de consola utilizaremos habitualmente `readln()`. Lee una línea completa sin incluir su terminador; un Enter sin texto produce una cadena vacía (`""`), no `null`. Si se alcanza el final de la entrada (EOF), `readln()` lanza una excepción mientras que `readlnOrNull()` devuelve `null`. Esta última es útil si procesamos entradas redirigidas o leemos hasta EOF de forma controlada. `toIntOrNull()` tiene un propósito diferente: validar el formato del número.
 
-> **Aclaración 6 — ¿Cuál usaremos para programas de consola?**
->
-> Para nuestros programas interactivos habituales, sí: utilizaremos `readln()` por defecto. Lee una línea completa sin incluir su terminador; un Enter sin texto produce una cadena vacía (`""`), no `null`. Si se alcanza el final de la entrada (EOF), `readln()` lanza una excepción mientras que `readlnOrNull()` devuelve `null`. Esta segunda es útil si procesamos entradas redirigidas o leemos hasta EOF de forma controlada. `toIntOrNull()` tiene un propósito diferente: validar el formato del número.
+**Lectura de caracteres y palabras**
+
+Para obtener caracteres o palabras a partir de una línea de texto:
 
 ```kotlin
 print("Introduce una inicial: ")
@@ -601,9 +603,7 @@ val descuento = estudiante || jubilado
 val bloqueado = !activo
 ```
 
-> **Aclaración 7 — Operador OR**
->
-> Exactamente: el operador de disyunción lógica es `||`, dos barras verticales consecutivas, sin ningún carácter de escape. El problema anterior era el formato de la tabla Markdown, donde una barra vertical separa columnas y puede necesitar escapar su representación en el texto fuente. En Kotlin nunca se escribe con barras invertidas. Tanto `&&` como `||` aplican cortocircuito: evalúan el segundo operando solo cuando es necesario.
+Los operadores `&&` y `||` realizan una evaluación en cortocircuito: el segundo operando solo se evalúa cuando es necesario determinar el resultado de la expresión.
 
 ### 8.4. Asignación
 
@@ -782,9 +782,9 @@ for (i in nombres.indices) {
 }
 ```
 
-> **Aclaración 8 — ¿Existe un for clásico de Java o C?**
->
-> No. Kotlin no incluye la forma de tres partes `for (inicialización; condición; actualización)`. En Java o C podemos escribir `for (int i = 0; i < 10; i++)`. En Kotlin se utiliza un rango/progresión mediante `for (i in 0..<10)`. Si necesitas una condición o actualización arbitraria, utiliza un `while`.
+**Comparación con el bucle `for` de Java y C**
+
+Kotlin no dispone de la estructura clásica de tres partes (inicialización, condición y actualización). En su lugar, utiliza rangos, progresiones y elementos de colecciones. En Java o C podemos escribir `for (int i = 0; i < 10; i++)`. En Kotlin se utiliza un rango/progresión mediante `for (i in 0..<10)`. Si necesitas una condición o actualización arbitraria, utiliza un `while`.
 
 ```java
 for (int i = 0; i < 10; i += 2) {
@@ -806,7 +806,7 @@ while (i < 10) {
 }
 ```
 
-Recorrido con índice y valor:
+**Recorrido con índice y valor: desestructuración**
 
 ```kotlin
 for ((indice, nombre) in nombres.withIndex()) {
@@ -816,9 +816,7 @@ for ((indice, nombre) in nombres.withIndex()) {
 
 `withIndex()` sería el equivalente a `enumerate()` de Python.
 
-> **Aclaración 9 — ¿withIndex() devuelve una tupla?**
->
-> No exactamente. Para una lista, `withIndex()` devuelve un iterable cuyos elementos son objetos `IndexedValue<T>`. Cada objeto tiene las propiedades `index: Int` y `value: T`. Kotlin permite la **desestructuración**: asignar varias partes de un objeto a variables separadas usando paréntesis. En un `for`, la desestructuración se aplica a cada objeto del iterable.
+La función `withIndex()` proporciona un iterable cuyos elementos son objetos `IndexedValue<T>`, que contienen las propiedades `index: Int` y `value: T`. Kotlin permite la **desestructuración**: asignar varias partes de un objeto a variables separadas usando paréntesis. En un `for`, la desestructuración se aplica a cada objeto del iterable.
 
 ```kotlin
 val nombres = listOf("Ana", "Luis", "Pedro")
@@ -897,7 +895,9 @@ repeat(5) { indice ->
 | `continue` | Salta a la siguiente iteración. |
 | `return` | Finaliza una función. |
 
-Kotlin también permite utilizar etiquetas para controlar bucles anidados.
+**Etiquetas en bucles anidados**
+
+Las etiquetas permiten indicar explícitamente sobre qué bucle debe actuar una instrucción `break` o `continue` cuando existen bucles anidados.
 
 ```kotlin
 exterior@ for (i in 1..5) {
@@ -909,9 +909,7 @@ exterior@ for (i in 1..5) {
 }
 ```
 
-> **Aclaración 10 — ¿Qué significa la arroba y es como un GOTO?**
->
-> `exterior@` declara una **etiqueta** asociada al bucle externo. `break@exterior` indica qué bucle queremos finalizar. Sin la etiqueta, `break` solo finalizaría el bucle más interno; con la etiqueta, salen ambos bucles y la ejecución continúa justo después del bucle exterior. No es un GOTO general: no permite saltar a cualquier instrucción ni a una etiqueta arbitraria. Se trata de un salto estructurado, asociado a una expresión etiquetada.
+`exterior@` declara una **etiqueta** asociada al bucle externo. `break@exterior` indica qué bucle queremos finalizar. Sin la etiqueta, `break` solo finalizaría el bucle más interno; con la etiqueta, salen ambos bucles y la ejecución continúa justo después del bucle exterior.
 
 ![Comparación de un break simple y un break etiquetado](assets/etiquetas.svg)
 

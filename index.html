@@ -279,7 +279,7 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb5-1"><a hr
 <tbody>
 <tr class="odd">
 <td><code>Any</code></td>
-<td>Supertipo de todos los tipos no anulables.</td>
+<td>Supertipo de todos los tipos no nulables.</td>
 </tr>
 <tr class="even">
 <td><code>Any?</code></td>
@@ -321,18 +321,16 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb7-1"><a hr
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>texto<span class="op">.</span>trim<span class="op">()</span></span>
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>texto<span class="op">.</span>split<span class="op">(</span><span class="st">&quot;a&quot;</span><span class="op">)</span></span>
 <span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>texto<span class="op">[</span><span class="dv">0</span><span class="op">]</span></span></code></pre></div>
-<blockquote class="clarification"><p><strong>Aclaración 1 — ¿Estos métodos modifican la cadena
-original?</strong></p>
-<p>No. Una <code>String</code> es inmutable: <code>uppercase()</code>,
-<code>lowercase()</code>, <code>replace()</code>, <code>trim()</code> y
-<code>substring()</code> retornan una cadena con el resultado, sin
-alterar el contenido de la original. No se garantiza una nueva instancia
-de memoria en todos los casos (por ejemplo, si el resultado no cambia);
-lo importante es que no hay modificación in situ. <code>length</code> es
+<p>Las cadenas de caracteres son <strong>inmutables</strong>. Métodos
+como <code>uppercase()</code>, <code>lowercase()</code>,
+<code>replace()</code>, <code>trim()</code> y <code>substring()</code>
+devuelven una cadena con el resultado de la operación sin modificar el
+contenido de la cadena original. No se garantiza una nueva instancia de
+memoria en todos los casos (por ejemplo, si el resultado no cambia); lo
+importante es que no hay modificación in situ. <code>length</code> es
 una propiedad, <code>contains()</code> devuelve un booleano,
 <code>split()</code> devuelve una lista y los corchetes permiten acceder
 a un <code>Char</code>.</p>
-</blockquote>
 <div class="sourceCode" id="cb8"><pre
 class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">texto</span> <span class="op">=</span> <span class="st">&quot;Programación&quot;</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">mayusculas</span> <span class="op">=</span> texto<span class="op">.</span>uppercase<span class="op">()</span></span>
@@ -420,17 +418,16 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb12-1"><a h
 <code>object</code> o en un <code>companion object</code>, y debe tener
 un tipo primitivo o <code>String</code> y un valor constante de
 compilación. No puede tener un getter personalizado.</p>
-<blockquote class="clarification"><p><strong>Aclaración 2 — Diferencia entre val y const val</strong></p>
-<p>Un <code>val</code> es una referencia o propiedad de solo lectura
-(una variable local no se puede reasignar una vez inicializada). Su
-valor puede obtenerse durante la ejecución, p. ej., mediante una
-función, entrada por teclado o cálculo con otros valores.</p>
-<p>En cambio, <code>const val</code> exige que el valor se pueda conocer
-al compilar; es una constante auténtica de compilación. El compilador
-puede incorporar su valor directamente donde se utiliza. No admite
-llamadas a funciones como inicializador, ni se puede declarar dentro de
-<code>main()</code>.</p>
-</blockquote>
+<p>La principal diferencia entre <code>val</code> y
+<code>const val</code> es el momento en el que debe conocerse su valor.
+Un <code>val</code> es una referencia o propiedad de solo lectura (una
+variable local no se puede reasignar una vez inicializada) y puede
+inicializarse durante la ejecución, por ejemplo, mediante una función,
+entrada por teclado o cálculo con otros valores.</p>
+<p>En cambio, <code>const val</code> exige un valor conocido en tiempo
+de compilación. El compilador puede incorporar su valor directamente
+donde se utiliza. No admite llamadas a funciones como inicializador, ni
+se puede declarar dentro de <code>main()</code>.</p>
 <div class="sourceCode" id="cb13"><pre
 class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> <span class="kw">val</span> <span class="va">LIMITE</span> <span class="op">=</span> <span class="dv">100</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> <span class="kw">val</span> <span class="va">DOBLE_LIMITE</span> <span class="op">=</span> LIMITE <span class="op">*</span> <span class="dv">2</span></span>
@@ -453,19 +450,20 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb14-1"><a h
 <p>Como buena práctica, se recomienda utilizar <code>val</code> por
 defecto y recurrir a <code>var</code> únicamente cuando sea necesario
 reasignar.</p>
-<blockquote class="clarification"><p><strong>Aclaración 3 — ¿Declaramos variables globales?</strong></p>
-<p>En programación estructurada, como norma didáctica para nuestros
-programas, evitaremos variables globales y mantendremos el estado en
-<code>main()</code> o en funciones, pasándolo mediante parámetros y
-devolviendo resultados. Las constantes generales sí pueden estar a nivel
-de fichero. Kotlin permite propiedades de nivel superior tanto
-<code>val</code> como <code>var</code>; no es una prohibición del
-lenguaje. Pueden tener sentido en otros diseños (por ejemplo, una
-configuración de solo lectura), pero el estado global mutable tiene
-dependencias ocultas y dificulta las pruebas. Además,
-<code>private</code> a nivel de fichero limita la visibilidad a ese
-fichero.</p>
-</blockquote>
+</section>
+<section id="buenas-prácticas-en-programación-estructurada"
+class="level3">
+<h3>Buenas prácticas en programación estructurada</h3>
+<p>Se recomienda evitar las variables globales y mantener el estado del
+programa dentro de <code>main()</code> o de las funciones, utilizando
+parámetros y valores de retorno para intercambiar información. Las
+constantes de uso general se pueden declarar a nivel de fichero.</p>
+<p>Kotlin permite propiedades de nivel superior tanto <code>val</code>
+como <code>var</code>; no es una prohibición del lenguaje. Pueden tener
+sentido en otros diseños (por ejemplo, una configuración de solo
+lectura), pero el estado global mutable tiene dependencias ocultas y
+dificulta las pruebas. Además, <code>private</code> a nivel de fichero
+limita la visibilidad a ese fichero.</p>
 <div class="sourceCode" id="cb15"><pre
 class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">private</span> <span class="kw">const</span> <span class="kw">val</span> <span class="va">STOCK_MINIMO</span> <span class="op">=</span> <span class="dv">3</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -502,7 +500,7 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb17-1"><a h
 <tbody>
 <tr class="odd">
 <td><code>?</code></td>
-<td>Declara un tipo anulable.</td>
+<td>Declara un tipo nulable.</td>
 </tr>
 <tr class="even">
 <td><code>?.</code></td>
@@ -534,15 +532,16 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb19-1"><a h
 <span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Conviene evitar <code>!!</code> siempre que sea posible, ya que puede
 provocar una excepción <code>NullPointerException</code>.</p>
-<blockquote class="clarification"><p><strong>Aclaración 4 — Operador de acceso seguro ?. y comprobaciones
-del IDE</strong></p>
-<p>La expresión <code>nombre?.length</code> es perfectamente válida,
-incluso sin proporcionar un valor alternativo. Su significado es: si
-<code>nombre</code> no es nulo, accede a su propiedad
-<code>length</code>; si es nulo, no accede a ella y el resultado es
-<code>null</code>. El tipo inferido de <code>longitud</code> será
-<code>Int?</code> (entero anulable).</p>
-</blockquote>
+<section id="operador-de-acceso-seguro-" class="level3">
+<h3>Operador de acceso seguro (<code>?.</code>)</h3>
+<p>El operador de acceso seguro permite acceder a las propiedades o
+métodos de una referencia nulable sin provocar una excepción cuando esta
+contiene <code>null</code>.</p>
+<p>La expresión <code>nombre?.length</code> devuelve la longitud si
+<code>nombre</code> no es nulo. Si contiene <code>null</code>, no se
+accede a la propiedad y se obtiene <code>null</code>. El tipo inferido
+de <code>longitud</code> será <code>Int?</code> (entero nulable). No es
+obligatorio proporcionar un valor alternativo.</p>
 <p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgMzA3IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlJlc3VsdGFkbyBJbnQ/IGRlbCBhY2Nlc28gc2VndXJvIHNlZ8O6biBub21icmUgc2VhIG51bG8gbyBubyI+PHRpdGxlPlJlc3VsdGFkbyBJbnQ/IGRlbCBhY2Nlc28gc2VndXJvIHNlZ8O6biBub21icmUgc2VhIG51bG8gbyBubzwvdGl0bGU+PGRlZnM+PG1hcmtlciBpZD0iYXJyb3ciIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIHJlZlg9IjYiIHJlZlk9IjMiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InN0cm9rZVdpZHRoIj48cGF0aCBkPSJNMCAwIEw2IDMgTDAgNiBaIiBmaWxsPSIjNTY2NDc5Ii8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI3MTgiIGhlaWdodD0iMzA1IiByeD0iMTYiIGZpbGw9IiNmOGZhZmMiIHN0cm9rZT0iI2M2ZDJlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cmVjdCB4PSIyMjMiIHk9IjE4IiB3aWR0aD0iMjc0IiBoZWlnaHQ9IjUzIiByeD0iMTAiIGZpbGw9IiNlZmY1ZmYiIHN0cm9rZT0iIzMxNTlhYyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSIzNjAiIHk9IjQwIiBmb250LWZhbWlseT0idWktbW9ub3NwYWNlLENvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+bm9tYnJlPy5sZW5ndGg8L3RleHQ+PHRleHQgeD0iMzYwIiB5PSI1OSIgZm9udC1mYW1pbHk9InVpLW1vbm9zcGFjZSxDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM1NjY0NzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPm5vbWJyZTogU3RyaW5nPzwvdGV4dD48cGF0aCBkPSJNMzYwIDcxIFY5MSBIMTg1IFYxMjAiIHN0cm9rZT0iIzU2NjQ3OSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPjxwYXRoIGQ9Ik0zNjAgOTEgSDUzNSBWMTIwIiBzdHJva2U9IiM1NjY0NzkiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz48cmVjdCB4PSIyMCIgeT0iMTIwIiB3aWR0aD0iMzMwIiBoZWlnaHQ9IjczIiByeD0iMTAiIGZpbGw9IiNlNmY0ZWQiIHN0cm9rZT0iIzIzN2E1OSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSIxODUiIHk9IjE0NSIgZm9udC1mYW1pbHk9InVpLW1vbm9zcGFjZSxDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyMzdhNTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPm5vbWJyZSAhPSBudWxsPC90ZXh0Pjx0ZXh0IHg9IjE4NSIgeT0iMTcyIiBmb250LWZhbWlseT0idWktbW9ub3NwYWNlLENvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QW5hIOKGkiAzPC90ZXh0PjxyZWN0IHg9IjM3MCIgeT0iMTIwIiB3aWR0aD0iMzMwIiBoZWlnaHQ9IjczIiByeD0iMTAiIGZpbGw9IiNmMWVkZmMiIHN0cm9rZT0iIzc0NTNjNSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSI1MzUiIHk9IjE0NSIgZm9udC1mYW1pbHk9InVpLW1vbm9zcGFjZSxDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM3NDUzYzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPm5vbWJyZSA9PSBudWxsPC90ZXh0Pjx0ZXh0IHg9IjUzNSIgeT0iMTcyIiBmb250LWZhbWlseT0idWktbW9ub3NwYWNlLENvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+bnVsbCDihpIgbnVsbDwvdGV4dD48cGF0aCBkPSJNMTg1IDE5MyBWMjEzIEgzNjAgVjIzOSIgc3Ryb2tlPSIjNTY2NDc5IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+PHBhdGggZD0iTTUzNSAxOTMgVjIxMyBIMzYwIFYyMzkiIHN0cm9rZT0iIzU2NjQ3OSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPjxyZWN0IHg9IjIyMCIgeT0iMjM5IiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjUwIiByeD0iMTAiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M2ZDJlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSIzNjAiIHk9IjI3MSIgZm9udC1mYW1pbHk9InVpLW1vbm9zcGFjZSxDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNjMyNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmxvbmdpdHVkOiBJbnQ/PC90ZXh0Pjwvc3ZnPg=="
 alt="Flujo del acceso seguro" /></p>
 <div class="sourceCode" id="cb20"><pre
@@ -583,7 +582,7 @@ escribes.</p>
 <tr class="odd">
 <td><code>val n: Int? = nombre?.length</code></td>
 <td style="text-align: center;">Sí</td>
-<td>Se acepta el resultado anulable.</td>
+<td>Se acepta el resultado nulable.</td>
 </tr>
 <tr class="even">
 <td><code>val n: Int = nombre?.length</code></td>
@@ -597,8 +596,8 @@ escribes.</p>
 </tr>
 </tbody>
 </table>
-<p>Una vez tienes una referencia anulable, Kotlin te obliga a
-gestionarla si deseas usarla como no anulable:</p>
+<p>Una vez tienes una referencia nulable, Kotlin te obliga a gestionarla
+si deseas usarla como no nulable:</p>
 <div class="sourceCode" id="cb22"><pre
 class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">longitud</span> <span class="op">=</span> nombre<span class="op">?.</span>length</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -625,6 +624,7 @@ correcto. <code>!!</code> no resuelve el caso nulo: lo convierte en un
 posible fallo en tiempo de ejecución. El objetivo no es eliminar avisos
 del IDE a cualquier precio, sino decidir qué significa un valor ausente
 en nuestro programa.</p>
+</section>
 </section>
 <section id="capitulo-6" class="level2">
 <h2>6. Conversiones de tipos</h2>
@@ -677,16 +677,17 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb25-1"><a h
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">precio</span> <span class="op">=</span> <span class="st">&quot;19.99&quot;</span><span class="op">.</span>toDouble<span class="op">()</span></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">entero</span> <span class="op">=</span> <span class="fl">3.99</span><span class="op">.</span>toInt<span class="op">()</span> <span class="co">// 3</span></span>
 <span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">texto</span> <span class="op">=</span> <span class="fl">123.</span>toString<span class="op">()</span></span></code></pre></div>
-<blockquote class="clarification"><p><strong>Aclaración 5 — ¿Y una operación aritmética que mezcla Int y
-Double?</strong></p>
-<p>Sí, el ejemplo de la pregunta es válido. Hay que separar una
-asignación de una operación: los operadores aritméticos numéricos están
-sobrecargados para diferentes combinaciones de tipos y determinan el
-tipo del resultado. En este caso, la división de un Int por un Double
-retorna Double. En términos prácticos, se efectúa la operación en coma
-flotante (en la JVM se convierte el operando entero al tipo adecuado
-para calcularla), sin cambiar el tipo de la variable original.</p>
-</blockquote>
+<section id="conversiones-en-operaciones-aritméticas" class="level3">
+<h3>Conversiones en operaciones aritméticas</h3>
+<p>Aunque Kotlin no realiza conversiones numéricas implícitas en las
+asignaciones entre variables de distinto tipo, los operadores
+aritméticos admiten diferentes combinaciones de tipos numéricos. Están
+sobrecargados para estas combinaciones y el tipo resultante depende de
+los operandos y de la operación realizada.</p>
+<p>Por ejemplo, la división de un <code>Int</code> por un
+<code>Double</code> devuelve un <code>Double</code>. En la JVM se
+convierte el operando entero al tipo adecuado para calcular la operación
+en coma flotante, sin cambiar el tipo de la variable original.</p>
 <div class="sourceCode" id="cb26"><pre
 class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">num</span> <span class="op">=</span> <span class="dv">10</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -702,6 +703,7 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb26-1"><a h
 <span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">d</span> <span class="op">=</span> <span class="op">(</span><span class="dv">7</span> <span class="op">/</span> <span class="dv">2</span><span class="op">).</span>toDouble<span class="op">()</span> <span class="co">// 3.0; la división entera ya ocurrió</span></span></code></pre></div>
 <p>El tipo esperado a la izquierda de la asignación no convierte por sí
 solo el resultado de la expresión.</p>
+</section>
 <section id="conversiones-seguras" class="level3">
 <h3>Conversiones seguras</h3>
 <div class="sourceCode" id="cb27"><pre
@@ -797,20 +799,18 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb33-1"><a h
 </tr>
 </tbody>
 </table>
-<p>También existe <code>readlnOrNull()</code>, que devuelve
-<code>null</code> si se alcanza el final de la entrada.</p>
-<blockquote class="clarification"><p><strong>Aclaración 6 — ¿Cuál usaremos para programas de
-consola?</strong></p>
-<p>Para nuestros programas interactivos habituales, sí: utilizaremos
-<code>readln()</code> por defecto. Lee una línea completa sin incluir su
-terminador; un Enter sin texto produce una cadena vacía
-(<code>""</code>), no <code>null</code>. Si se alcanza el final de la
-entrada (EOF), <code>readln()</code> lanza una excepción mientras que
-<code>readlnOrNull()</code> devuelve <code>null</code>. Esta segunda es
+<p>Para los programas interactivos de consola utilizaremos habitualmente
+<code>readln()</code>. Lee una línea completa sin incluir su terminador;
+un Enter sin texto produce una cadena vacía (<code>""</code>), no
+<code>null</code>. Si se alcanza el final de la entrada (EOF),
+<code>readln()</code> lanza una excepción mientras que
+<code>readlnOrNull()</code> devuelve <code>null</code>. Esta última es
 útil si procesamos entradas redirigidas o leemos hasta EOF de forma
 controlada. <code>toIntOrNull()</code> tiene un propósito diferente:
 validar el formato del número.</p>
-</blockquote>
+<p><strong>Lectura de caracteres y palabras</strong></p>
+<p>Para obtener caracteres o palabras a partir de una línea de
+texto:</p>
 <div class="sourceCode" id="cb34"><pre
 class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>print<span class="op">(</span><span class="st">&quot;Introduce una inicial: &quot;</span><span class="op">)</span></span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">inicial</span><span class="op">:</span> <span class="kw">Char</span><span class="op">?</span> <span class="op">=</span> readln<span class="op">().</span>trim<span class="op">().</span>firstOrNull<span class="op">()</span></span>
@@ -985,15 +985,9 @@ igualdad referencial puede equivaler a la comparación de valores.</p>
 class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">acceso</span> <span class="op">=</span> edad <span class="op">&gt;=</span> <span class="dv">18</span> <span class="op">&amp;&amp;</span> activo</span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">descuento</span> <span class="op">=</span> estudiante <span class="op">||</span> jubilado</span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">bloqueado</span> <span class="op">=</span> <span class="op">!</span>activo</span></code></pre></div>
-<blockquote class="clarification"><p><strong>Aclaración 7 — Operador OR</strong></p>
-<p>Exactamente: el operador de disyunción lógica es <code>||</code>, dos
-barras verticales consecutivas, sin ningún carácter de escape. El
-problema anterior era el formato de la tabla Markdown, donde una barra
-vertical separa columnas y puede necesitar escapar su representación en
-el texto fuente. En Kotlin nunca se escribe con barras invertidas. Tanto
-<code>&amp;&amp;</code> como <code>||</code> aplican cortocircuito:
-evalúan el segundo operando solo cuando es necesario.</p>
-</blockquote>
+<p>Los operadores <code>&amp;&amp;</code> y <code>||</code> realizan una
+evaluación en cortocircuito: el segundo operando solo se evalúa cuando
+es necesario determinar el resultado de la expresión.</p>
 </section>
 <section id="84-asignación" class="level3">
 <h3>8.4. Asignación</h3>
@@ -1170,15 +1164,15 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb53-1"><a h
 class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span>i <span class="kw">in</span> nombres<span class="op">.</span>indices<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span>nombres<span class="op">[</span>i<span class="op">])</span></span>
 <span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<blockquote class="clarification"><p><strong>Aclaración 8 — ¿Existe un for clásico de Java o
-C?</strong></p>
-<p>No. Kotlin no incluye la forma de tres partes
-<code>for (inicialización; condición; actualización)</code>. En Java o C
-podemos escribir <code>for (int i = 0; i &lt; 10; i++)</code>. En Kotlin
-se utiliza un rango/progresión mediante
-<code>for (i in 0..&lt;10)</code>. Si necesitas una condición o
-actualización arbitraria, utiliza un <code>while</code>.</p>
-</blockquote>
+<p><strong>Comparación con el bucle <code>for</code> de Java y
+C</strong></p>
+<p>Kotlin no dispone de la estructura clásica de tres partes
+(inicialización, condición y actualización). En su lugar, utiliza
+rangos, progresiones y elementos de colecciones. En Java o C podemos
+escribir <code>for (int i = 0; i &lt; 10; i++)</code>. En Kotlin se
+utiliza un rango/progresión mediante <code>for (i in 0..&lt;10)</code>.
+Si necesitas una condición o actualización arbitraria, utiliza un
+<code>while</code>.</p>
 <div class="sourceCode" id="cb55"><pre
 class="sourceCode java"><code class="sourceCode java"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">10</span><span class="op">;</span> i <span class="op">+=</span> <span class="dv">2</span><span class="op">)</span> <span class="op">{</span></span>
 <span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>i<span class="op">);</span></span>
@@ -1193,22 +1187,20 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb57-1"><a h
 <span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span>i<span class="op">)</span></span>
 <span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>    i <span class="op">+=</span> <span class="dv">2</span></span>
 <span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<p>Recorrido con índice y valor:</p>
+<p><strong>Recorrido con índice y valor: desestructuración</strong></p>
 <div class="sourceCode" id="cb58"><pre
 class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">((</span>indice<span class="op">,</span> nombre<span class="op">)</span> <span class="kw">in</span> nombres<span class="op">.</span>withIndex<span class="op">())</span> <span class="op">{</span></span>
 <span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;</span><span class="ss">$indice</span><span class="st">: </span><span class="ss">$nombre</span><span class="st">&quot;</span><span class="op">)</span></span>
 <span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p><code>withIndex()</code> sería el equivalente a
 <code>enumerate()</code> de Python.</p>
-<blockquote class="clarification"><p><strong>Aclaración 9 — ¿withIndex() devuelve una tupla?</strong></p>
-<p>No exactamente. Para una lista, <code>withIndex()</code> devuelve un
-iterable cuyos elementos son objetos <code>IndexedValue&lt;T&gt;</code>.
-Cada objeto tiene las propiedades <code>index: Int</code> y
-<code>value: T</code>. Kotlin permite la
-<strong>desestructuración</strong>: asignar varias partes de un objeto a
-variables separadas usando paréntesis. En un <code>for</code>, la
-desestructuración se aplica a cada objeto del iterable.</p>
-</blockquote>
+<p>La función <code>withIndex()</code> proporciona un iterable cuyos
+elementos son objetos <code>IndexedValue&lt;T&gt;</code>, que contienen
+las propiedades <code>index: Int</code> y <code>value: T</code>. Kotlin
+permite la <strong>desestructuración</strong>: asignar varias partes de
+un objeto a variables separadas usando paréntesis. En un
+<code>for</code>, la desestructuración se aplica a cada objeto del
+iterable.</p>
 <div class="sourceCode" id="cb59"><pre
 class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">nombres</span> <span class="op">=</span> listOf<span class="op">(</span><span class="st">&quot;Ana&quot;</span><span class="op">,</span> <span class="st">&quot;Luis&quot;</span><span class="op">,</span> <span class="st">&quot;Pedro&quot;</span><span class="op">)</span></span>
 <span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1296,8 +1288,10 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb64-1"><a h
 </tr>
 </tbody>
 </table>
-<p>Kotlin también permite utilizar etiquetas para controlar bucles
-anidados.</p>
+<p><strong>Etiquetas en bucles anidados</strong></p>
+<p>Las etiquetas permiten indicar explícitamente sobre qué bucle debe
+actuar una instrucción <code>break</code> o <code>continue</code> cuando
+existen bucles anidados.</p>
 <div class="sourceCode" id="cb65"><pre
 class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a>exterior<span class="at">@</span> <span class="cf">for</span> <span class="op">(</span>i <span class="kw">in</span> <span class="fl">1..5</span><span class="op">)</span> <span class="op">{</span></span>
 <span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span>j <span class="kw">in</span> <span class="fl">1..5</span><span class="op">)</span> <span class="op">{</span></span>
@@ -1306,16 +1300,11 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb65-1"><a h
 <span id="cb65-5"><a href="#cb65-5" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
 <span id="cb65-6"><a href="#cb65-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb65-7"><a href="#cb65-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<blockquote class="clarification"><p><strong>Aclaración 10 — ¿Qué significa la arroba y es como un
-GOTO?</strong></p>
 <p><code>exterior@</code> declara una <strong>etiqueta</strong> asociada
 al bucle externo. <code>break@exterior</code> indica qué bucle queremos
 finalizar. Sin la etiqueta, <code>break</code> solo finalizaría el bucle
 más interno; con la etiqueta, salen ambos bucles y la ejecución continúa
-justo después del bucle exterior. No es un GOTO general: no permite
-saltar a cualquier instrucción ni a una etiqueta arbitraria. Se trata de
-un salto estructurado, asociado a una expresión etiquetada.</p>
-</blockquote>
+justo después del bucle exterior.</p>
 <p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgMjYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkJyZWFrIHRlcm1pbmEgZWwgaW50ZXJpb3I7IGJyZWFrIGV0aXF1ZXRhZG8gZmluYWxpemEgbG9zIGRvcyBidWNsZXMiPjx0aXRsZT5CcmVhayB0ZXJtaW5hIGVsIGludGVyaW9yOyBicmVhayBldGlxdWV0YWRvIGZpbmFsaXphIGxvcyBkb3MgYnVjbGVzPC90aXRsZT48ZGVmcz48bWFya2VyIGlkPSJhcnJvdyIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgcmVmWD0iNiIgcmVmWT0iMyIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0ic3Ryb2tlV2lkdGgiPjxwYXRoIGQ9Ik0wIDAgTDYgMyBMMCA2IFoiIGZpbGw9IiM1NjY0NzkiLz48L21hcmtlcj48L2RlZnM+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjcxOCIgaGVpZ2h0PSIyNTgiIHJ4PSIxNiIgZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjYzZkMmUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxyZWN0IHg9IjIwIiB5PSIxNiIgd2lkdGg9IjMzMCIgaGVpZ2h0PSIyMjgiIHJ4PSIxMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzZkMmUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjE4NSIgeT0iNDMiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMzE1OWFjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5icmVhazwvdGV4dD48dGV4dCB4PSIxODUiIHk9IjY1IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM1NjY0NzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNvbG8gdGVybWluYSBlbCBpbnRlcmlvcjwvdGV4dD48cmVjdCB4PSI0NCIgeT0iODAiIHdpZHRoPSIyODIiIGhlaWdodD0iMTE2IiByeD0iOCIgZmlsbD0iI2VmZjVmZiIgc3Ryb2tlPSIjMzE1OWFjIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjU5IiB5PSIxMDIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzMxNTlhYyIgdGV4dC1hbmNob3I9InN0YXJ0Ij5CdWNsZSBleHRlcmlvciAoaSk8L3RleHQ+PHJlY3QgeD0iNzMiIHk9IjExNSIgd2lkdGg9IjIyMyIgaGVpZ2h0PSI1NiIgcng9IjgiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzMxNTlhYyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSIxODUiIHk9IjEzOSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjYzMjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5CdWNsZSBpbnRlcmlvciAoaik8L3RleHQ+PHRleHQgeD0iMTg1IiB5PSIxNTciIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNTY2NDc5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5pID09IDIgJmFtcDsmYW1wOyBqID09IDI8L3RleHQ+PHBhdGggZD0iTTE4NSAxNzEgVjE4NCBIMzExIFYxMDYgSDMwMCIgc3Ryb2tlPSIjNTY2NDc5IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+PHRleHQgeD0iMTg1IiB5PSIyMTgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzMxNTlhYyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q29udGluw7phIGNvbiBsYSBzaWd1aWVudGUgaTwvdGV4dD48cmVjdCB4PSIzNzAiIHk9IjE2IiB3aWR0aD0iMzMwIiBoZWlnaHQ9IjIyOCIgcng9IjEwIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjNmQyZTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iNTM1IiB5PSI0MyIgZm9udC1mYW1pbHk9InVpLW1vbm9zcGFjZSxDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM3NDUzYzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmJyZWFrQGV4dGVyaW9yPC90ZXh0Pjx0ZXh0IHg9IjUzNSIgeT0iNjUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzU2NjQ3OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VGVybWluYSBhbWJvcyBidWNsZXM8L3RleHQ+PHJlY3QgeD0iMzk0IiB5PSI4MCIgd2lkdGg9IjI4MiIgaGVpZ2h0PSIxMTYiIHJ4PSI4IiBmaWxsPSIjZWZmNWZmIiBzdHJva2U9IiMzMTU5YWMiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iNDA5IiB5PSIxMDIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzMxNTlhYyIgdGV4dC1hbmNob3I9InN0YXJ0Ij5CdWNsZSBleHRlcmlvciAoaSk8L3RleHQ+PHJlY3QgeD0iNDIzIiB5PSIxMTUiIHdpZHRoPSIyMjMiIGhlaWdodD0iNTYiIHJ4PSI4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiM3NDUzYzUiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iNTM1IiB5PSIxMzkiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QnVjbGUgaW50ZXJpb3IgKGopPC90ZXh0Pjx0ZXh0IHg9IjUzNSIgeT0iMTU3IiBmb250LWZhbWlseT0idWktbW9ub3NwYWNlLENvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzU2NjQ3OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+aSA9PSAyICZhbXA7JmFtcDsgaiA9PSAyPC90ZXh0PjxwYXRoIGQ9Ik01MzUgMTcxIFYyMjAiIHN0cm9rZT0iIzU2NjQ3OSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPjx0ZXh0IHg9IjUzNSIgeT0iMjM4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM3NDUzYzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkNvbnRpbsO6YSBkZXNwdcOpcyBkZWwgZXh0ZXJpb3I8L3RleHQ+PC9zdmc+"
 alt="Comparación de un break simple y un break etiquetado" /></p>
 <div class="sourceCode" id="cb66"><pre
