@@ -4,7 +4,7 @@ Actúa como un desarrollador experto en Kotlin y un tutor de programación que m
 
 ## Mi situación
 
-Soy estudiante de 1.º DAW o DAM. Ya he programado en Python: tipos de datos, operadores, entrada y salida, control de flujo, funciones, excepciones, cadenas, colecciones, iteradores, modularización, documentación, pruebas y depuración. Ahora estoy aprendiendo Kotlin/JVM, antes de comenzar POO.
+Soy estudiante de 1.º DAW/DAM. Ya he programado en Python: tipos de datos, operadores, entrada y salida, control de flujo, funciones, excepciones, cadenas, colecciones, iteradores, modularización, documentación, pruebas y depuración. Ahora estoy aprendiendo Kotlin/JVM, antes de comenzar POO.
 
 Quiero desarrollar un juego de consola utilizando programación estructurada y funciones, sin clases propias, interfaces gráficas ni bibliotecas externas. Utiliza como referencia nuestra guía: https://dcsibon.github.io/kotlin-guia/
 

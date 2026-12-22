@@ -1,8 +1,8 @@
 # Kotlin — Repaso general del lenguaje
 
-![Ilustración de programación en Kotlin](assets/cabecera-kotlin.webp)
+![ElIAs, de pie y sonriente, se apoya en el logotipo de Kotlin y levanta el pulgar junto a un portátil.](assets/cabecera-kotlin-elias.webp)
 
-Guía didáctica de referencia para **Programación (1.º DAW y DAM)**.
+Guía didáctica de referencia para **Programación (1.º DAW/DAM)**.
 
 Está pensada para quienes ya han trabajado con Python y empiezan a utilizar Kotlin en la JVM.
 
@@ -1934,6 +1934,18 @@ fun main() {
 
 <p>Desarrolla un pequeño videojuego de consola durante las vacaciones de Navidad utilizando programación estructurada y funciones, sin crear clases propias. Empieza por una versión sencilla y funcional, y amplíala solo cuando funcione correctamente.</p>
 
+<aside class="reto-aviso" aria-label="Importante: desactivar Inline Code Completion">
+<p class="reto-aviso-title">¡Importante! Desactiva Inline Code Completion</p>
+<p>Antes de empezar el reto, desactiva las sugerencias automáticas de líneas completas de código en IntelliJ IDEA:</p>
+<ol><li>Abre <strong>Settings</strong> (<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd> en Windows/Linux).</li>
+<li>Ve a <strong>Editor → General → Code Completion → Inline</strong>.</li>
+<li>Desmarca <strong>Enable inline completion using language models</strong> y aplica los cambios.</li></ol>
+<p>En otras versiones del IDE, busca <strong>Inline Completion</strong> o <strong>Inline Code Completion</strong> en Settings y desactiva las sugerencias en línea (locales y de IA en la nube, si aparecen por separado).</p>
+<p><strong>¿Por qué te lo pido?</strong> El objetivo del reto es que practiques la sintaxis de Kotlin, pienses cómo resolver cada problema, escribas tú el código, cometas errores y aprendas a corregirlos. Si el IDE te propone automáticamente la solución, es fácil aceptarla sin comprenderla.</p>
+<p>No tienes que renunciar a la IA: puedes conversar y hacer todas las preguntas que necesites a tu tutor de Kotlin. Pídele explicaciones, pistas y ejemplos para resolver las dudas, no que escriba automáticamente el programa por ti. Puedes seguir utilizando las sugerencias habituales del IDE (nombres de funciones, propiedades y tipos), sus avisos y el depurador.</p>
+<p class="reto-aviso-source"><a href="https://www.jetbrains.com/help/idea/full-line-code-completion.html">Configuración oficial de IntelliJ IDEA</a> · <a href="https://www.jetbrains.com/help/ai-assistant/code-completion.html">Configuración de AI Assistant</a></p>
+</aside>
+
 ### 20.1. Elige tu reto
 
 <table class="game-table"><thead><tr><th>Juego</th><th>Dificultad</th><th>Descripción</th></tr></thead><tbody><tr><td>La carta más alta</td><td><span class="diff easy">Muy baja</span></td><td>Obtén una carta aleatoria y compárala con la del ordenador.</td></tr><tr><td>Piedra, papel o tijeras</td><td><span class="diff easy">Muy baja</span></td><td>Juega rondas contra el ordenador y determina quién gana.</td></tr><tr><td>Adivina el número</td><td><span class="diff easy">Muy baja</span></td><td>Encuentra un número secreto con pistas y un número de intentos.</td></tr><tr><td>Dados: el primero en llegar a 50</td><td><span class="diff easy">Baja</span></td><td>Acumula puntos lanzando dados y compite contra otro jugador o el ordenador.</td></tr><tr><td>El ahorcado</td><td><span class="diff easy">Baja-media</span></td><td>Descubre una palabra letra a letra antes de agotar los intentos.</td></tr><tr><td>Tres en raya</td><td><span class="diff medium">Media</span></td><td>Realiza movimientos en un tablero y comprueba si hay tres fichas en línea.</td></tr><tr><td>Mastermind</td><td><span class="diff medium">Media</span></td><td>Deduce una combinación secreta mediante pistas.</td></tr><tr><td>Blackjack (21)</td><td><span class="diff medium">Media</span></td><td>Acércate a 21 puntos sin pasarte, con reglas simplificadas.</td></tr><tr><td>Busca el tesoro</td><td><span class="diff medium">Media</span></td><td>Explora un tablero, recibe pistas y localiza un tesoro oculto.</td></tr><tr><td>Conecta 4</td><td><span class="diff medium">Media-alta</span></td><td>Coloca fichas en columnas y comprueba cuatro en línea.</td></tr><tr><td>Buscaminas</td><td><span class="diff high">Alta</span></td><td>Descubre casillas de un tablero evitando las minas.</td></tr></tbody></table>
@@ -1947,6 +1959,10 @@ fun main() {
 ### 20.3. Mi tutor de programación en Kotlin
 
 <p>Intenta resolver el reto por ti mismo. Cuando necesites ayuda, utiliza el siguiente prompt para convertir a la IA en tu tutor de Kotlin. Te orientará según tus necesidades, con pistas, explicaciones y ejemplos, sin darte directamente la solución.</p>
+
+<p>Conversa con tu tutor con total libertad. Por ejemplo, puedes preguntarle:</p>
+
+<ul><li>«¿Por qué Kotlin no me permite modificar esta variable?»</li><li>«¿Qué significa este error del compilador?»</li><li>«¿Cómo puedo recorrer una lista? Ponme un ejemplo distinto al de mi juego».</li><li>«¿Puedes darme una pista para implementar esta función sin mostrarme la solución?»</li></ul>
 
 <div class="level-boxes">
 <div class="level-box"><strong>1. Orientación</strong><p>Preguntas, pistas breves y recordatorios de sintaxis.</p></div>
