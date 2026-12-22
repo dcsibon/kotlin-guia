@@ -1559,17 +1559,110 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb88-1"><a h
 <span id="cb88-7"><a href="#cb88-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
 <span id="cb88-8"><a href="#cb88-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb88-9"><a href="#cb88-9" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">resultado</span> <span class="op">=</span> operar<span class="op">(</span><span class="dv">5</span><span class="op">,</span> <span class="dv">3</span><span class="op">)</span> <span class="op">{</span> a<span class="op">,</span> b <span class="op">-&gt;</span> a <span class="op">+</span> b <span class="op">}</span></span></code></pre></div>
+<p>El parámetro <code>operacion</code> tiene tipo
+<code>(Int, Int) -&gt; Int</code>: recibe dos enteros y devuelve un
+entero.</p>
+<p><strong>Sintaxis de la lambda como último argumento (trailing
+lambda)</strong></p>
+<p>Cuando el último parámetro de una función es de tipo función, Kotlin
+permite escribir la expresión lambda que se le pasa como argumento fuera
+de los paréntesis de la llamada. Por convención, se suele colocar el
+parámetro de tipo función al final para aprovechar esta sintaxis y
+mejorar la legibilidad.</p>
+<p>Estas dos llamadas son equivalentes:</p>
+<div class="sourceCode" id="cb89"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">resultado1</span> <span class="op">=</span> operar<span class="op">(</span><span class="dv">5</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="op">{</span> a<span class="op">,</span> b <span class="op">-&gt;</span> a <span class="op">+</span> b <span class="op">})</span></span>
+<span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">resultado2</span> <span class="op">=</span> operar<span class="op">(</span><span class="dv">5</span><span class="op">,</span> <span class="dv">3</span><span class="op">)</span> <span class="op">{</span> a<span class="op">,</span> b <span class="op">-&gt;</span> a <span class="op">+</span> b <span class="op">}</span></span>
+<span id="cb89-3"><a href="#cb89-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb89-4"><a href="#cb89-4" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>resultado1<span class="op">)</span> <span class="co">// 8</span></span>
+<span id="cb89-5"><a href="#cb89-5" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>resultado2<span class="op">)</span> <span class="co">// 8</span></span></code></pre></div>
+<p>Si la lambda es el único argumento de la llamada, también se pueden
+omitir por completo los paréntesis. Esta sintaxis es específica de las
+expresiones lambda: las referencias a funciones y las variables de tipo
+función se pasan dentro de los paréntesis.</p>
+<p><strong>Referencias a funciones</strong></p>
+<p>En lugar de pasar una expresión lambda, también podemos pasar una
+referencia a una función previamente definida, siempre que su tipo sea
+compatible con el parámetro de tipo función esperado.</p>
+<div class="sourceCode" id="cb90"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a><span class="kw">fun</span> <span class="fu">sumar</span><span class="op">(</span><span class="va">a</span><span class="op">:</span> <span class="dt">Int</span><span class="op">,</span> <span class="va">b</span><span class="op">:</span> <span class="dt">Int</span><span class="op">):</span> <span class="dt">Int</span> <span class="op">{</span></span>
+<span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">return</span> a <span class="op">+</span> b</span>
+<span id="cb90-3"><a href="#cb90-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb90-4"><a href="#cb90-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb90-5"><a href="#cb90-5" aria-hidden="true" tabindex="-1"></a><span class="kw">fun</span> <span class="fu">multiplicar</span><span class="op">(</span><span class="va">a</span><span class="op">:</span> <span class="dt">Int</span><span class="op">,</span> <span class="va">b</span><span class="op">:</span> <span class="dt">Int</span><span class="op">):</span> <span class="dt">Int</span> <span class="op">{</span></span>
+<span id="cb90-6"><a href="#cb90-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">return</span> a <span class="op">*</span> b</span>
+<span id="cb90-7"><a href="#cb90-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb90-8"><a href="#cb90-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb90-9"><a href="#cb90-9" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">resultado1</span> <span class="op">=</span> operar<span class="op">(</span><span class="dv">10</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="op">::</span>sumar<span class="op">)</span></span>
+<span id="cb90-10"><a href="#cb90-10" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">resultado2</span> <span class="op">=</span> operar<span class="op">(</span><span class="dv">10</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="op">::</span>multiplicar<span class="op">)</span></span>
+<span id="cb90-11"><a href="#cb90-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb90-12"><a href="#cb90-12" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>resultado1<span class="op">)</span> <span class="co">// 15</span></span>
+<span id="cb90-13"><a href="#cb90-13" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>resultado2<span class="op">)</span> <span class="co">// 50</span></span></code></pre></div>
+<p>El operador <code>::</code> permite obtener una referencia a una
+función declarada mediante <code>fun</code>. La expresión
+<code>sumar(10, 5)</code> ejecuta la función y obtiene su resultado;
+<code>::sumar</code> obtiene una referencia a la función, sin
+ejecutarla. Será <code>operar()</code> la que decida cuándo y con qué
+argumentos ejecutarla.</p>
+<p><strong>Almacenar referencias a funciones en variables</strong></p>
+<p>Una referencia a una función también puede almacenarse en una
+variable de tipo función y utilizarse posteriormente.</p>
+<div class="sourceCode" id="cb91"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">operacion</span><span class="op">:</span> <span class="op">(</span><span class="kw">Int</span><span class="op">,</span> <span class="kw">Int</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">Int</span> <span class="op">=</span> <span class="op">::</span>sumar</span>
+<span id="cb91-2"><a href="#cb91-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb91-3"><a href="#cb91-3" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>operacion<span class="op">(</span><span class="dv">10</span><span class="op">,</span> <span class="dv">5</span><span class="op">))</span> <span class="co">// 15</span></span></code></pre></div>
+<p>Si utilizamos <code>var</code>, podemos sustituirla por una
+referencia a otra función compatible:</p>
+<div class="sourceCode" id="cb92"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> <span class="va">operacion</span><span class="op">:</span> <span class="op">(</span><span class="kw">Int</span><span class="op">,</span> <span class="kw">Int</span><span class="op">)</span> <span class="op">-&gt;</span> <span class="kw">Int</span> <span class="op">=</span> <span class="op">::</span>sumar</span>
+<span id="cb92-2"><a href="#cb92-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb92-3"><a href="#cb92-3" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>operacion<span class="op">(</span><span class="dv">10</span><span class="op">,</span> <span class="dv">5</span><span class="op">))</span> <span class="co">// 15</span></span>
+<span id="cb92-4"><a href="#cb92-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb92-5"><a href="#cb92-5" aria-hidden="true" tabindex="-1"></a>operacion <span class="op">=</span> <span class="op">::</span>multiplicar</span>
+<span id="cb92-6"><a href="#cb92-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb92-7"><a href="#cb92-7" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>operacion<span class="op">(</span><span class="dv">10</span><span class="op">,</span> <span class="dv">5</span><span class="op">))</span> <span class="co">// 50</span></span></code></pre></div>
+<p><strong>Comparación con Python</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Python</th>
+<th>Kotlin</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>operar(10, 5, sumar)</code></td>
+<td><code>operar(10, 5, ::sumar)</code></td>
+</tr>
+<tr class="even">
+<td><code>operar(10, 5, lambda a, b: a + b)</code></td>
+<td><code>operar(10, 5) { a, b -&gt; a + b }</code></td>
+</tr>
+<tr class="odd">
+<td><code>operacion = sumar</code></td>
+<td><code>val operacion = ::sumar</code></td>
+</tr>
+<tr class="even">
+<td><code>operacion(10, 5)</code></td>
+<td><code>operacion(10, 5)</code></td>
+</tr>
+</tbody>
+</table>
+<p>La principal diferencia es que Kotlin utiliza <code>::</code> para
+obtener una referencia a una función declarada mediante
+<code>fun</code>, mientras que en Python basta con utilizar su nombre
+sin paréntesis.</p>
 </section>
 <section id="1211-funciones-de-extensión" class="level3">
 <h3>12.11. Funciones de extensión</h3>
 <p>Permiten añadir funcionalidad a un tipo existente sin modificar su
 clase ni heredar de ella.</p>
-<div class="sourceCode" id="cb89"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a><span class="kw">fun</span> <span class="fu">String</span><span class="op">.</span><span class="fu">contarVocales</span><span class="op">():</span> <span class="dt">Int</span> <span class="op">{</span></span>
-<span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">return</span> count <span class="op">{</span> it<span class="op">.</span>lowercaseChar<span class="op">()</span> <span class="kw">in</span> <span class="st">&quot;aeiou&quot;</span> <span class="op">}</span></span>
-<span id="cb89-3"><a href="#cb89-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb89-4"><a href="#cb89-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb89-5"><a href="#cb89-5" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span><span class="st">&quot;Hola&quot;</span><span class="op">.</span>contarVocales<span class="op">())</span> <span class="co">// 2</span></span></code></pre></div>
+<div class="sourceCode" id="cb93"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a><span class="kw">fun</span> <span class="fu">String</span><span class="op">.</span><span class="fu">contarVocales</span><span class="op">():</span> <span class="dt">Int</span> <span class="op">{</span></span>
+<span id="cb93-2"><a href="#cb93-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">return</span> count <span class="op">{</span> it<span class="op">.</span>lowercaseChar<span class="op">()</span> <span class="kw">in</span> <span class="st">&quot;aeiou&quot;</span> <span class="op">}</span></span>
+<span id="cb93-3"><a href="#cb93-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb93-4"><a href="#cb93-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb93-5"><a href="#cb93-5" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span><span class="st">&quot;Hola&quot;</span><span class="op">.</span>contarVocales<span class="op">())</span> <span class="co">// 2</span></span></code></pre></div>
 </section>
 </section>
 <section id="capitulo-13" class="level2">
@@ -1644,33 +1737,33 @@ mutable.</p>
 <section id="131-arrays" class="level3">
 <h3>13.1. Arrays</h3>
 <p>Estructuras de tamaño fijo cuyos elementos pueden modificarse.</p>
-<div class="sourceCode" id="cb90"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span> <span class="op">=</span> arrayOf<span class="op">(</span><span class="dv">10</span><span class="op">,</span> <span class="dv">20</span><span class="op">,</span> <span class="dv">30</span><span class="op">,</span> <span class="dv">40</span><span class="op">)</span></span>
-<span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">nombres</span> <span class="op">=</span> arrayOf<span class="op">(</span><span class="st">&quot;Ana&quot;</span><span class="op">,</span> <span class="st">&quot;Luis&quot;</span><span class="op">,</span> <span class="st">&quot;Pedro&quot;</span><span class="op">)</span></span></code></pre></div>
-<p>Declaración explícita:</p>
-<div class="sourceCode" id="cb91"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span><span class="op">:</span> Array<span class="op">&lt;</span><span class="kw">Int</span><span class="op">&gt;</span> <span class="op">=</span> arrayOf<span class="op">(</span><span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">)</span></span></code></pre></div>
-<p>Arrays especializados para tipos primitivos:</p>
-<div class="sourceCode" id="cb92"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">enteros</span> <span class="op">=</span> intArrayOf<span class="op">(</span><span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">)</span></span>
-<span id="cb92-2"><a href="#cb92-2" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">decimales</span> <span class="op">=</span> doubleArrayOf<span class="op">(</span><span class="fl">1.5</span><span class="op">,</span> <span class="fl">2.5</span><span class="op">)</span></span>
-<span id="cb92-3"><a href="#cb92-3" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">booleanos</span> <span class="op">=</span> booleanArrayOf<span class="op">(</span><span class="kw">true</span><span class="op">,</span> <span class="kw">false</span><span class="op">)</span></span></code></pre></div>
-<p>Inicialización:</p>
-<div class="sourceCode" id="cb93"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span> <span class="op">=</span> IntArray<span class="op">(</span><span class="dv">5</span><span class="op">)</span></span>
-<span id="cb93-2"><a href="#cb93-2" aria-hidden="true" tabindex="-1"></a><span class="co">// [0, 0, 0, 0, 0]</span></span>
-<span id="cb93-3"><a href="#cb93-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb93-4"><a href="#cb93-4" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">cuadrados</span> <span class="op">=</span> IntArray<span class="op">(</span><span class="dv">5</span><span class="op">)</span> <span class="op">{</span> it <span class="op">*</span> it <span class="op">}</span></span>
-<span id="cb93-5"><a href="#cb93-5" aria-hidden="true" tabindex="-1"></a><span class="co">// [0, 1, 4, 9, 16]</span></span></code></pre></div>
-<p>Operaciones:</p>
 <div class="sourceCode" id="cb94"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a>numeros<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">10</span></span>
-<span id="cb94-2"><a href="#cb94-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb94-3"><a href="#cb94-3" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>numeros<span class="op">[</span><span class="dv">0</span><span class="op">])</span></span>
-<span id="cb94-4"><a href="#cb94-4" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>numeros<span class="op">.</span>size<span class="op">)</span></span>
-<span id="cb94-5"><a href="#cb94-5" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>numeros<span class="op">.</span>first<span class="op">())</span></span>
-<span id="cb94-6"><a href="#cb94-6" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>numeros<span class="op">.</span>last<span class="op">())</span></span>
-<span id="cb94-7"><a href="#cb94-7" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>numeros<span class="op">.</span>contentToString<span class="op">())</span></span></code></pre></div>
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span> <span class="op">=</span> arrayOf<span class="op">(</span><span class="dv">10</span><span class="op">,</span> <span class="dv">20</span><span class="op">,</span> <span class="dv">30</span><span class="op">,</span> <span class="dv">40</span><span class="op">)</span></span>
+<span id="cb94-2"><a href="#cb94-2" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">nombres</span> <span class="op">=</span> arrayOf<span class="op">(</span><span class="st">&quot;Ana&quot;</span><span class="op">,</span> <span class="st">&quot;Luis&quot;</span><span class="op">,</span> <span class="st">&quot;Pedro&quot;</span><span class="op">)</span></span></code></pre></div>
+<p>Declaración explícita:</p>
+<div class="sourceCode" id="cb95"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span><span class="op">:</span> Array<span class="op">&lt;</span><span class="kw">Int</span><span class="op">&gt;</span> <span class="op">=</span> arrayOf<span class="op">(</span><span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">)</span></span></code></pre></div>
+<p>Arrays especializados para tipos primitivos:</p>
+<div class="sourceCode" id="cb96"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">enteros</span> <span class="op">=</span> intArrayOf<span class="op">(</span><span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">)</span></span>
+<span id="cb96-2"><a href="#cb96-2" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">decimales</span> <span class="op">=</span> doubleArrayOf<span class="op">(</span><span class="fl">1.5</span><span class="op">,</span> <span class="fl">2.5</span><span class="op">)</span></span>
+<span id="cb96-3"><a href="#cb96-3" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">booleanos</span> <span class="op">=</span> booleanArrayOf<span class="op">(</span><span class="kw">true</span><span class="op">,</span> <span class="kw">false</span><span class="op">)</span></span></code></pre></div>
+<p>Inicialización:</p>
+<div class="sourceCode" id="cb97"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span> <span class="op">=</span> IntArray<span class="op">(</span><span class="dv">5</span><span class="op">)</span></span>
+<span id="cb97-2"><a href="#cb97-2" aria-hidden="true" tabindex="-1"></a><span class="co">// [0, 0, 0, 0, 0]</span></span>
+<span id="cb97-3"><a href="#cb97-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb97-4"><a href="#cb97-4" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">cuadrados</span> <span class="op">=</span> IntArray<span class="op">(</span><span class="dv">5</span><span class="op">)</span> <span class="op">{</span> it <span class="op">*</span> it <span class="op">}</span></span>
+<span id="cb97-5"><a href="#cb97-5" aria-hidden="true" tabindex="-1"></a><span class="co">// [0, 1, 4, 9, 16]</span></span></code></pre></div>
+<p>Operaciones:</p>
+<div class="sourceCode" id="cb98"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a>numeros<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb98-2"><a href="#cb98-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb98-3"><a href="#cb98-3" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>numeros<span class="op">[</span><span class="dv">0</span><span class="op">])</span></span>
+<span id="cb98-4"><a href="#cb98-4" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>numeros<span class="op">.</span>size<span class="op">)</span></span>
+<span id="cb98-5"><a href="#cb98-5" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>numeros<span class="op">.</span>first<span class="op">())</span></span>
+<span id="cb98-6"><a href="#cb98-6" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>numeros<span class="op">.</span>last<span class="op">())</span></span>
+<span id="cb98-7"><a href="#cb98-7" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>numeros<span class="op">.</span>contentToString<span class="op">())</span></span></code></pre></div>
 <p>Los índices comienzan en cero y no se admiten índices negativos como
 en Python.</p>
 </section>
@@ -1678,14 +1771,14 @@ en Python.</p>
 <h3>13.2. Listas (List y MutableList)</h3>
 <p>Colecciones ordenadas que permiten elementos duplicados.</p>
 <p><strong>Lista de solo lectura:</strong></p>
-<div class="sourceCode" id="cb95"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span><span class="op">:</span> List<span class="op">&lt;</span><span class="kw">Int</span><span class="op">&gt;</span> <span class="op">=</span> listOf<span class="op">(</span><span class="dv">10</span><span class="op">,</span> <span class="dv">20</span><span class="op">,</span> <span class="dv">30</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb99"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span><span class="op">:</span> List<span class="op">&lt;</span><span class="kw">Int</span><span class="op">&gt;</span> <span class="op">=</span> listOf<span class="op">(</span><span class="dv">10</span><span class="op">,</span> <span class="dv">20</span><span class="op">,</span> <span class="dv">30</span><span class="op">)</span></span></code></pre></div>
 <p><strong>Lista mutable:</strong></p>
-<div class="sourceCode" id="cb96"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span><span class="op">:</span> MutableList<span class="op">&lt;</span><span class="kw">Int</span><span class="op">&gt;</span> <span class="op">=</span> mutableListOf<span class="op">(</span><span class="dv">10</span><span class="op">,</span> <span class="dv">20</span><span class="op">,</span> <span class="dv">30</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb100"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span><span class="op">:</span> MutableList<span class="op">&lt;</span><span class="kw">Int</span><span class="op">&gt;</span> <span class="op">=</span> mutableListOf<span class="op">(</span><span class="dv">10</span><span class="op">,</span> <span class="dv">20</span><span class="op">,</span> <span class="dv">30</span><span class="op">)</span></span></code></pre></div>
 <p>Lista vacía:</p>
-<div class="sourceCode" id="cb97"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span> <span class="op">=</span> mutableListOf<span class="op">&lt;</span><span class="kw">Int</span><span class="op">&gt;()</span></span></code></pre></div>
+<div class="sourceCode" id="cb101"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span> <span class="op">=</span> mutableListOf<span class="op">&lt;</span><span class="kw">Int</span><span class="op">&gt;()</span></span></code></pre></div>
 <p>Operaciones principales:</p>
 <table>
 <thead>
@@ -1757,68 +1850,68 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb97-1"><a h
 diferencia de <code>index()</code> de Python, que lanza una excepción.
 <code>remove()</code> en Kotlin devuelve un booleano indicando si
 eliminó el elemento.</p>
-<div class="sourceCode" id="cb98"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span> <span class="op">=</span> mutableListOf<span class="op">(</span><span class="dv">30</span><span class="op">,</span> <span class="dv">10</span><span class="op">,</span> <span class="dv">20</span><span class="op">)</span></span>
-<span id="cb98-2"><a href="#cb98-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb98-3"><a href="#cb98-3" aria-hidden="true" tabindex="-1"></a>numeros<span class="op">.</span>add<span class="op">(</span><span class="dv">40</span><span class="op">)</span></span>
-<span id="cb98-4"><a href="#cb98-4" aria-hidden="true" tabindex="-1"></a>numeros<span class="op">.</span>remove<span class="op">(</span><span class="dv">10</span><span class="op">)</span></span>
-<span id="cb98-5"><a href="#cb98-5" aria-hidden="true" tabindex="-1"></a>numeros<span class="op">.</span>sort<span class="op">()</span></span>
-<span id="cb98-6"><a href="#cb98-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb98-7"><a href="#cb98-7" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>numeros<span class="op">)</span> <span class="co">// [20, 30, 40]</span></span></code></pre></div>
+<div class="sourceCode" id="cb102"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span> <span class="op">=</span> mutableListOf<span class="op">(</span><span class="dv">30</span><span class="op">,</span> <span class="dv">10</span><span class="op">,</span> <span class="dv">20</span><span class="op">)</span></span>
+<span id="cb102-2"><a href="#cb102-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb102-3"><a href="#cb102-3" aria-hidden="true" tabindex="-1"></a>numeros<span class="op">.</span>add<span class="op">(</span><span class="dv">40</span><span class="op">)</span></span>
+<span id="cb102-4"><a href="#cb102-4" aria-hidden="true" tabindex="-1"></a>numeros<span class="op">.</span>remove<span class="op">(</span><span class="dv">10</span><span class="op">)</span></span>
+<span id="cb102-5"><a href="#cb102-5" aria-hidden="true" tabindex="-1"></a>numeros<span class="op">.</span>sort<span class="op">()</span></span>
+<span id="cb102-6"><a href="#cb102-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb102-7"><a href="#cb102-7" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>numeros<span class="op">)</span> <span class="co">// [20, 30, 40]</span></span></code></pre></div>
 </section>
 <section id="133-conjuntos-set-y-mutableset" class="level3">
 <h3>13.3. Conjuntos (Set y MutableSet)</h3>
 <p>Colecciones que no permiten elementos duplicados.</p>
-<div class="sourceCode" id="cb99"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span> <span class="op">=</span> setOf<span class="op">(</span><span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">)</span></span>
-<span id="cb99-2"><a href="#cb99-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb99-3"><a href="#cb99-3" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>numeros<span class="op">)</span> <span class="co">// [1, 2, 3]</span></span></code></pre></div>
+<div class="sourceCode" id="cb103"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span> <span class="op">=</span> setOf<span class="op">(</span><span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">)</span></span>
+<span id="cb103-2"><a href="#cb103-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb103-3"><a href="#cb103-3" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>numeros<span class="op">)</span> <span class="co">// [1, 2, 3]</span></span></code></pre></div>
 <p>Conjunto mutable:</p>
-<div class="sourceCode" id="cb100"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span> <span class="op">=</span> mutableSetOf<span class="op">(</span><span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">)</span></span>
-<span id="cb100-2"><a href="#cb100-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb100-3"><a href="#cb100-3" aria-hidden="true" tabindex="-1"></a>numeros<span class="op">.</span>add<span class="op">(</span><span class="dv">4</span><span class="op">)</span></span>
-<span id="cb100-4"><a href="#cb100-4" aria-hidden="true" tabindex="-1"></a>numeros<span class="op">.</span>add<span class="op">(</span><span class="dv">2</span><span class="op">)</span> <span class="co">// No añade un duplicado</span></span>
-<span id="cb100-5"><a href="#cb100-5" aria-hidden="true" tabindex="-1"></a>numeros<span class="op">.</span>remove<span class="op">(</span><span class="dv">1</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb104"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span> <span class="op">=</span> mutableSetOf<span class="op">(</span><span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">)</span></span>
+<span id="cb104-2"><a href="#cb104-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb104-3"><a href="#cb104-3" aria-hidden="true" tabindex="-1"></a>numeros<span class="op">.</span>add<span class="op">(</span><span class="dv">4</span><span class="op">)</span></span>
+<span id="cb104-4"><a href="#cb104-4" aria-hidden="true" tabindex="-1"></a>numeros<span class="op">.</span>add<span class="op">(</span><span class="dv">2</span><span class="op">)</span> <span class="co">// No añade un duplicado</span></span>
+<span id="cb104-5"><a href="#cb104-5" aria-hidden="true" tabindex="-1"></a>numeros<span class="op">.</span>remove<span class="op">(</span><span class="dv">1</span><span class="op">)</span></span></code></pre></div>
 <p>Operaciones entre conjuntos:</p>
 <p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgMjEwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkRpYWdyYW1hcyBkZSBWZW5uOiB1bmnDs24sIGludGVyc2VjY2nDs24geSBkaWZlcmVuY2lhIj48dGl0bGU+RGlhZ3JhbWFzIGRlIFZlbm46IHVuacOzbiwgaW50ZXJzZWNjacOzbiB5IGRpZmVyZW5jaWE8L3RpdGxlPjxkZWZzPjxtYXJrZXIgaWQ9ImFycm93IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiByZWZYPSI2IiByZWZZPSIzIiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJzdHJva2VXaWR0aCI+PHBhdGggZD0iTTAgMCBMNiAzIEwwIDYgWiIgZmlsbD0iIzU2NjQ3OSIvPjwvbWFya2VyPjwvZGVmcz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNzE4IiBoZWlnaHQ9IjIwOCIgcng9IjE2IiBmaWxsPSIjZjhmYWZjIiBzdHJva2U9IiNjNmQyZTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+PGRlZnM+PGNsaXBQYXRoIGlkPSJvdmVybGFwIj48Y2lyY2xlIGN4PSIzNTYiIGN5PSIxMTEiIHI9IjUyIi8+PC9jbGlwUGF0aD48bWFzayBpZD0ibWludXMiPjxyZWN0IHdpZHRoPSI3MjAiIGhlaWdodD0iMjEwIiBmaWxsPSJ3aGl0ZSIvPjxjaXJjbGUgY3g9IjU5NiIgY3k9IjExMSIgcj0iNTIiIGZpbGw9ImJsYWNrIi8+PC9tYXNrPjwvZGVmcz48dGV4dCB4PSIxMjAiIHk9IjMwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNjMyNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlVuacOzbjwvdGV4dD48Y2lyY2xlIGN4PSI4NCIgY3k9IjExMSIgcj0iNTIiIGZpbGw9IiM5MWI4ZjUiLz48Y2lyY2xlIGN4PSIxMTYiIGN5PSIxMTEiIHI9IjUyIiBmaWxsPSIjOTFiOGY1Ii8+PGNpcmNsZSBjeD0iODQiIGN5PSIxMTEiIHI9IjUyIiBmaWxsPSJub25lIiBzdHJva2U9IiM1NjY0NzkiIHN0cm9rZS13aWR0aD0iMS41Ii8+PGNpcmNsZSBjeD0iMTE2IiBjeT0iMTExIiByPSI1MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTY2NDc5IiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjYxIiB5PSIxMTYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QTwvdGV4dD48dGV4dCB4PSIxMzkiIHk9IjExNiIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjYzMjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5CPC90ZXh0Pjx0ZXh0IHg9IjEyMCIgeT0iMTg4IiBmb250LWZhbWlseT0idWktbW9ub3NwYWNlLENvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+YSB1bmlvbiBiPC90ZXh0Pjx0ZXh0IHg9IjM2MCIgeT0iMzAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SW50ZXJzZWNjacOzbjwvdGV4dD48Y2lyY2xlIGN4PSIzMjQiIGN5PSIxMTEiIHI9IjUyIiBmaWxsPSIjOTFiOGY1IiBjbGlwLXBhdGg9InVybCgjb3ZlcmxhcCkiLz48Y2lyY2xlIGN4PSIzMjQiIGN5PSIxMTEiIHI9IjUyIiBmaWxsPSJub25lIiBzdHJva2U9IiM1NjY0NzkiIHN0cm9rZS13aWR0aD0iMS41Ii8+PGNpcmNsZSBjeD0iMzU2IiBjeT0iMTExIiByPSI1MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTY2NDc5IiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjMwMSIgeT0iMTE2IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNjMyNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkE8L3RleHQ+PHRleHQgeD0iMzc5IiB5PSIxMTYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QjwvdGV4dD48dGV4dCB4PSIzNjAiIHk9IjE4OCIgZm9udC1mYW1pbHk9InVpLW1vbm9zcGFjZSxDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMyNjMyNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmEgaW50ZXJzZWN0IGI8L3RleHQ+PHRleHQgeD0iNjAwIiB5PSIzMCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjYzMjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5EaWZlcmVuY2lhPC90ZXh0PjxjaXJjbGUgY3g9IjU2NCIgY3k9IjExMSIgcj0iNTIiIGZpbGw9IiM5MWI4ZjUiIG1hc2s9InVybCgjbWludXMpIi8+PGNpcmNsZSBjeD0iNTY0IiBjeT0iMTExIiByPSI1MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTY2NDc5IiBzdHJva2Utd2lkdGg9IjEuNSIvPjxjaXJjbGUgY3g9IjU5NiIgY3k9IjExMSIgcj0iNTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzU2NjQ3OSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSI1NDEiIHk9IjExNiIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjYzMjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5BPC90ZXh0Pjx0ZXh0IHg9IjYxOSIgeT0iMTE2IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNjMyNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkI8L3RleHQ+PHRleHQgeD0iNjAwIiB5PSIxODgiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMjYzMjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5hIHN1YnRyYWN0IGI8L3RleHQ+PC9zdmc+"
 alt="Unión, intersección y diferencia de conjuntos" /></p>
-<div class="sourceCode" id="cb101"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">a</span> <span class="op">=</span> setOf<span class="op">(</span><span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">)</span></span>
-<span id="cb101-2"><a href="#cb101-2" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">b</span> <span class="op">=</span> setOf<span class="op">(</span><span class="dv">3</span><span class="op">,</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">5</span><span class="op">)</span></span>
-<span id="cb101-3"><a href="#cb101-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb101-4"><a href="#cb101-4" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">union</span> <span class="op">=</span> a union b</span>
-<span id="cb101-5"><a href="#cb101-5" aria-hidden="true" tabindex="-1"></a><span class="co">// [1, 2, 3, 4, 5]</span></span>
-<span id="cb101-6"><a href="#cb101-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb101-7"><a href="#cb101-7" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">interseccion</span> <span class="op">=</span> a intersect b</span>
-<span id="cb101-8"><a href="#cb101-8" aria-hidden="true" tabindex="-1"></a><span class="co">// [3]</span></span>
-<span id="cb101-9"><a href="#cb101-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb101-10"><a href="#cb101-10" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">diferencia</span> <span class="op">=</span> a subtract b</span>
-<span id="cb101-11"><a href="#cb101-11" aria-hidden="true" tabindex="-1"></a><span class="co">// [1, 2]</span></span></code></pre></div>
+<div class="sourceCode" id="cb105"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb105-1"><a href="#cb105-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">a</span> <span class="op">=</span> setOf<span class="op">(</span><span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">)</span></span>
+<span id="cb105-2"><a href="#cb105-2" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">b</span> <span class="op">=</span> setOf<span class="op">(</span><span class="dv">3</span><span class="op">,</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">5</span><span class="op">)</span></span>
+<span id="cb105-3"><a href="#cb105-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb105-4"><a href="#cb105-4" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">union</span> <span class="op">=</span> a union b</span>
+<span id="cb105-5"><a href="#cb105-5" aria-hidden="true" tabindex="-1"></a><span class="co">// [1, 2, 3, 4, 5]</span></span>
+<span id="cb105-6"><a href="#cb105-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb105-7"><a href="#cb105-7" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">interseccion</span> <span class="op">=</span> a intersect b</span>
+<span id="cb105-8"><a href="#cb105-8" aria-hidden="true" tabindex="-1"></a><span class="co">// [3]</span></span>
+<span id="cb105-9"><a href="#cb105-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb105-10"><a href="#cb105-10" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">diferencia</span> <span class="op">=</span> a subtract b</span>
+<span id="cb105-11"><a href="#cb105-11" aria-hidden="true" tabindex="-1"></a><span class="co">// [1, 2]</span></span></code></pre></div>
 </section>
 <section id="134-mapas-map-y-mutablemap" class="level3">
 <h3>13.4. Mapas (Map y MutableMap)</h3>
 <p>Equivalentes a los diccionarios de Python. Almacenan parejas
 clave-valor con claves únicas.</p>
-<div class="sourceCode" id="cb102"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">productos</span> <span class="op">=</span> mapOf<span class="op">(</span></span>
-<span id="cb102-2"><a href="#cb102-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Pan&quot;</span> to <span class="fl">1.20</span><span class="op">,</span></span>
-<span id="cb102-3"><a href="#cb102-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Leche&quot;</span> to <span class="fl">0.95</span><span class="op">,</span></span>
-<span id="cb102-4"><a href="#cb102-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Arroz&quot;</span> to <span class="fl">2.10</span></span>
-<span id="cb102-5"><a href="#cb102-5" aria-hidden="true" tabindex="-1"></a><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb106"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">productos</span> <span class="op">=</span> mapOf<span class="op">(</span></span>
+<span id="cb106-2"><a href="#cb106-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Pan&quot;</span> to <span class="fl">1.20</span><span class="op">,</span></span>
+<span id="cb106-3"><a href="#cb106-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Leche&quot;</span> to <span class="fl">0.95</span><span class="op">,</span></span>
+<span id="cb106-4"><a href="#cb106-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Arroz&quot;</span> to <span class="fl">2.10</span></span>
+<span id="cb106-5"><a href="#cb106-5" aria-hidden="true" tabindex="-1"></a><span class="op">)</span></span></code></pre></div>
 <p>Declaración explícita:</p>
-<div class="sourceCode" id="cb103"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">productos</span><span class="op">:</span> Map<span class="op">&lt;</span><span class="kw">String</span><span class="op">,</span> <span class="kw">Double</span><span class="op">&gt;</span> <span class="op">=</span> mapOf<span class="op">(</span></span>
-<span id="cb103-2"><a href="#cb103-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Pan&quot;</span> to <span class="fl">1.20</span><span class="op">,</span></span>
-<span id="cb103-3"><a href="#cb103-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Leche&quot;</span> to <span class="fl">0.95</span></span>
-<span id="cb103-4"><a href="#cb103-4" aria-hidden="true" tabindex="-1"></a><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb107"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">productos</span><span class="op">:</span> Map<span class="op">&lt;</span><span class="kw">String</span><span class="op">,</span> <span class="kw">Double</span><span class="op">&gt;</span> <span class="op">=</span> mapOf<span class="op">(</span></span>
+<span id="cb107-2"><a href="#cb107-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Pan&quot;</span> to <span class="fl">1.20</span><span class="op">,</span></span>
+<span id="cb107-3"><a href="#cb107-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Leche&quot;</span> to <span class="fl">0.95</span></span>
+<span id="cb107-4"><a href="#cb107-4" aria-hidden="true" tabindex="-1"></a><span class="op">)</span></span></code></pre></div>
 <p>Mapa mutable:</p>
-<div class="sourceCode" id="cb104"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">productos</span> <span class="op">=</span> mutableMapOf<span class="op">&lt;</span><span class="kw">String</span><span class="op">,</span> <span class="kw">Double</span><span class="op">&gt;()</span></span>
-<span id="cb104-2"><a href="#cb104-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb104-3"><a href="#cb104-3" aria-hidden="true" tabindex="-1"></a>productos<span class="op">[</span><span class="st">&quot;Pan&quot;</span><span class="op">]</span> <span class="op">=</span> <span class="fl">1.20</span></span>
-<span id="cb104-4"><a href="#cb104-4" aria-hidden="true" tabindex="-1"></a>productos<span class="op">[</span><span class="st">&quot;Leche&quot;</span><span class="op">]</span> <span class="op">=</span> <span class="fl">0.95</span></span>
-<span id="cb104-5"><a href="#cb104-5" aria-hidden="true" tabindex="-1"></a>productos<span class="op">[</span><span class="st">&quot;Pan&quot;</span><span class="op">]</span> <span class="op">=</span> <span class="fl">1.30</span></span></code></pre></div>
+<div class="sourceCode" id="cb108"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">productos</span> <span class="op">=</span> mutableMapOf<span class="op">&lt;</span><span class="kw">String</span><span class="op">,</span> <span class="kw">Double</span><span class="op">&gt;()</span></span>
+<span id="cb108-2"><a href="#cb108-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb108-3"><a href="#cb108-3" aria-hidden="true" tabindex="-1"></a>productos<span class="op">[</span><span class="st">&quot;Pan&quot;</span><span class="op">]</span> <span class="op">=</span> <span class="fl">1.20</span></span>
+<span id="cb108-4"><a href="#cb108-4" aria-hidden="true" tabindex="-1"></a>productos<span class="op">[</span><span class="st">&quot;Leche&quot;</span><span class="op">]</span> <span class="op">=</span> <span class="fl">0.95</span></span>
+<span id="cb108-5"><a href="#cb108-5" aria-hidden="true" tabindex="-1"></a>productos<span class="op">[</span><span class="st">&quot;Pan&quot;</span><span class="op">]</span> <span class="op">=</span> <span class="fl">1.30</span></span></code></pre></div>
 <p>Operaciones principales:</p>
 <table>
 <thead>
@@ -1875,51 +1968,51 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb104-1"><a 
 </tbody>
 </table>
 <p>Acceso a una clave inexistente:</p>
-<div class="sourceCode" id="cb105"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb105-1"><a href="#cb105-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">precio</span> <span class="op">=</span> productos<span class="op">[</span><span class="st">&quot;Huevos&quot;</span><span class="op">]</span> <span class="co">// null</span></span></code></pre></div>
+<div class="sourceCode" id="cb109"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb109-1"><a href="#cb109-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">precio</span> <span class="op">=</span> productos<span class="op">[</span><span class="st">&quot;Huevos&quot;</span><span class="op">]</span> <span class="co">// null</span></span></code></pre></div>
 <p>A diferencia de Python, el acceso mediante corchetes a una clave
 inexistente no genera una excepción.</p>
-<div class="sourceCode" id="cb106"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">precio</span> <span class="op">=</span> productos<span class="op">[</span><span class="st">&quot;Huevos&quot;</span><span class="op">]</span> <span class="op">?:</span> <span class="fl">0.0</span></span></code></pre></div>
-<p>Recorrido de un mapa:</p>
-<div class="sourceCode" id="cb107"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">((</span>producto<span class="op">,</span> precio<span class="op">)</span> <span class="kw">in</span> productos<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb107-2"><a href="#cb107-2" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;</span><span class="ss">$producto</span><span class="st">: </span><span class="ss">$precio</span><span class="st"> €&quot;</span><span class="op">)</span></span>
-<span id="cb107-3"><a href="#cb107-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<p>Equivalente a:</p>
-<div class="sourceCode" id="cb108"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> producto, precio <span class="kw">in</span> productos.items():</span>
-<span id="cb108-2"><a href="#cb108-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>producto<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>precio<span class="sc">}</span><span class="ss"> €&quot;</span>)</span></code></pre></div>
-<p>Ordenación por clave (en la JVM):</p>
-<div class="sourceCode" id="cb109"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb109-1"><a href="#cb109-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">((</span>producto<span class="op">,</span> precio<span class="op">)</span> <span class="kw">in</span> productos<span class="op">.</span>toSortedMap<span class="op">())</span> <span class="op">{</span></span>
-<span id="cb109-2"><a href="#cb109-2" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;</span><span class="ss">$producto</span><span class="st">: </span><span class="ss">$precio</span><span class="st">&quot;</span><span class="op">)</span></span>
-<span id="cb109-3"><a href="#cb109-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<p>Ordenación por valor:</p>
 <div class="sourceCode" id="cb110"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">((</span>producto<span class="op">,</span> precio<span class="op">)</span> <span class="kw">in</span> productos<span class="op">.</span>entries<span class="op">.</span>sortedBy <span class="op">{</span> it<span class="op">.</span>value <span class="op">})</span> <span class="op">{</span></span>
-<span id="cb110-2"><a href="#cb110-2" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;</span><span class="ss">$producto</span><span class="st">: </span><span class="ss">$precio</span><span class="st">&quot;</span><span class="op">)</span></span>
-<span id="cb110-3"><a href="#cb110-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">precio</span> <span class="op">=</span> productos<span class="op">[</span><span class="st">&quot;Huevos&quot;</span><span class="op">]</span> <span class="op">?:</span> <span class="fl">0.0</span></span></code></pre></div>
+<p>Recorrido de un mapa:</p>
+<div class="sourceCode" id="cb111"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb111-1"><a href="#cb111-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">((</span>producto<span class="op">,</span> precio<span class="op">)</span> <span class="kw">in</span> productos<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb111-2"><a href="#cb111-2" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;</span><span class="ss">$producto</span><span class="st">: </span><span class="ss">$precio</span><span class="st"> €&quot;</span><span class="op">)</span></span>
+<span id="cb111-3"><a href="#cb111-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Equivalente a:</p>
+<div class="sourceCode" id="cb112"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> producto, precio <span class="kw">in</span> productos.items():</span>
+<span id="cb112-2"><a href="#cb112-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>producto<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>precio<span class="sc">}</span><span class="ss"> €&quot;</span>)</span></code></pre></div>
+<p>Ordenación por clave (en la JVM):</p>
+<div class="sourceCode" id="cb113"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb113-1"><a href="#cb113-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">((</span>producto<span class="op">,</span> precio<span class="op">)</span> <span class="kw">in</span> productos<span class="op">.</span>toSortedMap<span class="op">())</span> <span class="op">{</span></span>
+<span id="cb113-2"><a href="#cb113-2" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;</span><span class="ss">$producto</span><span class="st">: </span><span class="ss">$precio</span><span class="st">&quot;</span><span class="op">)</span></span>
+<span id="cb113-3"><a href="#cb113-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Ordenación por valor:</p>
+<div class="sourceCode" id="cb114"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">((</span>producto<span class="op">,</span> precio<span class="op">)</span> <span class="kw">in</span> productos<span class="op">.</span>entries<span class="op">.</span>sortedBy <span class="op">{</span> it<span class="op">.</span>value <span class="op">})</span> <span class="op">{</span></span>
+<span id="cb114-2"><a href="#cb114-2" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;</span><span class="ss">$producto</span><span class="st">: </span><span class="ss">$precio</span><span class="st">&quot;</span><span class="op">)</span></span>
+<span id="cb114-3"><a href="#cb114-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 </section>
 <section id="135-arrays-bidimensionales" class="level3">
 <h3>13.5. Arrays bidimensionales</h3>
-<div class="sourceCode" id="cb111"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb111-1"><a href="#cb111-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">matriz</span> <span class="op">=</span> Array<span class="op">(</span><span class="dv">3</span><span class="op">)</span> <span class="op">{</span> IntArray<span class="op">(</span><span class="dv">4</span><span class="op">)</span> <span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb115"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb115-1"><a href="#cb115-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">matriz</span> <span class="op">=</span> Array<span class="op">(</span><span class="dv">3</span><span class="op">)</span> <span class="op">{</span> IntArray<span class="op">(</span><span class="dv">4</span><span class="op">)</span> <span class="op">}</span></span></code></pre></div>
 <p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgMjkwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik1hdHJpeiBkZSB0cmVzIGZpbGFzIHkgY3VhdHJvIGNvbHVtbmFzLCByZXNhbHRhZGEgZmlsYSB1bm8gY29sdW1uYSBkb3MiPjx0aXRsZT5NYXRyaXogZGUgdHJlcyBmaWxhcyB5IGN1YXRybyBjb2x1bW5hcywgcmVzYWx0YWRhIGZpbGEgdW5vIGNvbHVtbmEgZG9zPC90aXRsZT48ZGVmcz48bWFya2VyIGlkPSJhcnJvdyIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgcmVmWD0iNiIgcmVmWT0iMyIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0ic3Ryb2tlV2lkdGgiPjxwYXRoIGQ9Ik0wIDAgTDYgMyBMMCA2IFoiIGZpbGw9IiM1NjY0NzkiLz48L21hcmtlcj48L2RlZnM+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjcxOCIgaGVpZ2h0PSIyODgiIHJ4PSIxNiIgZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjYzZkMmUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjM2MCIgeT0iMzIiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QXJyYXkgZGUgMyBmaWxhcyDDlyA0IGNvbHVtbmFzPC90ZXh0Pjx0ZXh0IHg9IjIzOCIgeT0iNjYiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNTY2NDc5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5bMF08L3RleHQ+PHRleHQgeD0iMzMxIiB5PSI2NiIgZm9udC1mYW1pbHk9InVpLW1vbm9zcGFjZSxDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiM1NjY0NzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlsxXTwvdGV4dD48dGV4dCB4PSI0MjQiIHk9IjY2IiBmb250LWZhbWlseT0idWktbW9ub3NwYWNlLENvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzU2NjQ3OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+WzJdPC90ZXh0Pjx0ZXh0IHg9IjUxNyIgeT0iNjYiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNTY2NDc5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5bM108L3RleHQ+PHRleHQgeD0iMTY0IiB5PSIxMDciIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjNTY2NDc5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5bMF08L3RleHQ+PHJlY3QgeD0iMTk5IiB5PSI3OCIgd2lkdGg9Ijc5IiBoZWlnaHQ9IjQ1IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzZkMmUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjIzOC41IiB5PSIxMDgiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMjYzMjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wPC90ZXh0PjxyZWN0IHg9IjI5MiIgeT0iNzgiIHdpZHRoPSI3OSIgaGVpZ2h0PSI0NSIgcng9IjgiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M2ZDJlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSIzMzEuNSIgeT0iMTA4IiBmb250LWZhbWlseT0idWktbW9ub3NwYWNlLENvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MDwvdGV4dD48cmVjdCB4PSIzODUiIHk9Ijc4IiB3aWR0aD0iNzkiIGhlaWdodD0iNDUiIHJ4PSI4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjNmQyZTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iNDI0LjUiIHk9IjEwOCIgZm9udC1mYW1pbHk9InVpLW1vbm9zcGFjZSxDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMyNjMyNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjA8L3RleHQ+PHJlY3QgeD0iNDc4IiB5PSI3OCIgd2lkdGg9Ijc5IiBoZWlnaHQ9IjQ1IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzZkMmUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjUxNy41IiB5PSIxMDgiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMjYzMjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wPC90ZXh0Pjx0ZXh0IHg9IjE2NCIgeT0iMTYxIiBmb250LWZhbWlseT0idWktbW9ub3NwYWNlLENvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzU2NjQ3OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+WzFdPC90ZXh0PjxyZWN0IHg9IjE5OSIgeT0iMTMyIiB3aWR0aD0iNzkiIGhlaWdodD0iNDUiIHJ4PSI4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjNmQyZTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iMjM4LjUiIHk9IjE2MiIgZm9udC1mYW1pbHk9InVpLW1vbm9zcGFjZSxDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMyNjMyNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjA8L3RleHQ+PHJlY3QgeD0iMjkyIiB5PSIxMzIiIHdpZHRoPSI3OSIgaGVpZ2h0PSI0NSIgcng9IjgiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M2ZDJlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSIzMzEuNSIgeT0iMTYyIiBmb250LWZhbWlseT0idWktbW9ub3NwYWNlLENvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MDwvdGV4dD48cmVjdCB4PSIzODUiIHk9IjEzMiIgd2lkdGg9Ijc5IiBoZWlnaHQ9IjQ1IiByeD0iOCIgZmlsbD0iI2VmZjVmZiIgc3Ryb2tlPSIjMzE1OWFjIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjQyNC41IiB5PSIxNjIiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMzE1OWFjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xMDwvdGV4dD48cmVjdCB4PSI0NzgiIHk9IjEzMiIgd2lkdGg9Ijc5IiBoZWlnaHQ9IjQ1IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzZkMmUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjUxNy41IiB5PSIxNjIiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMjYzMjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wPC90ZXh0Pjx0ZXh0IHg9IjE2NCIgeT0iMjE1IiBmb250LWZhbWlseT0idWktbW9ub3NwYWNlLENvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzU2NjQ3OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+WzJdPC90ZXh0PjxyZWN0IHg9IjE5OSIgeT0iMTg2IiB3aWR0aD0iNzkiIGhlaWdodD0iNDUiIHJ4PSI4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjNmQyZTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iMjM4LjUiIHk9IjIxNiIgZm9udC1mYW1pbHk9InVpLW1vbm9zcGFjZSxDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMyNjMyNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjA8L3RleHQ+PHJlY3QgeD0iMjkyIiB5PSIxODYiIHdpZHRoPSI3OSIgaGVpZ2h0PSI0NSIgcng9IjgiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M2ZDJlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSIzMzEuNSIgeT0iMjE2IiBmb250LWZhbWlseT0idWktbW9ub3NwYWNlLENvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MDwvdGV4dD48cmVjdCB4PSIzODUiIHk9IjE4NiIgd2lkdGg9Ijc5IiBoZWlnaHQ9IjQ1IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzZkMmUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjQyNC41IiB5PSIyMTYiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMjYzMjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wPC90ZXh0PjxyZWN0IHg9IjQ3OCIgeT0iMTg2IiB3aWR0aD0iNzkiIGhlaWdodD0iNDUiIHJ4PSI4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjNmQyZTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iNTE3LjUiIHk9IjIxNiIgZm9udC1mYW1pbHk9InVpLW1vbm9zcGFjZSxDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMyNjMyNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjA8L3RleHQ+PHRleHQgeD0iMzYwIiB5PSIyNjciIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMzE1OWFjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5tYXRyaXpbMV1bMl0gPSAxMDwvdGV4dD48L3N2Zz4="
 alt="Array de 3 filas y 4 columnas, matriz[1][2] = 10" /></p>
-<div class="sourceCode" id="cb112"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">matriz</span> <span class="op">=</span> arrayOf<span class="op">(</span></span>
-<span id="cb112-2"><a href="#cb112-2" aria-hidden="true" tabindex="-1"></a>    intArrayOf<span class="op">(</span><span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">),</span></span>
-<span id="cb112-3"><a href="#cb112-3" aria-hidden="true" tabindex="-1"></a>    intArrayOf<span class="op">(</span><span class="dv">4</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">6</span><span class="op">),</span></span>
-<span id="cb112-4"><a href="#cb112-4" aria-hidden="true" tabindex="-1"></a>    intArrayOf<span class="op">(</span><span class="dv">7</span><span class="op">,</span> <span class="dv">8</span><span class="op">,</span> <span class="dv">9</span><span class="op">)</span></span>
-<span id="cb112-5"><a href="#cb112-5" aria-hidden="true" tabindex="-1"></a><span class="op">)</span></span>
-<span id="cb112-6"><a href="#cb112-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb112-7"><a href="#cb112-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span>fila <span class="kw">in</span> matriz<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb112-8"><a href="#cb112-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span>elemento <span class="kw">in</span> fila<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb112-9"><a href="#cb112-9" aria-hidden="true" tabindex="-1"></a>        print<span class="op">(</span><span class="st">&quot;</span><span class="ss">$elemento</span><span class="st"> &quot;</span><span class="op">)</span></span>
-<span id="cb112-10"><a href="#cb112-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb112-11"><a href="#cb112-11" aria-hidden="true" tabindex="-1"></a>    println<span class="op">()</span></span>
-<span id="cb112-12"><a href="#cb112-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb116"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb116-1"><a href="#cb116-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">matriz</span> <span class="op">=</span> arrayOf<span class="op">(</span></span>
+<span id="cb116-2"><a href="#cb116-2" aria-hidden="true" tabindex="-1"></a>    intArrayOf<span class="op">(</span><span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">),</span></span>
+<span id="cb116-3"><a href="#cb116-3" aria-hidden="true" tabindex="-1"></a>    intArrayOf<span class="op">(</span><span class="dv">4</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">6</span><span class="op">),</span></span>
+<span id="cb116-4"><a href="#cb116-4" aria-hidden="true" tabindex="-1"></a>    intArrayOf<span class="op">(</span><span class="dv">7</span><span class="op">,</span> <span class="dv">8</span><span class="op">,</span> <span class="dv">9</span><span class="op">)</span></span>
+<span id="cb116-5"><a href="#cb116-5" aria-hidden="true" tabindex="-1"></a><span class="op">)</span></span>
+<span id="cb116-6"><a href="#cb116-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb116-7"><a href="#cb116-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span>fila <span class="kw">in</span> matriz<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb116-8"><a href="#cb116-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span>elemento <span class="kw">in</span> fila<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb116-9"><a href="#cb116-9" aria-hidden="true" tabindex="-1"></a>        print<span class="op">(</span><span class="st">&quot;</span><span class="ss">$elemento</span><span class="st"> &quot;</span><span class="op">)</span></span>
+<span id="cb116-10"><a href="#cb116-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb116-11"><a href="#cb116-11" aria-hidden="true" tabindex="-1"></a>    println<span class="op">()</span></span>
+<span id="cb116-12"><a href="#cb116-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 </section>
 </section>
 <section id="capitulo-14"
@@ -1927,8 +2020,8 @@ class="level2">
 <h2>14. Operaciones funcionales sobre colecciones</h2>
 <p>Este es uno de los puntos fuertes de Kotlin respecto a la
 programación tradicional en Java.</p>
-<div class="sourceCode" id="cb113"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb113-1"><a href="#cb113-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span> <span class="op">=</span> listOf<span class="op">(</span><span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">6</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb117"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb117-1"><a href="#cb117-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span> <span class="op">=</span> listOf<span class="op">(</span><span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">6</span><span class="op">)</span></span></code></pre></div>
 <p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgNTEzIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik9wZXJhY2lvbmVzIHNvYnJlIFsxLDIsMyw0LDUsNl06IGZpbHRlciwgbWFwLCBzb3J0ZWREZXNjZW5kaW5nLCB0YWtlIHkgc3VtIj48dGl0bGU+T3BlcmFjaW9uZXMgc29icmUgWzEsMiwzLDQsNSw2XTogZmlsdGVyLCBtYXAsIHNvcnRlZERlc2NlbmRpbmcsIHRha2UgeSBzdW08L3RpdGxlPjxkZWZzPjxtYXJrZXIgaWQ9ImFycm93IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiByZWZYPSI2IiByZWZZPSIzIiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJzdHJva2VXaWR0aCI+PHBhdGggZD0iTTAgMCBMNiAzIEwwIDYgWiIgZmlsbD0iIzU2NjQ3OSIvPjwvbWFya2VyPjwvZGVmcz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNzE4IiBoZWlnaHQ9IjUxMSIgcng9IjE2IiBmaWxsPSIjZjhmYWZjIiBzdHJva2U9IiNjNmQyZTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iMjIiIHk9IjM3IiBmb250LWZhbWlseT0idWktbW9ub3NwYWNlLENvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9InN0YXJ0Ij5maWx0ZXIgeyBpdCAlIDIgPT0gMCB9PC90ZXh0Pjx0ZXh0IHg9IjIyIiB5PSI1NyIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNTY2NDc5IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPlNlbGVjY2lvbmEgZWxlbWVudG9zPC90ZXh0PjxyZWN0IHg9IjIyIiB5PSI2NyIgd2lkdGg9IjM2IiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzZkMmUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjQwIiB5PSI4OSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMjYzMjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xPC90ZXh0PjxyZWN0IHg9IjY0IiB5PSI2NyIgd2lkdGg9IjM2IiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzZkMmUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjgyIiB5PSI4OSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMjYzMjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yPC90ZXh0PjxyZWN0IHg9IjEwNiIgeT0iNjciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzMiIgcng9IjYiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M2ZDJlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSIxMjQiIHk9Ijg5IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMyNjMyNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjM8L3RleHQ+PHJlY3QgeD0iMTQ4IiB5PSI2NyIgd2lkdGg9IjM2IiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzZkMmUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjE2NiIgeT0iODkiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NDwvdGV4dD48cmVjdCB4PSIxOTAiIHk9IjY3IiB3aWR0aD0iMzYiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjNmQyZTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iMjA4IiB5PSI4OSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMjYzMjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj41PC90ZXh0PjxyZWN0IHg9IjIzMiIgeT0iNjciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzMiIgcng9IjYiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M2ZDJlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSIyNTAiIHk9Ijg5IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMyNjMyNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjY8L3RleHQ+PHBhdGggZD0iTTI4NiA4MyBMMzI2IDgzIiBzdHJva2U9IiM1NjY0NzkiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz48cmVjdCB4PSIzNDAiIHk9IjY3IiB3aWR0aD0iNDQiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjZTZmNGVkIiBzdHJva2U9IiMyMzdhNTkiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iMzYyIiB5PSI4OSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjM3YTU5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yPC90ZXh0PjxyZWN0IHg9IjM5MCIgeT0iNjciIHdpZHRoPSI0NCIgaGVpZ2h0PSIzMiIgcng9IjYiIGZpbGw9IiNlNmY0ZWQiIHN0cm9rZT0iIzIzN2E1OSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSI0MTIiIHk9Ijg5IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyMzdhNTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjQ8L3RleHQ+PHJlY3QgeD0iNDQwIiB5PSI2NyIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI2U2ZjRlZCIgc3Ryb2tlPSIjMjM3YTU5IiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjQ2MiIgeT0iODkiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzIzN2E1OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NjwvdGV4dD48dGV4dCB4PSIyMiIgeT0iMTM2IiBmb250LWZhbWlseT0idWktbW9ub3NwYWNlLENvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9InN0YXJ0Ij5tYXAgeyBpdCAqIDIgfTwvdGV4dD48dGV4dCB4PSIyMiIgeT0iMTU2IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM1NjY0NzkiIHRleHQtYW5jaG9yPSJzdGFydCI+VHJhbnNmb3JtYSBlbGVtZW50b3M8L3RleHQ+PHJlY3QgeD0iMjIiIHk9IjE2NiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzZkMmUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjQwIiB5PSIxODgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTwvdGV4dD48cmVjdCB4PSI2NCIgeT0iMTY2IiB3aWR0aD0iMzYiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjNmQyZTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iODIiIHk9IjE4OCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMjYzMjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yPC90ZXh0PjxyZWN0IHg9IjEwNiIgeT0iMTY2IiB3aWR0aD0iMzYiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjNmQyZTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iMTI0IiB5PSIxODgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzwvdGV4dD48cmVjdCB4PSIxNDgiIHk9IjE2NiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzZkMmUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjE2NiIgeT0iMTg4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMyNjMyNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjQ8L3RleHQ+PHJlY3QgeD0iMTkwIiB5PSIxNjYiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzMiIgcng9IjYiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M2ZDJlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSIyMDgiIHk9IjE4OCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMjYzMjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj41PC90ZXh0PjxyZWN0IHg9IjIzMiIgeT0iMTY2IiB3aWR0aD0iMzYiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjNmQyZTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iMjUwIiB5PSIxODgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NjwvdGV4dD48cGF0aCBkPSJNMjg2IDE4MiBMMzI2IDE4MiIgc3Ryb2tlPSIjNTY2NDc5IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+PHJlY3QgeD0iMzQwIiB5PSIxNjYiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzMiIgcng9IjYiIGZpbGw9IiNlNmY0ZWQiIHN0cm9rZT0iIzIzN2E1OSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSIzNjIiIHk9IjE4OCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjM3YTU5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yPC90ZXh0PjxyZWN0IHg9IjM5MCIgeT0iMTY2IiB3aWR0aD0iNDQiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjZTZmNGVkIiBzdHJva2U9IiMyMzdhNTkiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iNDEyIiB5PSIxODgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzIzN2E1OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NDwvdGV4dD48cmVjdCB4PSI0NDAiIHk9IjE2NiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI2U2ZjRlZCIgc3Ryb2tlPSIjMjM3YTU5IiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjQ2MiIgeT0iMTg4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyMzdhNTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjY8L3RleHQ+PHJlY3QgeD0iNDkwIiB5PSIxNjYiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzMiIgcng9IjYiIGZpbGw9IiNlNmY0ZWQiIHN0cm9rZT0iIzIzN2E1OSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSI1MTIiIHk9IjE4OCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjM3YTU5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj44PC90ZXh0PjxyZWN0IHg9IjU0MCIgeT0iMTY2IiB3aWR0aD0iNDQiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjZTZmNGVkIiBzdHJva2U9IiMyMzdhNTkiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iNTYyIiB5PSIxODgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzIzN2E1OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTA8L3RleHQ+PHJlY3QgeD0iNTkwIiB5PSIxNjYiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzMiIgcng9IjYiIGZpbGw9IiNlNmY0ZWQiIHN0cm9rZT0iIzIzN2E1OSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSI2MTIiIHk9IjE4OCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjM3YTU5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xMjwvdGV4dD48dGV4dCB4PSIyMiIgeT0iMjM1IiBmb250LWZhbWlseT0idWktbW9ub3NwYWNlLENvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9InN0YXJ0Ij5zb3J0ZWREZXNjZW5kaW5nKCk8L3RleHQ+PHRleHQgeD0iMjIiIHk9IjI1NSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNTY2NDc5IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPk9yZGVuYSBlbGVtZW50b3M8L3RleHQ+PHJlY3QgeD0iMjIiIHk9IjI2NSIgd2lkdGg9IjM2IiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzZkMmUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjQwIiB5PSIyODciIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTwvdGV4dD48cmVjdCB4PSI2NCIgeT0iMjY1IiB3aWR0aD0iMzYiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjNmQyZTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iODIiIHk9IjI4NyIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMjYzMjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yPC90ZXh0PjxyZWN0IHg9IjEwNiIgeT0iMjY1IiB3aWR0aD0iMzYiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjNmQyZTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iMTI0IiB5PSIyODciIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzwvdGV4dD48cmVjdCB4PSIxNDgiIHk9IjI2NSIgd2lkdGg9IjM2IiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzZkMmUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjE2NiIgeT0iMjg3IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMyNjMyNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjQ8L3RleHQ+PHJlY3QgeD0iMTkwIiB5PSIyNjUiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzMiIgcng9IjYiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M2ZDJlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSIyMDgiIHk9IjI4NyIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMjYzMjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj41PC90ZXh0PjxyZWN0IHg9IjIzMiIgeT0iMjY1IiB3aWR0aD0iMzYiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjNmQyZTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iMjUwIiB5PSIyODciIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NjwvdGV4dD48cGF0aCBkPSJNMjg2IDI4MSBMMzI2IDI4MSIgc3Ryb2tlPSIjNTY2NDc5IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+PHJlY3QgeD0iMzQwIiB5PSIyNjUiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzMiIgcng9IjYiIGZpbGw9IiNlNmY0ZWQiIHN0cm9rZT0iIzIzN2E1OSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSIzNjIiIHk9IjI4NyIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjM3YTU5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj42PC90ZXh0PjxyZWN0IHg9IjM5MCIgeT0iMjY1IiB3aWR0aD0iNDQiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjZTZmNGVkIiBzdHJva2U9IiMyMzdhNTkiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iNDEyIiB5PSIyODciIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzIzN2E1OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NTwvdGV4dD48cmVjdCB4PSI0NDAiIHk9IjI2NSIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI2U2ZjRlZCIgc3Ryb2tlPSIjMjM3YTU5IiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjQ2MiIgeT0iMjg3IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyMzdhNTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjQ8L3RleHQ+PHJlY3QgeD0iNDkwIiB5PSIyNjUiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzMiIgcng9IjYiIGZpbGw9IiNlNmY0ZWQiIHN0cm9rZT0iIzIzN2E1OSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSI1MTIiIHk9IjI4NyIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjM3YTU5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4zPC90ZXh0PjxyZWN0IHg9IjU0MCIgeT0iMjY1IiB3aWR0aD0iNDQiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjZTZmNGVkIiBzdHJva2U9IiMyMzdhNTkiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iNTYyIiB5PSIyODciIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzIzN2E1OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjwvdGV4dD48cmVjdCB4PSI1OTAiIHk9IjI2NSIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI2U2ZjRlZCIgc3Ryb2tlPSIjMjM3YTU5IiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjYxMiIgeT0iMjg3IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyMzdhNTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE8L3RleHQ+PHRleHQgeD0iMjIiIHk9IjMzNCIgZm9udC1mYW1pbHk9InVpLW1vbm9zcGFjZSxDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyNjMyNDYiIHRleHQtYW5jaG9yPSJzdGFydCI+dGFrZSgzKTwvdGV4dD48dGV4dCB4PSIyMiIgeT0iMzU0IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM1NjY0NzkiIHRleHQtYW5jaG9yPSJzdGFydCI+T2J0aWVuZSBsb3MgcHJpbWVyb3MgZWxlbWVudG9zPC90ZXh0PjxyZWN0IHg9IjIyIiB5PSIzNjQiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzMiIgcng9IjYiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M2ZDJlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSI0MCIgeT0iMzg2IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMyNjMyNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE8L3RleHQ+PHJlY3QgeD0iNjQiIHk9IjM2NCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzZkMmUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjgyIiB5PSIzODYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjwvdGV4dD48cmVjdCB4PSIxMDYiIHk9IjM2NCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzZkMmUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjEyNCIgeT0iMzg2IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMyNjMyNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjM8L3RleHQ+PHJlY3QgeD0iMTQ4IiB5PSIzNjQiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzMiIgcng9IjYiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M2ZDJlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSIxNjYiIHk9IjM4NiIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMjYzMjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj40PC90ZXh0PjxyZWN0IHg9IjE5MCIgeT0iMzY0IiB3aWR0aD0iMzYiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjNmQyZTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iMjA4IiB5PSIzODYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NTwvdGV4dD48cmVjdCB4PSIyMzIiIHk9IjM2NCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzZkMmUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjI1MCIgeT0iMzg2IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMyNjMyNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjY8L3RleHQ+PHBhdGggZD0iTTI4NiAzODAgTDMyNiAzODAiIHN0cm9rZT0iIzU2NjQ3OSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPjxyZWN0IHg9IjM0MCIgeT0iMzY0IiB3aWR0aD0iNDQiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjZTZmNGVkIiBzdHJva2U9IiMyMzdhNTkiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iMzYyIiB5PSIzODYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzIzN2E1OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTwvdGV4dD48cmVjdCB4PSIzOTAiIHk9IjM2NCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI2U2ZjRlZCIgc3Ryb2tlPSIjMjM3YTU5IiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjQxMiIgeT0iMzg2IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyMzdhNTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI8L3RleHQ+PHJlY3QgeD0iNDQwIiB5PSIzNjQiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzMiIgcng9IjYiIGZpbGw9IiNlNmY0ZWQiIHN0cm9rZT0iIzIzN2E1OSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSI0NjIiIHk9IjM4NiIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjM3YTU5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4zPC90ZXh0Pjx0ZXh0IHg9IjIyIiB5PSI0MzMiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjYzMjQ2IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPnN1bSgpPC90ZXh0Pjx0ZXh0IHg9IjIyIiB5PSI0NTMiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzU2NjQ3OSIgdGV4dC1hbmNob3I9InN0YXJ0Ij5SZWR1Y2UgYSB1biByZXN1bHRhZG88L3RleHQ+PHJlY3QgeD0iMjIiIHk9IjQ2MyIgd2lkdGg9IjM2IiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzZkMmUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjQwIiB5PSI0ODUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTwvdGV4dD48cmVjdCB4PSI2NCIgeT0iNDYzIiB3aWR0aD0iMzYiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjNmQyZTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iODIiIHk9IjQ4NSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMjYzMjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yPC90ZXh0PjxyZWN0IHg9IjEwNiIgeT0iNDYzIiB3aWR0aD0iMzYiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjNmQyZTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iMTI0IiB5PSI0ODUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzwvdGV4dD48cmVjdCB4PSIxNDgiIHk9IjQ2MyIgd2lkdGg9IjM2IiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzZkMmUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPjx0ZXh0IHg9IjE2NiIgeT0iNDg1IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMyNjMyNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjQ8L3RleHQ+PHJlY3QgeD0iMTkwIiB5PSI0NjMiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzMiIgcng9IjYiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M2ZDJlMSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSIyMDgiIHk9IjQ4NSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMjYzMjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj41PC90ZXh0PjxyZWN0IHg9IjIzMiIgeT0iNDYzIiB3aWR0aD0iMzYiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjNmQyZTEiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iMjUwIiB5PSI0ODUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzI2MzI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NjwvdGV4dD48cGF0aCBkPSJNMjg2IDQ3OSBMMzI2IDQ3OSIgc3Ryb2tlPSIjNTY2NDc5IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+PHJlY3QgeD0iMzQwIiB5PSI0NjMiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzMiIgcng9IjYiIGZpbGw9IiNlNmY0ZWQiIHN0cm9rZT0iIzIzN2E1OSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSIzNjIiIHk9IjQ4NSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjM3YTU5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yMTwvdGV4dD48L3N2Zz4="
 alt="Ejemplos de filter, map, sortedDescending, take y sum" /></p>
 <section id="métodos-principales" class="level3">
@@ -2016,42 +2109,42 @@ alt="Ejemplos de filter, map, sortedDescending, take y sum" /></p>
 </tbody>
 </table>
 <p>Estas operaciones pueden encadenarse.</p>
-<div class="sourceCode" id="cb114"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span> <span class="op">=</span> listOf<span class="op">(</span><span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">6</span><span class="op">)</span></span>
-<span id="cb114-2"><a href="#cb114-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb114-3"><a href="#cb114-3" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">resultado</span> <span class="op">=</span> numeros</span>
-<span id="cb114-4"><a href="#cb114-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span>filter <span class="op">{</span> it <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span> <span class="op">}</span></span>
-<span id="cb114-5"><a href="#cb114-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span>map <span class="op">{</span> it <span class="op">*</span> it <span class="op">}</span></span>
-<span id="cb114-6"><a href="#cb114-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span>sum<span class="op">()</span></span>
-<span id="cb114-7"><a href="#cb114-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb114-8"><a href="#cb114-8" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>resultado<span class="op">)</span> <span class="co">// 56</span></span></code></pre></div>
+<div class="sourceCode" id="cb118"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">numeros</span> <span class="op">=</span> listOf<span class="op">(</span><span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">4</span><span class="op">,</span> <span class="dv">5</span><span class="op">,</span> <span class="dv">6</span><span class="op">)</span></span>
+<span id="cb118-2"><a href="#cb118-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb118-3"><a href="#cb118-3" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">resultado</span> <span class="op">=</span> numeros</span>
+<span id="cb118-4"><a href="#cb118-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span>filter <span class="op">{</span> it <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span> <span class="op">}</span></span>
+<span id="cb118-5"><a href="#cb118-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span>map <span class="op">{</span> it <span class="op">*</span> it <span class="op">}</span></span>
+<span id="cb118-6"><a href="#cb118-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span>sum<span class="op">()</span></span>
+<span id="cb118-7"><a href="#cb118-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb118-8"><a href="#cb118-8" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span>resultado<span class="op">)</span> <span class="co">// 56</span></span></code></pre></div>
 </section>
 </section>
 <section id="capitulo-15" class="level2">
 <h2>15. Gestión de excepciones</h2>
-<div class="sourceCode" id="cb115"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb115-1"><a href="#cb115-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span> <span class="op">{</span></span>
-<span id="cb115-2"><a href="#cb115-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">val</span> <span class="va">numero</span> <span class="op">=</span> readln<span class="op">().</span>toInt<span class="op">()</span></span>
-<span id="cb115-3"><a href="#cb115-3" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span>numero<span class="op">)</span></span>
-<span id="cb115-4"><a href="#cb115-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span>e<span class="op">:</span> NumberFormatException<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb115-5"><a href="#cb115-5" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;Debes introducir un número entero&quot;</span><span class="op">)</span></span>
-<span id="cb115-6"><a href="#cb115-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">finally</span> <span class="op">{</span></span>
-<span id="cb115-7"><a href="#cb115-7" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;Fin de la operación&quot;</span><span class="op">)</span></span>
-<span id="cb115-8"><a href="#cb115-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb119"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb119-1"><a href="#cb119-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb119-2"><a href="#cb119-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">val</span> <span class="va">numero</span> <span class="op">=</span> readln<span class="op">().</span>toInt<span class="op">()</span></span>
+<span id="cb119-3"><a href="#cb119-3" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span>numero<span class="op">)</span></span>
+<span id="cb119-4"><a href="#cb119-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span>e<span class="op">:</span> NumberFormatException<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb119-5"><a href="#cb119-5" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;Debes introducir un número entero&quot;</span><span class="op">)</span></span>
+<span id="cb119-6"><a href="#cb119-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">finally</span> <span class="op">{</span></span>
+<span id="cb119-7"><a href="#cb119-7" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;Fin de la operación&quot;</span><span class="op">)</span></span>
+<span id="cb119-8"><a href="#cb119-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Lanzamiento de excepciones:</p>
-<div class="sourceCode" id="cb116"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb116-1"><a href="#cb116-1" aria-hidden="true" tabindex="-1"></a><span class="kw">fun</span> <span class="fu">comprobarEdad</span><span class="op">(</span><span class="va">edad</span><span class="op">:</span> <span class="dt">Int</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb116-2"><a href="#cb116-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>edad <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb116-3"><a href="#cb116-3" aria-hidden="true" tabindex="-1"></a>        <span class="kw">throw</span> IllegalArgumentException<span class="op">(</span><span class="st">&quot;Edad incorrecta&quot;</span><span class="op">)</span></span>
-<span id="cb116-4"><a href="#cb116-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb116-5"><a href="#cb116-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb120"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb120-1"><a href="#cb120-1" aria-hidden="true" tabindex="-1"></a><span class="kw">fun</span> <span class="fu">comprobarEdad</span><span class="op">(</span><span class="va">edad</span><span class="op">:</span> <span class="dt">Int</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb120-2"><a href="#cb120-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>edad <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb120-3"><a href="#cb120-3" aria-hidden="true" tabindex="-1"></a>        <span class="kw">throw</span> IllegalArgumentException<span class="op">(</span><span class="st">&quot;Edad incorrecta&quot;</span><span class="op">)</span></span>
+<span id="cb120-4"><a href="#cb120-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb120-5"><a href="#cb120-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>También incorpora funciones específicas para validar condiciones.</p>
-<div class="sourceCode" id="cb117"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb117-1"><a href="#cb117-1" aria-hidden="true" tabindex="-1"></a>require<span class="op">(</span>edad <span class="op">&gt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span> <span class="st">&quot;Edad incorrecta&quot;</span> <span class="op">}</span></span>
-<span id="cb117-2"><a href="#cb117-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb117-3"><a href="#cb117-3" aria-hidden="true" tabindex="-1"></a>check<span class="op">(</span>stock <span class="op">&gt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span> <span class="st">&quot;Estado de stock incorrecto&quot;</span> <span class="op">}</span></span>
-<span id="cb117-4"><a href="#cb117-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb117-5"><a href="#cb117-5" aria-hidden="true" tabindex="-1"></a>assert<span class="op">(</span>stock <span class="op">&gt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span> <span class="st">&quot;El stock no puede ser negativo&quot;</span> <span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb121"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb121-1"><a href="#cb121-1" aria-hidden="true" tabindex="-1"></a>require<span class="op">(</span>edad <span class="op">&gt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span> <span class="st">&quot;Edad incorrecta&quot;</span> <span class="op">}</span></span>
+<span id="cb121-2"><a href="#cb121-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb121-3"><a href="#cb121-3" aria-hidden="true" tabindex="-1"></a>check<span class="op">(</span>stock <span class="op">&gt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span> <span class="st">&quot;Estado de stock incorrecto&quot;</span> <span class="op">}</span></span>
+<span id="cb121-4"><a href="#cb121-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb121-5"><a href="#cb121-5" aria-hidden="true" tabindex="-1"></a>assert<span class="op">(</span>stock <span class="op">&gt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span> <span class="st">&quot;El stock no puede ser negativo&quot;</span> <span class="op">}</span></span></code></pre></div>
 <table>
 <thead>
 <tr class="header">
@@ -2085,87 +2178,87 @@ class="level2">
 <p>Un pequeño programa de gestión de stock que integra buena parte de
 los conceptos anteriores, manteniendo la modularización mediante
 funciones y evitando <code>while (true)</code>.</p>
-<div class="sourceCode" id="cb118"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> <span class="kw">val</span> <span class="va">STOCK_MINIMO</span> <span class="op">=</span> <span class="dv">3</span></span>
-<span id="cb118-2"><a href="#cb118-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-3"><a href="#cb118-3" aria-hidden="true" tabindex="-1"></a><span class="kw">fun</span> <span class="fu">mostrarMenu</span><span class="op">()</span> <span class="op">{</span></span>
-<span id="cb118-4"><a href="#cb118-4" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;</span><span class="sc">\n</span><span class="st">--- GESTIÓN DE STOCK ---&quot;</span><span class="op">)</span></span>
-<span id="cb118-5"><a href="#cb118-5" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;1. Vender unidades&quot;</span><span class="op">)</span></span>
-<span id="cb118-6"><a href="#cb118-6" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;2. Reponer unidades&quot;</span><span class="op">)</span></span>
-<span id="cb118-7"><a href="#cb118-7" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;3. Consultar stock&quot;</span><span class="op">)</span></span>
-<span id="cb118-8"><a href="#cb118-8" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;0. Salir&quot;</span><span class="op">)</span></span>
-<span id="cb118-9"><a href="#cb118-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb118-10"><a href="#cb118-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-11"><a href="#cb118-11" aria-hidden="true" tabindex="-1"></a><span class="kw">fun</span> <span class="fu">pedirOpcion</span><span class="op">():</span> <span class="dt">String</span> <span class="op">{</span></span>
-<span id="cb118-12"><a href="#cb118-12" aria-hidden="true" tabindex="-1"></a>    print<span class="op">(</span><span class="st">&quot;Selecciona una opción: &quot;</span><span class="op">)</span></span>
-<span id="cb118-13"><a href="#cb118-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">return</span> readln<span class="op">().</span>trim<span class="op">()</span></span>
-<span id="cb118-14"><a href="#cb118-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb118-15"><a href="#cb118-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-16"><a href="#cb118-16" aria-hidden="true" tabindex="-1"></a><span class="kw">fun</span> <span class="fu">pedirCantidad</span><span class="op">():</span> <span class="dt">Int</span> <span class="op">{</span></span>
-<span id="cb118-17"><a href="#cb118-17" aria-hidden="true" tabindex="-1"></a>    print<span class="op">(</span><span class="st">&quot;Introduce la cantidad: &quot;</span><span class="op">)</span></span>
-<span id="cb118-18"><a href="#cb118-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-19"><a href="#cb118-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">val</span> <span class="va">cantidad</span> <span class="op">=</span> readln<span class="op">().</span>toIntOrNull<span class="op">()</span></span>
-<span id="cb118-20"><a href="#cb118-20" aria-hidden="true" tabindex="-1"></a>        <span class="op">?:</span> <span class="kw">throw</span> IllegalArgumentException<span class="op">(</span></span>
-<span id="cb118-21"><a href="#cb118-21" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;Debes introducir un número entero&quot;</span></span>
-<span id="cb118-22"><a href="#cb118-22" aria-hidden="true" tabindex="-1"></a>        <span class="op">)</span></span>
-<span id="cb118-23"><a href="#cb118-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-24"><a href="#cb118-24" aria-hidden="true" tabindex="-1"></a>    require<span class="op">(</span>cantidad <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb118-25"><a href="#cb118-25" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;La cantidad debe ser positiva&quot;</span></span>
-<span id="cb118-26"><a href="#cb118-26" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb118-27"><a href="#cb118-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-28"><a href="#cb118-28" aria-hidden="true" tabindex="-1"></a>    <span class="kw">return</span> cantidad</span>
-<span id="cb118-29"><a href="#cb118-29" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb118-30"><a href="#cb118-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-31"><a href="#cb118-31" aria-hidden="true" tabindex="-1"></a><span class="kw">fun</span> <span class="fu">vender</span><span class="op">(</span><span class="va">stock</span><span class="op">:</span> <span class="dt">Int</span><span class="op">,</span> <span class="va">cantidad</span><span class="op">:</span> <span class="dt">Int</span><span class="op">):</span> <span class="dt">Int</span> <span class="op">{</span></span>
-<span id="cb118-32"><a href="#cb118-32" aria-hidden="true" tabindex="-1"></a>    require<span class="op">(</span>cantidad <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb118-33"><a href="#cb118-33" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;La cantidad debe ser positiva&quot;</span></span>
-<span id="cb118-34"><a href="#cb118-34" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb118-35"><a href="#cb118-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-36"><a href="#cb118-36" aria-hidden="true" tabindex="-1"></a>    require<span class="op">(</span>cantidad <span class="op">&lt;=</span> stock<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb118-37"><a href="#cb118-37" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Stock insuficiente&quot;</span></span>
-<span id="cb118-38"><a href="#cb118-38" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb118-39"><a href="#cb118-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-40"><a href="#cb118-40" aria-hidden="true" tabindex="-1"></a>    <span class="kw">return</span> stock <span class="op">-</span> cantidad</span>
-<span id="cb118-41"><a href="#cb118-41" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb118-42"><a href="#cb118-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-43"><a href="#cb118-43" aria-hidden="true" tabindex="-1"></a><span class="kw">fun</span> <span class="fu">reponer</span><span class="op">(</span><span class="va">stock</span><span class="op">:</span> <span class="dt">Int</span><span class="op">,</span> <span class="va">cantidad</span><span class="op">:</span> <span class="dt">Int</span><span class="op">):</span> <span class="dt">Int</span> <span class="op">{</span></span>
-<span id="cb118-44"><a href="#cb118-44" aria-hidden="true" tabindex="-1"></a>    require<span class="op">(</span>cantidad <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb118-45"><a href="#cb118-45" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;La cantidad debe ser positiva&quot;</span></span>
-<span id="cb118-46"><a href="#cb118-46" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb118-47"><a href="#cb118-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-48"><a href="#cb118-48" aria-hidden="true" tabindex="-1"></a>    <span class="kw">return</span> stock <span class="op">+</span> cantidad</span>
-<span id="cb118-49"><a href="#cb118-49" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb118-50"><a href="#cb118-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-51"><a href="#cb118-51" aria-hidden="true" tabindex="-1"></a><span class="kw">fun</span> <span class="fu">consultarStock</span><span class="op">(</span><span class="va">stock</span><span class="op">:</span> <span class="dt">Int</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb118-52"><a href="#cb118-52" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;Stock actual: </span><span class="ss">$stock</span><span class="st"> unidades&quot;</span><span class="op">)</span></span>
-<span id="cb118-53"><a href="#cb118-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-54"><a href="#cb118-54" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>stock <span class="op">&lt;</span> STOCK_MINIMO<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb118-55"><a href="#cb118-55" aria-hidden="true" tabindex="-1"></a>        println<span class="op">(</span><span class="st">&quot;Aviso: stock bajo&quot;</span><span class="op">)</span></span>
-<span id="cb118-56"><a href="#cb118-56" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb118-57"><a href="#cb118-57" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb118-58"><a href="#cb118-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-59"><a href="#cb118-59" aria-hidden="true" tabindex="-1"></a><span class="kw">fun</span> <span class="fu">main</span><span class="op">()</span> <span class="op">{</span></span>
-<span id="cb118-60"><a href="#cb118-60" aria-hidden="true" tabindex="-1"></a>    <span class="kw">var</span> <span class="va">stock</span> <span class="op">=</span> <span class="dv">10</span></span>
-<span id="cb118-61"><a href="#cb118-61" aria-hidden="true" tabindex="-1"></a>    <span class="kw">var</span> <span class="va">opcion</span><span class="op">:</span> <span class="kw">String</span></span>
-<span id="cb118-62"><a href="#cb118-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-63"><a href="#cb118-63" aria-hidden="true" tabindex="-1"></a>    <span class="cf">do</span> <span class="op">{</span></span>
-<span id="cb118-64"><a href="#cb118-64" aria-hidden="true" tabindex="-1"></a>        mostrarMenu<span class="op">()</span></span>
-<span id="cb118-65"><a href="#cb118-65" aria-hidden="true" tabindex="-1"></a>        opcion <span class="op">=</span> pedirOpcion<span class="op">()</span></span>
-<span id="cb118-66"><a href="#cb118-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-67"><a href="#cb118-67" aria-hidden="true" tabindex="-1"></a>        <span class="cf">try</span> <span class="op">{</span></span>
-<span id="cb118-68"><a href="#cb118-68" aria-hidden="true" tabindex="-1"></a>            <span class="cf">when</span> <span class="op">(</span>opcion<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb118-69"><a href="#cb118-69" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;1&quot;</span> <span class="op">-&gt;</span> stock <span class="op">=</span> vender<span class="op">(</span>stock<span class="op">,</span> pedirCantidad<span class="op">())</span></span>
-<span id="cb118-70"><a href="#cb118-70" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;2&quot;</span> <span class="op">-&gt;</span> stock <span class="op">=</span> reponer<span class="op">(</span>stock<span class="op">,</span> pedirCantidad<span class="op">())</span></span>
-<span id="cb118-71"><a href="#cb118-71" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;3&quot;</span> <span class="op">-&gt;</span> consultarStock<span class="op">(</span>stock<span class="op">)</span></span>
-<span id="cb118-72"><a href="#cb118-72" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;0&quot;</span> <span class="op">-&gt;</span> println<span class="op">(</span><span class="st">&quot;Hasta pronto&quot;</span><span class="op">)</span></span>
-<span id="cb118-73"><a href="#cb118-73" aria-hidden="true" tabindex="-1"></a>                <span class="cf">else</span> <span class="op">-&gt;</span> println<span class="op">(</span><span class="st">&quot;Opción incorrecta&quot;</span><span class="op">)</span></span>
-<span id="cb118-74"><a href="#cb118-74" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
-<span id="cb118-75"><a href="#cb118-75" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span>e<span class="op">:</span> IllegalArgumentException<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb118-76"><a href="#cb118-76" aria-hidden="true" tabindex="-1"></a>            println<span class="op">(</span><span class="st">&quot;Error: </span><span class="ss">${</span>e<span class="op">.</span>message<span class="ss">}</span><span class="st">&quot;</span><span class="op">)</span></span>
-<span id="cb118-77"><a href="#cb118-77" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
-<span id="cb118-78"><a href="#cb118-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb118-79"><a href="#cb118-79" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">while</span> <span class="op">(</span>opcion <span class="op">!=</span> <span class="st">&quot;0&quot;</span><span class="op">)</span></span>
-<span id="cb118-80"><a href="#cb118-80" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb122"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb122-1"><a href="#cb122-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> <span class="kw">val</span> <span class="va">STOCK_MINIMO</span> <span class="op">=</span> <span class="dv">3</span></span>
+<span id="cb122-2"><a href="#cb122-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-3"><a href="#cb122-3" aria-hidden="true" tabindex="-1"></a><span class="kw">fun</span> <span class="fu">mostrarMenu</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb122-4"><a href="#cb122-4" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;</span><span class="sc">\n</span><span class="st">--- GESTIÓN DE STOCK ---&quot;</span><span class="op">)</span></span>
+<span id="cb122-5"><a href="#cb122-5" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;1. Vender unidades&quot;</span><span class="op">)</span></span>
+<span id="cb122-6"><a href="#cb122-6" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;2. Reponer unidades&quot;</span><span class="op">)</span></span>
+<span id="cb122-7"><a href="#cb122-7" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;3. Consultar stock&quot;</span><span class="op">)</span></span>
+<span id="cb122-8"><a href="#cb122-8" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;0. Salir&quot;</span><span class="op">)</span></span>
+<span id="cb122-9"><a href="#cb122-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb122-10"><a href="#cb122-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-11"><a href="#cb122-11" aria-hidden="true" tabindex="-1"></a><span class="kw">fun</span> <span class="fu">pedirOpcion</span><span class="op">():</span> <span class="dt">String</span> <span class="op">{</span></span>
+<span id="cb122-12"><a href="#cb122-12" aria-hidden="true" tabindex="-1"></a>    print<span class="op">(</span><span class="st">&quot;Selecciona una opción: &quot;</span><span class="op">)</span></span>
+<span id="cb122-13"><a href="#cb122-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">return</span> readln<span class="op">().</span>trim<span class="op">()</span></span>
+<span id="cb122-14"><a href="#cb122-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb122-15"><a href="#cb122-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-16"><a href="#cb122-16" aria-hidden="true" tabindex="-1"></a><span class="kw">fun</span> <span class="fu">pedirCantidad</span><span class="op">():</span> <span class="dt">Int</span> <span class="op">{</span></span>
+<span id="cb122-17"><a href="#cb122-17" aria-hidden="true" tabindex="-1"></a>    print<span class="op">(</span><span class="st">&quot;Introduce la cantidad: &quot;</span><span class="op">)</span></span>
+<span id="cb122-18"><a href="#cb122-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-19"><a href="#cb122-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">val</span> <span class="va">cantidad</span> <span class="op">=</span> readln<span class="op">().</span>toIntOrNull<span class="op">()</span></span>
+<span id="cb122-20"><a href="#cb122-20" aria-hidden="true" tabindex="-1"></a>        <span class="op">?:</span> <span class="kw">throw</span> IllegalArgumentException<span class="op">(</span></span>
+<span id="cb122-21"><a href="#cb122-21" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;Debes introducir un número entero&quot;</span></span>
+<span id="cb122-22"><a href="#cb122-22" aria-hidden="true" tabindex="-1"></a>        <span class="op">)</span></span>
+<span id="cb122-23"><a href="#cb122-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-24"><a href="#cb122-24" aria-hidden="true" tabindex="-1"></a>    require<span class="op">(</span>cantidad <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb122-25"><a href="#cb122-25" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;La cantidad debe ser positiva&quot;</span></span>
+<span id="cb122-26"><a href="#cb122-26" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb122-27"><a href="#cb122-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-28"><a href="#cb122-28" aria-hidden="true" tabindex="-1"></a>    <span class="kw">return</span> cantidad</span>
+<span id="cb122-29"><a href="#cb122-29" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb122-30"><a href="#cb122-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-31"><a href="#cb122-31" aria-hidden="true" tabindex="-1"></a><span class="kw">fun</span> <span class="fu">vender</span><span class="op">(</span><span class="va">stock</span><span class="op">:</span> <span class="dt">Int</span><span class="op">,</span> <span class="va">cantidad</span><span class="op">:</span> <span class="dt">Int</span><span class="op">):</span> <span class="dt">Int</span> <span class="op">{</span></span>
+<span id="cb122-32"><a href="#cb122-32" aria-hidden="true" tabindex="-1"></a>    require<span class="op">(</span>cantidad <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb122-33"><a href="#cb122-33" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;La cantidad debe ser positiva&quot;</span></span>
+<span id="cb122-34"><a href="#cb122-34" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb122-35"><a href="#cb122-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-36"><a href="#cb122-36" aria-hidden="true" tabindex="-1"></a>    require<span class="op">(</span>cantidad <span class="op">&lt;=</span> stock<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb122-37"><a href="#cb122-37" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Stock insuficiente&quot;</span></span>
+<span id="cb122-38"><a href="#cb122-38" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb122-39"><a href="#cb122-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-40"><a href="#cb122-40" aria-hidden="true" tabindex="-1"></a>    <span class="kw">return</span> stock <span class="op">-</span> cantidad</span>
+<span id="cb122-41"><a href="#cb122-41" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb122-42"><a href="#cb122-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-43"><a href="#cb122-43" aria-hidden="true" tabindex="-1"></a><span class="kw">fun</span> <span class="fu">reponer</span><span class="op">(</span><span class="va">stock</span><span class="op">:</span> <span class="dt">Int</span><span class="op">,</span> <span class="va">cantidad</span><span class="op">:</span> <span class="dt">Int</span><span class="op">):</span> <span class="dt">Int</span> <span class="op">{</span></span>
+<span id="cb122-44"><a href="#cb122-44" aria-hidden="true" tabindex="-1"></a>    require<span class="op">(</span>cantidad <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb122-45"><a href="#cb122-45" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;La cantidad debe ser positiva&quot;</span></span>
+<span id="cb122-46"><a href="#cb122-46" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb122-47"><a href="#cb122-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-48"><a href="#cb122-48" aria-hidden="true" tabindex="-1"></a>    <span class="kw">return</span> stock <span class="op">+</span> cantidad</span>
+<span id="cb122-49"><a href="#cb122-49" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb122-50"><a href="#cb122-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-51"><a href="#cb122-51" aria-hidden="true" tabindex="-1"></a><span class="kw">fun</span> <span class="fu">consultarStock</span><span class="op">(</span><span class="va">stock</span><span class="op">:</span> <span class="dt">Int</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb122-52"><a href="#cb122-52" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;Stock actual: </span><span class="ss">$stock</span><span class="st"> unidades&quot;</span><span class="op">)</span></span>
+<span id="cb122-53"><a href="#cb122-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-54"><a href="#cb122-54" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>stock <span class="op">&lt;</span> STOCK_MINIMO<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb122-55"><a href="#cb122-55" aria-hidden="true" tabindex="-1"></a>        println<span class="op">(</span><span class="st">&quot;Aviso: stock bajo&quot;</span><span class="op">)</span></span>
+<span id="cb122-56"><a href="#cb122-56" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb122-57"><a href="#cb122-57" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb122-58"><a href="#cb122-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-59"><a href="#cb122-59" aria-hidden="true" tabindex="-1"></a><span class="kw">fun</span> <span class="fu">main</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb122-60"><a href="#cb122-60" aria-hidden="true" tabindex="-1"></a>    <span class="kw">var</span> <span class="va">stock</span> <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb122-61"><a href="#cb122-61" aria-hidden="true" tabindex="-1"></a>    <span class="kw">var</span> <span class="va">opcion</span><span class="op">:</span> <span class="kw">String</span></span>
+<span id="cb122-62"><a href="#cb122-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-63"><a href="#cb122-63" aria-hidden="true" tabindex="-1"></a>    <span class="cf">do</span> <span class="op">{</span></span>
+<span id="cb122-64"><a href="#cb122-64" aria-hidden="true" tabindex="-1"></a>        mostrarMenu<span class="op">()</span></span>
+<span id="cb122-65"><a href="#cb122-65" aria-hidden="true" tabindex="-1"></a>        opcion <span class="op">=</span> pedirOpcion<span class="op">()</span></span>
+<span id="cb122-66"><a href="#cb122-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-67"><a href="#cb122-67" aria-hidden="true" tabindex="-1"></a>        <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb122-68"><a href="#cb122-68" aria-hidden="true" tabindex="-1"></a>            <span class="cf">when</span> <span class="op">(</span>opcion<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb122-69"><a href="#cb122-69" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;1&quot;</span> <span class="op">-&gt;</span> stock <span class="op">=</span> vender<span class="op">(</span>stock<span class="op">,</span> pedirCantidad<span class="op">())</span></span>
+<span id="cb122-70"><a href="#cb122-70" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;2&quot;</span> <span class="op">-&gt;</span> stock <span class="op">=</span> reponer<span class="op">(</span>stock<span class="op">,</span> pedirCantidad<span class="op">())</span></span>
+<span id="cb122-71"><a href="#cb122-71" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;3&quot;</span> <span class="op">-&gt;</span> consultarStock<span class="op">(</span>stock<span class="op">)</span></span>
+<span id="cb122-72"><a href="#cb122-72" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;0&quot;</span> <span class="op">-&gt;</span> println<span class="op">(</span><span class="st">&quot;Hasta pronto&quot;</span><span class="op">)</span></span>
+<span id="cb122-73"><a href="#cb122-73" aria-hidden="true" tabindex="-1"></a>                <span class="cf">else</span> <span class="op">-&gt;</span> println<span class="op">(</span><span class="st">&quot;Opción incorrecta&quot;</span><span class="op">)</span></span>
+<span id="cb122-74"><a href="#cb122-74" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
+<span id="cb122-75"><a href="#cb122-75" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span>e<span class="op">:</span> IllegalArgumentException<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb122-76"><a href="#cb122-76" aria-hidden="true" tabindex="-1"></a>            println<span class="op">(</span><span class="st">&quot;Error: </span><span class="ss">${</span>e<span class="op">.</span>message<span class="ss">}</span><span class="st">&quot;</span><span class="op">)</span></span>
+<span id="cb122-77"><a href="#cb122-77" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb122-78"><a href="#cb122-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb122-79"><a href="#cb122-79" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">while</span> <span class="op">(</span>opcion <span class="op">!=</span> <span class="st">&quot;0&quot;</span><span class="op">)</span></span>
+<span id="cb122-80"><a href="#cb122-80" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 </section>
 <section id="capitulo-17"
 class="level2">

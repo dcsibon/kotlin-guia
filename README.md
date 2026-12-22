@@ -1188,6 +1188,80 @@ fun operar(
 val resultado = operar(5, 3) { a, b -> a + b }
 ```
 
+
+El parámetro `operacion` tiene tipo `(Int, Int) -> Int`: recibe dos enteros y devuelve un entero.
+
+**Sintaxis de la lambda como último argumento (trailing lambda)**
+
+Cuando el último parámetro de una función es de tipo función, Kotlin permite escribir la expresión lambda que se le pasa como argumento fuera de los paréntesis de la llamada. Por convención, se suele colocar el parámetro de tipo función al final para aprovechar esta sintaxis y mejorar la legibilidad.
+
+Estas dos llamadas son equivalentes:
+
+```kotlin
+val resultado1 = operar(5, 3, { a, b -> a + b })
+val resultado2 = operar(5, 3) { a, b -> a + b }
+
+println(resultado1) // 8
+println(resultado2) // 8
+```
+
+Si la lambda es el único argumento de la llamada, también se pueden omitir por completo los paréntesis. Esta sintaxis es específica de las expresiones lambda: las referencias a funciones y las variables de tipo función se pasan dentro de los paréntesis.
+
+**Referencias a funciones**
+
+En lugar de pasar una expresión lambda, también podemos pasar una referencia a una función previamente definida, siempre que su tipo sea compatible con el parámetro de tipo función esperado.
+
+```kotlin
+fun sumar(a: Int, b: Int): Int {
+    return a + b
+}
+
+fun multiplicar(a: Int, b: Int): Int {
+    return a * b
+}
+
+val resultado1 = operar(10, 5, ::sumar)
+val resultado2 = operar(10, 5, ::multiplicar)
+
+println(resultado1) // 15
+println(resultado2) // 50
+```
+
+El operador `::` permite obtener una referencia a una función declarada mediante `fun`. La expresión `sumar(10, 5)` ejecuta la función y obtiene su resultado; `::sumar` obtiene una referencia a la función, sin ejecutarla. Será `operar()` la que decida cuándo y con qué argumentos ejecutarla.
+
+**Almacenar referencias a funciones en variables**
+
+Una referencia a una función también puede almacenarse en una variable de tipo función y utilizarse posteriormente.
+
+```kotlin
+val operacion: (Int, Int) -> Int = ::sumar
+
+println(operacion(10, 5)) // 15
+```
+
+Si utilizamos `var`, podemos sustituirla por una referencia a otra función compatible:
+
+```kotlin
+var operacion: (Int, Int) -> Int = ::sumar
+
+println(operacion(10, 5)) // 15
+
+operacion = ::multiplicar
+
+println(operacion(10, 5)) // 50
+```
+
+**Comparación con Python**
+
+| Python | Kotlin |
+|---|---|
+| `operar(10, 5, sumar)` | `operar(10, 5, ::sumar)` |
+| `operar(10, 5, lambda a, b: a + b)` | `operar(10, 5) { a, b -> a + b }` |
+| `operacion = sumar` | `val operacion = ::sumar` |
+| `operacion(10, 5)` | `operacion(10, 5)` |
+
+La principal diferencia es que Kotlin utiliza `::` para obtener una referencia a una función declarada mediante `fun`, mientras que en Python basta con utilizar su nombre sin paréntesis.
+
 ### 12.11. Funciones de extensión
 
 Permiten añadir funcionalidad a un tipo existente sin modificar su clase ni heredar de ella.
