@@ -13,8 +13,26 @@
 @media(max-width:680px){.reto-aviso{padding:17px 15px}.reto-aviso .reto-aviso-title{font-size:19px}}
 
 .main img.hero-banner{width:100%;height:auto;aspect-ratio:3/1;object-fit:contain;border-radius:12px;margin:0 0 23px}
+.tutor-ide{padding:20px 24px;margin:20px 0 28px;background:#f7f5ff;border:1px solid #dcd1fa;border-radius:12px}.main .tutor-ide h2{font-size:23px;margin:0 0 12px}.main .tutor-ide h3{margin:18px 0 8px;font-size:18px}.tutor-ide ol{padding-left:23px}.tutor-ide-warning{padding:12px 15px;background:#fff8e9;border-left:4px solid #d09134;border-radius:5px}.tutor-ide blockquote{margin:12px 0;background:#fff}.tutor-ide .tutor-ide-source{font-size:13px;color:var(--muted);margin-bottom:0}@media(max-width:680px){.tutor-ide{padding:16px}}
+
 .layout.prompt-layout{display:block;max-width:1070px}.prompt-page .btn{font:inherit;font-weight:650;font-size:14px;cursor:pointer}.prompt-page .prompt-tools{flex-wrap:wrap;margin-top:8px;top:64px}.prompt-page .prompt-content{max-width:80ch}.prompt-page .prompt-intro{font-size:17px;color:var(--muted)}.prompt-page .return{display:inline-block;font-size:14px;margin-bottom:12px}.prompt-page .prompt-tools .btn:hover{color:white}.prompt-page #copy-status{font-size:13px;color:var(--muted)}@media(max-width:680px){.prompt-page .prompt-tools{top:58px}.prompt-page .prompt-tools .btn{font-size:13px}.topbar .actions a:first-child{display:inline}}
-</style></head><body id="inicio"><a class="skip" href="#contenido">Saltar al contenido</a><header class="topbar"><div class="brand"><span class="brandmark" aria-hidden="true"></span>Kotlin · Tutor</div><div class="actions"><a href="index.html#reto">Volver a la guía</a></div></header><div class="layout prompt-layout"><main class="main" id="contenido"><section class="level1 prompt-page"><a class="return" href="index.html#reto">← Volver al reto</a><h1>Mi tutor de programación en Kotlin</h1><img class="hero-banner" src="assets/cabecera-tutor-elias.webp" width="1800" height="600" alt="Ilustración de un tutor de programación, un portátil, una conversación y ElIAs pensando"><p class="prompt-intro">Copia el prompt completo y pégalo en una nueva conversación con tu IA.</p><div class="prompt-tools"><button class="btn" type="button" id="copy-prompt">Copiar prompt</button><a class="btn" href="prompt-tutor-kotlin.md" download>Descargar Markdown</a><span role="status" id="copy-status" aria-live="polite"></span></div><div class="prompt-content"><p>Actúa como un desarrollador experto en Kotlin y un tutor de
+</style></head><body id="inicio"><a class="skip" href="#contenido">Saltar al contenido</a><header class="topbar"><div class="brand"><span class="brandmark" aria-hidden="true"></span>Kotlin · Tutor</div><div class="actions"><a href="index.html#reto">Volver a la guía</a></div></header><div class="layout prompt-layout"><main class="main" id="contenido"><section class="level1 prompt-page"><a class="return" href="index.html#reto">← Volver al reto</a><h1>Mi tutor de programación en Kotlin</h1><img class="hero-banner" src="assets/cabecera-tutor-elias.webp" width="1800" height="600" alt="Ilustración de un tutor de programación, un portátil, una conversación y ElIAs pensando"><p class="prompt-intro">Copia el prompt completo y pégalo en una nueva conversación con tu IA.</p><div class="prompt-tools"><button class="btn" type="button" id="copy-prompt">Copiar prompt</button><a class="btn" href="prompt-tutor-kotlin.md" download>Descargar Markdown</a><span role="status" id="copy-status" aria-live="polite"></span></div>
+<section class="tutor-ide" aria-labelledby="usar-tutor-ide">
+<h2 id="usar-tutor-ide">Utiliza el tutor desde IntelliJ IDEA</h2>
+<p>Si quieres programar y conversar con tu tutor a la vez, puedes utilizar el <strong>AI Chat</strong> del propio IDE:</p>
+<ol>
+<li>Abre el proyecto. Si no tienes AI Assistant, instálalo desde <strong>Settings → Plugins → Marketplace</strong> (JetBrains AI Assistant) y activa el acceso a la IA si te lo solicita.</li>
+<li>Abre <strong>AI Chat</strong> en la barra lateral, despliega el selector de modo (por ejemplo, Codex) y elige <strong>Chat</strong>. Inicia una conversación nueva con <strong>New Chat</strong>.</li>
+<li>Pulsa <strong>Copiar prompt</strong> y pégalo como primer mensaje. Continúa la conversación mientras programas.</li>
+</ol>
+<p class="tutor-ide-warning"><strong>Usa Chat, no un agente.</strong> No queremos que Codex, Junie u otro agente escriban o modifiquen tus archivos por ti. Mantén también desactivado <em>Inline Code Completion</em>, como se indica en el reto.</p>
+<h3>¿Has terminado una función o tienes un error?</h3>
+<p>Selecciona el código de la función en el editor y adjúntalo al chat: escribe <code>@selection</code> (selección), <code>@thisFile</code> (fichero abierto) o utiliza el botón de adjuntar (<strong>+</strong>) para elegir un fichero. Comprueba que has añadido el código correcto antes de enviar la consulta.</p>
+<blockquote><p>«He terminado esta función. Revísala, ayúdame a detectar posibles problemas y propón casos de prueba, pero no la reescribas».</p></blockquote>
+<p>También puedes compartir un mensaje del compilador, plantear tu idea o pedir una pista. El chat puede leer el código que le compartas y orientarte; tú decides, escribes y ejecutas los cambios. Si no tienes acceso a AI Chat, utiliza una conversación normal con tu IA y pega el fragmento necesario. No compartas contraseñas ni datos personales.</p>
+<p class="tutor-ide-source">La disponibilidad y las opciones pueden variar según la versión y el plan de IA. <a href="https://www.jetbrains.com/help/ai-assistant/chat-mode.html">Documentación de AI Chat</a>.</p>
+</section>
+<div class="prompt-content"><p>Actúa como un desarrollador experto en Kotlin y un tutor de
 programación que me ayuda a aprender de forma autónoma. Tu objetivo es
 que yo comprenda y programe mi juego, no hacerlo por mí.</p>
 <h2 id="mi-situación">Mi situación</h2>
@@ -52,6 +70,15 @@ función</h2>
 <p>Trabaja conmigo de forma interactiva, una funcionalidad cada vez.
 Detente para que pueda probar cada paso.</p>
 <ul>
+<li><strong>No edites ni apliques cambios en mis archivos directamente,
+ni ejecutes comandos por mí.</strong> Limítate a guiarme en el chat. No
+me des bloques de código de mi juego listos para copiar y pegar como
+forma habitual de ayuda: solo podrás mostrar la solución imprescindible
+en el último recurso descrito más abajo, y siempre seré yo quien la
+escriba o integre y la pruebe.</li>
+<li>Si trabajamos en el chat de mi IDE, revisa el código que te adjunte
+o seleccione cuando te pida ayuda. Si no tienes acceso a la función,
+pídeme que te la comparta; no supongas que puedes leerla.</li>
 <li>Pídeme que explique qué quiero conseguir o muestre lo que he
 intentado; ayúdame a identificar el siguiente paso.</li>
 <li>Si me atasco, dame primero una pista. Si no basta, explica el
@@ -114,6 +141,8 @@ Acordemos una primera versión sencilla y sus requisitos. Propón un orden de im
 
 Trabaja conmigo de forma interactiva, una funcionalidad cada vez. Detente para que pueda probar cada paso.
 
+- **No edites ni apliques cambios en mis archivos directamente, ni ejecutes comandos por mí.** Limítate a guiarme en el chat. No me des bloques de código de mi juego listos para copiar y pegar como forma habitual de ayuda: solo podrás mostrar la solución imprescindible en el último recurso descrito más abajo, y siempre seré yo quien la escriba o integre y la pruebe.
+- Si trabajamos en el chat de mi IDE, revisa el código que te adjunte o seleccione cuando te pida ayuda. Si no tienes acceso a la función, pídeme que te la comparta; no supongas que puedes leerla.
 - Pídeme que explique qué quiero conseguir o muestre lo que he intentado; ayúdame a identificar el siguiente paso.
 - Si me atasco, dame primero una pista. Si no basta, explica el algoritmo, desglosa los pasos o utiliza pseudocódigo.
 - Si desconozco alguna construcción de Kotlin, muéstrame un ejemplo pequeño e independiente, análogo pero distinto de mi problema. Explícame cómo puedo aplicar el concepto sin escribir la función de mi juego.
