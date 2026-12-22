@@ -129,7 +129,99 @@ dato = "Hola"   // Error de compilación
 | `Any` | Supertipo de todos los tipos no nulables. |
 | `Any?` | Admite cualquier valor, incluido `null`. |
 | `Unit` | Ausencia de un resultado significativo, similar a `void`. |
-| `Nothing` | Representa una ejecución que nunca retorna normalmente. |
+| `Nothing` | Tipo sin valores posibles; representa una ejecución que nunca retorna normalmente. |
+| `Nothing?` | Su único valor posible es `null`. |
+
+**Diferencia entre `Unit` y `Nothing`**
+
+Cuando una función con tipo de retorno `Unit` termina normalmente, la ejecución continúa en el punto desde el que fue llamada, aunque no devuelve un resultado significativo. En cambio, una función cuyo tipo de retorno es `Nothing` nunca puede terminar normalmente: por ejemplo, siempre lanza una excepción.
+
+![Comparación del flujo de ejecución con Unit y Nothing](assets/nothing-unit.svg)
+
+Ejemplo con `Unit`:
+
+```kotlin
+fun saludar(): Unit {
+    println("Hola")
+}
+
+fun main() {
+    saludar()
+    println("Fin del programa")
+}
+```
+
+Se ejecutan ambas instrucciones de `main()`.
+
+Ejemplo con `Nothing`:
+
+```kotlin
+fun lanzarError(): Nothing {
+    throw IllegalArgumentException("Error")
+}
+
+fun main() {
+    lanzarError()
+    println("Fin del programa") // Código inalcanzable
+}
+```
+
+El compilador sabe que `lanzarError()` nunca retorna normalmente y puede detectar que la instrucción siguiente es inalcanzable. Si se captura la excepción, el flujo se transfiere al bloque `catch` correspondiente.
+
+**Uso de `Nothing` con excepciones**
+
+En Kotlin, `throw` es una expresión de tipo `Nothing`. Este tipo es un subtipo de todos los demás tipos: como no puede producir un valor, es posible utilizar una expresión de tipo `Nothing` donde se espera cualquier otro tipo.
+
+Por ejemplo, junto al operador Elvis (`?:`):
+
+```kotlin
+val edad: Int = readln().toIntOrNull()
+    ?: throw IllegalArgumentException("Edad incorrecta")
+```
+
+- Si la conversión es correcta, se asigna un `Int` a `edad`.
+- Si devuelve `null`, se lanza la excepción y no se realiza la asignación.
+
+La gestión del error también puede modularizarse mediante funciones:
+
+```kotlin
+fun lanzarError(mensaje: String): Nothing {
+    throw IllegalArgumentException(mensaje)
+}
+
+fun pedirEdad(): Int {
+    print("Introduce tu edad: ")
+
+    return readln().toIntOrNull()
+        ?: lanzarError("Edad incorrecta")
+}
+```
+
+El compilador sabe que `pedirEdad()` devolverá un `Int` siempre que termine normalmente.
+
+No todas las funciones que pueden lanzar una excepción tienen tipo de retorno `Nothing`. Solo se utiliza cuando no existe ningún camino de ejecución que permita retornar normalmente.
+
+```kotlin
+fun comprobarEdad(edad: Int): Unit {
+    if (edad < 0) {
+        throw IllegalArgumentException("Edad incorrecta")
+    }
+}
+```
+
+Esta función tiene tipo de retorno `Unit` porque, si la edad es correcta, termina normalmente.
+
+**La función `TODO()`**
+
+La biblioteca estándar de Kotlin proporciona `TODO()` para señalar partes de un programa que están pendientes de implementar.
+
+```kotlin
+fun calcularTotal(precio: Double, cantidad: Int): Double {
+    TODO("Implementar cálculo del total")
+}
+```
+
+`TODO()` tiene tipo de retorno `Nothing`, ya que siempre lanza un `NotImplementedError`. Por ello, el compilador acepta temporalmente una función pendiente de implementar aunque todavía no devuelva el tipo de dato indicado en su cabecera.
 
 ### 3.4. Cadenas de caracteres
 
