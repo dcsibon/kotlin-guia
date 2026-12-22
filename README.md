@@ -1,8 +1,14 @@
 # Kotlin — Repaso general del lenguaje
 
-Guía didáctica de referencia para **Programación (1.º DAW)**. Está pensada para quienes ya han trabajado con Python y empiezan a utilizar Kotlin en la JVM. Los fragmentos son ejemplos independientes salvo cuando se indica que forman un programa completo: para probarlos, coloca las instrucciones ejecutables dentro de `fun main()` y las declaraciones de funciones y los imports fuera de ella.
+![Ilustración de programación en Kotlin](assets/cabecera-kotlin.webp)
 
-[**Abrir la versión web**](https://dcsibon.github.io/kotlin-guia/) · [Kotlin Playground](https://play.kotlinlang.org/) · [Documentación oficial](https://kotlinlang.org/docs/home.html)
+Guía didáctica de referencia para **Programación (1.º DAW y DAM)**.
+
+Está pensada para quienes ya han trabajado con Python y empiezan a utilizar Kotlin en la JVM.
+
+Los fragmentos son ejemplos independientes salvo cuando se indica que forman un programa completo: para probarlos, coloca las instrucciones ejecutables dentro de `fun main()` y las declaraciones de funciones y los imports fuera de ella.
+
+[Kotlin Playground](https://play.kotlinlang.org/) · [Documentación oficial](https://kotlinlang.org/docs/home.html)
 
 ## 1. Preparación del entorno de desarrollo
 
