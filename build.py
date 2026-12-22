@@ -1,7 +1,7 @@
 from pathlib import Path
 import subprocess,re,html,base64
 root=Path(__file__).resolve().parent
-body=subprocess.run(['pandoc','-f','gfm','-t','html5','--section-divs','--highlight-style=pygments','README.md'],cwd=root,check=True,capture_output=True,text=True).stdout
+body=subprocess.run(['pandoc','-f','gfm','-t','html5','--section-divs','--highlight-style=pygments','guia-kotlin.md'],cwd=root,check=True,capture_output=True,text=True).stdout
 # Retain the original title anchor for shared links.
 body=body.replace('id="kotlin---repaso-general-del-lenguaje"','id="kotlin--repaso-general-del-lenguaje"',1)
 sections=re.findall(r'<section id="([^"]+)"\s+class="level2">\s*<h2>(.*?)</h2>',body,re.S)
