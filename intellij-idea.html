@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IntelliJ IDEA · Crear y abrir proyectos Kotlin/JVM</title>
+<meta name="description" content="Guía visual de IntelliJ IDEA para los primeros proyectos Kotlin/JVM de Programación, 1.º DAW.">
+<style>
+:root{color-scheme:light;--bg:#f4f6fb;--paper:#fff;--ink:#1e2739;--muted:#596479;--line:#dce1ec;--violet:#5d43b5;--light:#f0ebff;--nav:#1f2840;--green:#226a49;--greenbg:#e9f5ed;--amber:#755213;--amberbg:#fff5da;--code:#161f32}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--violet);text-underline-offset:3px}a:hover{color:#3f278d}header{position:sticky;top:0;z-index:10;background:var(--nav);color:white;min-height:60px;display:flex;align-items:center;justify-content:space-between;padding:12px clamp(15px,3vw,40px);gap:12px;box-shadow:0 2px 9px #11192d20}header a{color:#eeeaff;font-size:13px;font-weight:650;text-decoration:none}header a:hover{color:white;text-decoration:underline}header .brand{font-size:17px;font-weight:700;display:flex;gap:12px;align-items:center;white-space:nowrap}header .mark{width:26px;height:26px;flex-shrink:0;background:linear-gradient(145deg,#b397ff,#8553ff 53%,#ffb355);clip-path:polygon(0 0,100% 0,49% 50%,100% 100%,0 100%)}.layout{max-width:1510px;margin:auto;display:grid;grid-template-columns:270px minmax(0,1fr);align-items:start;gap:clamp(20px,3vw,50px);padding:24px clamp(14px,3vw,40px) 50px}.sidebar{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;border-radius:14px;background:white;border:1px solid var(--line);padding:16px}.sidebar summary{font-size:13px;font-weight:750;text-transform:uppercase;letter-spacing:.06em;list-style:none;padding-bottom:7px;color:var(--muted)}.sidebar summary::-webkit-details-marker{display:none}.sidebar nav{display:grid;gap:2px}.sidebar a{display:block;color:#34405b;font-size:13px;text-decoration:none;line-height:1.35;padding:9px 10px;border-radius:7px}.sidebar a:hover,.sidebar a.active{background:var(--light);color:var(--violet)}.main{min-width:0;width:100%;margin:auto;max-width:1010px;background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,47px);box-shadow:0 9px 28px #24304a08}.eyebrow{font-size:13px;color:var(--violet);font-weight:750;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}h1{font-size:clamp(30px,5vw,47px);letter-spacing:-.05em;line-height:1.12;color:#202942;margin:0 0 16px}h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.026em;color:#2e2354;line-height:1.2;margin:0 0 20px}h3{font-size:19px;color:#34405b;line-height:1.35;margin:26px 0 10px}p{margin:12px 0}section{border-top:2px solid #e8e4f4;margin-top:35px;padding-top:29px;scroll-margin-top:8px}ul,ol{padding-left:23px}li{margin:6px 0}.lead{font-size:17px;color:var(--muted);max-width:74ch}.note{border-left:4px solid #8064d0;background:#f5f2ff;color:#332853;padding:13px 17px;border-radius:0 9px 9px 0;margin:20px 0}.note p,.note ul{margin:7px 0}.note.good{border-color:var(--green);background:var(--greenbg);color:#205337}.note.warn{border-color:#c08a28;background:var(--amberbg);color:#6b4d13}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin:17px 0}.box{border:1px solid var(--line);border-radius:12px;background:#f8f9fc;padding:15px;min-width:0}.box h3{margin:0 0 7px;font-size:16px}.box p{font-size:14px;margin:5px 0;color:#435068}.box .tag{font-size:12px;color:var(--violet);font-weight:700}.path{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:15px 0}.path span{padding:7px 11px;background:var(--light);border:1px solid #dcd1fa;border-radius:8px;color:#4b329d;font-weight:650;font-size:14px}.path .arr{padding:0;border:0;background:none;color:#7563b8}code{font:0.91em/1.5 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;color:#50359d;background:#f1eef9;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}pre{overflow:auto;background:var(--code);color:#e6edf9;padding:17px 19px;border-radius:10px;font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;margin:16px 0;white-space:pre}pre code{font:inherit;color:inherit;background:none;padding:0;white-space:pre;overflow-wrap:normal}.tablewrap{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:10px;margin:15px 0 20px}table{border-collapse:collapse;width:100%;font-size:14px;min-width:450px}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid #dfe5f0;vertical-align:top}th{background:#e8eaf5;font-size:13px;color:#323b54}tr:nth-child(even) td{background:#f8f9fc}tr:last-child td{border-bottom:0}td:first-child{width:27%;min-width:116px;font-weight:650}td:first-child code{font-weight:600}.screenshot{border:1px solid var(--line);border-radius:13px;background:#f7f8fc;overflow:hidden;margin:20px 0}.screenshot img{display:block;width:auto;max-width:100%;max-height:680px;height:auto;margin:0 auto}.screenshot figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line)}.screenshot .fallback{padding:16px;margin:0}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;margin:15px 0}.split .box{height:100%}.split pre{font-size:12.5px;margin:8px 0}.nameflow{display:grid;grid-template-columns:1fr 40px 1fr;gap:8px;align-items:center;margin:15px 0}.nameflow .box{text-align:center}.nameflow .arrow{text-align:center;font-size:23px;color:var(--violet)}.nameflow code{font-size:14px}.highlight{font-weight:750;color:var(--green)}.choices{display:grid;gap:10px}.choice{display:grid;grid-template-columns:11px 1fr;gap:12px;align-items:start;border:1px solid var(--line);padding:12px 15px;border-radius:10px}.choice:before{content:"";width:10px;height:10px;background:#8b7bc5;border-radius:50%;margin-top:7px}.choice.good:before{background:#318258}.choice.warn:before{background:#cd992d}.choice p{margin:3px 0;font-size:14px;color:#435068}.checklist{list-style:none;padding:0;display:grid;gap:7px}.checklist li{display:flex;gap:10px;margin:0;align-items:baseline}.checklist input{accent-color:var(--violet);flex-shrink:0}.footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;text-align:center}.backtop{position:fixed;bottom:18px;right:18px;border:1px solid #cfc5ef;background:white;color:#543bab;border-radius:50%;width:43px;height:43px;display:grid;place-items:center;text-decoration:none;box-shadow:0 5px 16px #2f22551a;z-index:8;font-size:20px}.skip{position:absolute;left:8px;top:-60px;z-index:20;background:white;padding:10px}.skip:focus{top:8px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:14px;padding:15px 12px 40px}.sidebar{position:static;max-height:none}.sidebar summary{cursor:pointer;display:flex;justify-content:space-between;padding-bottom:0}.sidebar summary:after{content:"▾"}.sidebar details:not([open]) summary:after{content:"▸"}.sidebar details[open] nav{margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.main{padding:23px 20px}.split{grid-template-columns:1fr}pre{font-size:12.5px}.nameflow{grid-template-columns:1fr}.nameflow .arrow{transform:rotate(90deg)}}
+@media(max-width:420px){header .brand{font-size:14px;gap:6px}header .mark{width:20px;height:20px}header a{font-size:11px}.main{padding:20px 14px}.grid{grid-template-columns:1fr}}
+@media print{header,.sidebar,.backtop,.skip{display:none}.layout{display:block;padding:0}.main{max-width:none;border:0;padding:0;box-shadow:none}.screenshot,.box,table,pre,.note{break-inside:avoid}body{background:white;font-size:11pt}pre{color:#111;background:#f2f4f7;white-space:pre-wrap}}
+</style>
+</head>
+<body id="inicio">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header><div class="brand"><span class="mark" aria-hidden="true"></span>Kotlin · IntelliJ IDEA</div><a href="https://dcsibon.github.io/kotlin-guia/">Volver a la guía de Kotlin</a></header>
+<div class="layout">
+<aside class="sidebar"><details id="indice" open><summary>Índice</summary><nav aria-label="Apartados">
+<a href="#bienvenida">1. Pantalla de inicio</a><a href="#crear">2. Crear un proyecto Kotlin</a><a href="#nombre">3. Nombre, paquete y GroupId</a><a href="#gradle">4. Opción Gradle y Maven</a><a href="#estructura">5. Estructura y primera ejecución</a><a href="#abrir">6. Abrir un proyecto existente</a><a href="#clonar">7. Clonar desde GitHub</a><a href="#comprobacion">8. Comprobaciones y problemas</a><a href="#fuentes">Documentación oficial</a>
+</nav></details></aside>
+<main id="contenido" class="main">
+<div class="eyebrow">Programación · 1.º DAW · Kotlin/JVM</div>
+<h1>IntelliJ IDEA: crear y abrir proyectos</h1>
+<p class="lead">Guía visual para empezar a programar en Kotlin en consola. Aprende a identificar las opciones del IDE, configurar el proyecto y volver a abrir tus prácticas sin duplicarlas.</p>
+<div class="note good"><strong>Configuración recomendada para las primeras prácticas:</strong> Kotlin, sistema de construcción IntelliJ, JDK acordado en el aula y código de ejemplo. Más adelante utilizaremos Gradle cuando necesitemos gestionar bibliotecas, ejecutar pruebas y automatizar la construcción.</div>
+<p><strong>Referencia de interfaz:</strong> IntelliJ IDEA 2026.3. Las capturas son de la documentación oficial de JetBrains o Kotlin; según la versión y el sistema operativo pueden cambiar el aspecto, los nombres y algunas opciones. Los esquemas y ejemplos de configuración corresponden a esta guía, no a ventanas interactivas del IDE.</p>
+
+<section id="bienvenida">
+<h2>1. Pantalla de inicio</h2>
+<p>Al abrir IntelliJ IDEA sin ningún proyecto activo, se muestra la pantalla de bienvenida (Welcome). Decide qué acción corresponde a tu situación:</p>
+<div class="grid">
+<div class="box"><div class="tag">Desde cero</div><h3>New Project</h3><p>Crea un proyecto nuevo con lenguaje, carpeta y sistema de construcción seleccionados.</p></div>
+<div class="box"><div class="tag">Ya lo tienes en tu equipo</div><h3>Open</h3><p>Abre la carpeta raíz de un proyecto existente. No crea una copia ni un repositorio nuevo.</p></div>
+<div class="box"><div class="tag">Está en GitHub</div><h3>Clone Repository / Get from VCS</h3><p>Clona un repositorio remoto en tu equipo. Es la opción para prácticas de Classroom que todavía no has descargado.</p></div>
+<div class="box"><div class="tag">Continuar trabajando</div><h3>Recent Projects</h3><p>Vuelve a abrir un proyecto que ya has utilizado. Comprueba que sea la carpeta correcta.</p></div>
+</div>
+<p>Si hay un proyecto abierto, encuentra las opciones equivalentes en los menús <code>File → New → Project</code>, <code>File → Open</code> y <code>Git → Clone</code> (también <code>File → New → Project from Version Control</code>).</p>
+</section>
+<section id="crear">
+<h2>2. Crear un proyecto Kotlin desde cero</h2>
+<div class="path"><span>New Project</span><span class="arr">→</span><span>Kotlin</span><span class="arr">→</span><span>IntelliJ</span><span class="arr">→</span><span>Create</span></div>
+<figure class="screenshot"><a href="https://resources.jetbrains.com/help/img/idea/2026.3/kotlin-new-project-idea.png" target="_blank" rel="noopener"><img src="https://resources.jetbrains.com/help/img/idea/2026.3/kotlin-new-project-idea.png" alt="Asistente oficial New Project de Kotlin con sistema de construcción IntelliJ" loading="lazy"></a><figcaption>Captura oficial: proyecto Kotlin con constructor IntelliJ. <a href="https://www.jetbrains.com/help/idea/create-your-first-kotlin-app.html" target="_blank" rel="noopener">Fuente: JetBrains, tutorial de Kotlin</a>. <a href="https://resources.jetbrains.com/help/img/idea/2026.3/kotlin-new-project-idea.png" target="_blank" rel="noopener">Abrir imagen completa</a>.</figcaption></figure>
+<h3>Qué significa cada opción</h3>
+<div class="tablewrap"><table><thead><tr><th>Opción de la ventana</th><th>Qué hace y qué seleccionar</th></tr></thead><tbody>
+<tr><td>Language / Kotlin</td><td>Selecciona <strong>Kotlin</strong> para una aplicación JVM ordinaria. No necesitas elegir Java, Android, Kotlin Multiplatform, Spring ni otros generadores de frameworks para esta unidad.</td></tr>
+<tr><td>Name</td><td>Nombre identificativo del proyecto. Ejemplo: <code>gestion-stock</code>. Puede ser simple; no exige un nombre de dominio ni se convierte automáticamente en paquete.</td></tr>
+<tr><td>Location</td><td>Carpeta donde se crea/guarda el proyecto. Por ejemplo, <code>C:\Projects\kotlin</code> como carpeta contenedora. El asistente suele crear una subcarpeta con el nombre del proyecto; revisa la ruta final mostrada antes de pulsar Create. No vuelvas a incluir ese nombre en Location si el IDE ya lo añade.</td></tr>
+<tr><td>Create Git repository</td><td>Inicializa Git localmente. Úsalo si estás creando una práctica nueva y quieres control de versiones; si ya tienes un repositorio de Classroom clonado, no necesitas inicializarlo otra vez.</td></tr>
+<tr><td>Build system</td><td><strong>IntelliJ:</strong> construcción nativa del IDE, suficiente para empezar. <strong>Gradle:</strong> gestión reproducible de dependencias, pruebas y construcción. <strong>Maven:</strong> otra alternativa, con configuración XML. El lenguaje sigue siendo Kotlin en los tres casos.</td></tr>
+<tr><td>JDK</td><td>Kit de desarrollo de Java para compilar y ejecutar en la JVM. Selecciona la versión acordada en clase. Si no está disponible, utiliza Add JDK from Disk o Download JDK (apartado siguiente).</td></tr>
+<tr><td>Add sample code</td><td>Genera un fichero inicial con <code>fun main()</code>. Recomendado para comprobar que la instalación funciona. Desactívalo si quieres comenzar con el fichero vacío o ya dispones de código.</td></tr>
+<tr><td>Generate code with onboarding tips</td><td>Si aparece, genera comentarios de ayuda en el ejemplo (no cambia Kotlin ni la configuración). Puedes desactivarlo para mantener limpio el código.</td></tr>
+<tr><td>Use compact project structure</td><td>Si aparece, permite una estructura de carpetas reducida. Para proyecto IntelliJ básico, puede simplificar el inicio; si el profesorado entrega una plantilla, respeta su estructura. Con Gradle preferiremos la distribución estándar de fuentes y pruebas.</td></tr>
+<tr><td>Advanced Settings</td><td>Opciones adicionales según el sistema de construcción, como identificadores, versiones o configuración de Gradle. No necesitas cambiarlas si no corresponden a tu proyecto.</td></tr>
+<tr><td>Create / Cancel</td><td>Create genera el proyecto con los valores elegidos; Cancel vuelve atrás sin crear ese proyecto. Comprueba nombre y ubicación antes de confirmar.</td></tr>
+</tbody></table></div>
+<h3>Seleccionar el JDK</h3>
+<div class="choices">
+<div class="choice good"><div><strong>JDK ya instalado y detectado</strong><p>Elige la versión del aula. Por ejemplo JDK 21 si es la versión acordada, no necesariamente la más reciente. El JDK es distinto de la versión de Kotlin y de la JVM que ejecuta el propio IDE.</p></div></div>
+<div class="choice"><div><strong>Add JDK from Disk…</strong><p>Si el JDK está instalado pero no aparece, selecciona su directorio raíz de instalación, no el ejecutable java ni la carpeta bin. El IDE registrará ese SDK.</p></div></div>
+<div class="choice"><div><strong>Download JDK…</strong><p>Si falta, el IDE permite elegir versión, distribución y ubicación. Utiliza la distribución autorizada o recomendada por el centro. Requiere conexión y puede tardar; no es necesario descargar de nuevo un JDK que ya tienes instalado.</p></div></div>
+</div>
+<p>Cuando termines, pulsa <strong>Create</strong> y espera a que el IDE complete su configuración inicial. El proyecto queda en la carpeta elegida.</p>
+</section>
+
+<section id="nombre">
+<h2>3. Name, GroupId, ArtifactId y package</h2>
+<p>Aunque pueden parecerse, cumplen funciones distintas. Para las prácticas iniciales, basta con un nombre de proyecto corto y significativo.</p>
+<div class="nameflow">
+<div class="box"><div class="tag">Nombre del proyecto</div><p><code>gestion-stock</code></p><p>Nombre de la carpeta / proyecto en el IDE.</p></div><div class="arrow" aria-hidden="true">→</div>
+<div class="box"><div class="tag">Ruta en el equipo</div><p><code>C:\Projects\kotlin\gestion-stock</code></p><p>Carpeta raíz del proyecto.</p></div>
+</div>
+<div class="nameflow">
+<div class="box"><div class="tag">Dominio (ejemplo educativo)</div><p><code>iesrafaelalberti.es</code></p><p>Notación web de partida.</p></div><div class="arrow" aria-hidden="true">→</div>
+<div class="box"><div class="tag">Dominio invertido</div><p><code>es.iesrafaelalberti</code></p><p>Convención para identificar una organización.</p></div>
+</div>
+<div class="tablewrap"><table><thead><tr><th>Identificador</th><th>Ejemplo</th><th>Finalidad</th></tr></thead><tbody>
+<tr><td>Name</td><td><code>gestion-stock</code></td><td>Nombre elegido para el proyecto. Usa nombres simples, fáciles de leer, sin espacios o tildes si vas a trabajar con scripts o Git.</td></tr>
+<tr><td>Group / GroupId</td><td><code>es.iesrafaelalberti</code></td><td>Identifica el grupo u organización en sistemas de construcción y publicación de artefactos. Suele seguir la notación de dominio invertido. No es una dirección web que el programa tenga que visitar.</td></tr>
+<tr><td>Artifact / ArtifactId</td><td><code>gestion-stock</code></td><td>Identifica el producto o módulo dentro del grupo. En Maven forma parte de sus coordenadas junto con groupId y version. Puede contener guiones; no es un identificador de paquete.</td></tr>
+<tr><td>Version</td><td><code>1.0-SNAPSHOT</code></td><td>Versión del artefacto. SNAPSHOT es habitual para un artefacto Maven en desarrollo; el valor inicial puede variar según la plantilla.</td></tr>
+<tr><td>package</td><td><code>es.iesrafaelalberti.programacion.stock</code></td><td>Espacio de nombres de las declaraciones Kotlin. Por convención, segmentos en minúsculas separados por puntos, sin guiones.</td></tr>
+</tbody></table></div>
+<div class="split">
+<div class="box"><h3>Opción sencilla para empezar</h3><pre><code>gestion-stock/
+└── src/
+    └── Main.kt</code></pre><p>Para un ejercicio pequeño se puede utilizar el paquete por defecto y omitir <code>package</code>. No es necesario añadir GroupId al constructor IntelliJ si no aparece.</p></div>
+<div class="box"><h3>Opción organizada por paquetes</h3><pre><code>gestion-stock/
+└── src/
+    └── es/
+        └── iesrafaelalberti/
+            └── programacion/
+                └── stock/
+                    └── Main.kt</code></pre><p>En el fichero: <code>package es.iesrafaelalberti.programacion.stock</code>. Crea el paquete desde la raíz de fuentes. En Gradle estándar esa raíz será <code>src/main/kotlin</code>.</p></div>
+</div>
+<div class="note"><strong>Importante:</strong> no hace falta llamar al proyecto <code>es.iesrafaelalberti.gestionstock</code>. Ese estilo se reserva normalmente para el paquete o GroupId. No copies el dominio de otra organización si publicas un artefacto real; en ejercicios puedes usar <code>com.example</code> o los nombres acordados por el centro.</div>
+</section>
+
+<section id="gradle">
+<h2>4. Crear un proyecto utilizando Gradle</h2>
+<p>Gradle se encarga de reproducir la construcción del proyecto, gestionar las bibliotecas y ejecutar tareas como las pruebas. Para los primeros ejercicios no es imprescindible, pero resulta útil cuando la configuración tiene que ser compartida por el grupo.</p>
+<div class="path"><span>New Project</span><span class="arr">→</span><span>Kotlin</span><span class="arr">→</span><span>Gradle</span><span class="arr">→</span><span>Kotlin DSL</span></div>
+<figure class="screenshot"><a href="https://resources.jetbrains.com/help/img/idea/2026.3/kotlin-new-project-gradlek.png" target="_blank" rel="noopener"><img src="https://resources.jetbrains.com/help/img/idea/2026.3/kotlin-new-project-gradlek.png" alt="Asistente de proyecto Kotlin con Gradle y Kotlin DSL" loading="lazy"></a><figcaption>Captura oficial: Gradle con Kotlin DSL. <a href="https://www.jetbrains.com/help/idea/create-your-first-kotlin-app.html" target="_blank" rel="noopener">Fuente: JetBrains</a>. <a href="https://resources.jetbrains.com/help/img/idea/2026.3/kotlin-new-project-gradlek.png" target="_blank" rel="noopener">Abrir imagen completa</a>.</figcaption></figure>
+<h3>Opciones adicionales de Gradle</h3>
+<div class="tablewrap"><table><thead><tr><th>Opción</th><th>Qué elegir y por qué</th></tr></thead><tbody>
+<tr><td>Gradle DSL</td><td>El lenguaje del fichero de configuración de Gradle. <strong>Kotlin DSL</strong> genera archivos <code>.gradle.kts</code>; Groovy DSL genera <code>.gradle</code>. Recomendamos Kotlin DSL por coherencia con el lenguaje del curso.</td></tr>
+<tr><td>Group / Artifact / Version</td><td>Si aparecen, introduce los identificadores descritos en el apartado 3. No son obligatorios como datos adicionales en todas las variantes del asistente; consulta el valor generado en el script y en <code>settings.gradle.kts</code>.</td></tr>
+<tr><td>Gradle distribution</td><td><strong>Wrapper:</strong> usa la versión de Gradle configurada en el proyecto. Local installation: usa una instalación existente en el equipo, lo cual exige acordar y mantener esa versión. Recomendamos Wrapper.</td></tr>
+<tr><td>Auto-select / Gradle version</td><td>Deja la selección compatible por defecto salvo que el profesorado fije una versión concreta. Puedes desactivar Auto-select para indicar una versión soportada. No elijas versiones al azar.</td></tr>
+<tr><td>Gradle location</td><td>Si seleccionas una instalación local, indica su directorio. Con Wrapper no es necesario disponer de una instalación global de Gradle.</td></tr>
+<tr><td>Use compact project structure</td><td>Para trabajar con librerías y pruebas, conserva o elige la estructura estándar de Gradle cuando el asistente lo permita: <code>src/main/kotlin</code> y <code>src/test/kotlin</code>.</td></tr>
+</tbody></table></div>
+<figure class="screenshot"><a href="https://kotlinlang.org/docs/images/jvm-new-gradle-project-advanced.png" target="_blank" rel="noopener"><img src="https://kotlinlang.org/docs/images/jvm-new-gradle-project-advanced.png" alt="Configuración avanzada de Gradle y selección de distribución en un proyecto Kotlin/JVM" loading="lazy"></a><figcaption>Captura oficial del apartado de opciones avanzadas de Gradle. <a href="https://kotlinlang.org/docs/get-started-with-jvm-gradle-project.html" target="_blank" rel="noopener">Fuente: documentación de Kotlin</a>. <a href="https://kotlinlang.org/docs/images/jvm-new-gradle-project-advanced.png" target="_blank" rel="noopener">Abrir imagen completa</a>.</figcaption></figure>
+<p>Tras pulsar Create, Gradle puede descargar su distribución, el plugin de Kotlin y dependencias. Espera a que termine la sincronización. No confundas la versión de Gradle con la de Kotlin ni con la del JDK.</p>
+<h3>¿Y Maven?</h3>
+<p>Es una alternativa a Gradle. Describe el proyecto en <code>pom.xml</code>, normalmente usando <code>groupId</code>, <code>artifactId</code> y <code>version</code>. No necesitamos configurarlo para los ejercicios iniciales. Si una plantilla ya utiliza Maven, debes abrirla como tal en lugar de crear otro proyecto.</p>
+</section>
+
+<section id="estructura">
+<h2>5. Estructura del proyecto y primera ejecución</h2>
+<p>La raíz es la carpeta que contiene nuestro código fuente y los ficheros que definen el proyecto. El árbol generado depende de la versión, el constructor y las opciones de estructura.</p>
+<div class="split">
+<div class="box"><h3>IntelliJ · estructura simple</h3><pre><code>gestion-stock/
+├── .idea/
+├── src/
+│   └── Main.kt
+├── .gitignore
+└── out/         (al compilar)</code></pre><p><code>.idea</code> contiene configuración del IDE; <code>src</code> contiene código fuente; <code>out</code> puede aparecer al compilar. Puede haber otros archivos o carpetas según la plantilla.</p></div>
+<div class="box"><h3>Gradle · estructura estándar</h3><pre><code>gestion-stock/
+├── gradle/wrapper/
+├── gradlew
+├── gradlew.bat
+├── build.gradle.kts
+├── settings.gradle.kts
+└── src/
+    ├── main/kotlin/
+    │   └── Main.kt
+    └── test/kotlin/
+        └── ...</code></pre><p>El script de construcción define plugins y dependencias. La carpeta de pruebas puede crearse posteriormente. Conserva los archivos del Wrapper al compartir el proyecto.</p></div>
+</div>
+<figure class="screenshot"><a href="https://resources.jetbrains.com/help/img/idea/2026.3/kotlin_main_kt_intellij.png" target="_blank" rel="noopener"><img src="https://resources.jetbrains.com/help/img/idea/2026.3/kotlin_main_kt_intellij.png" alt="Vista oficial del código fuente Main.kt en el proyecto IntelliJ" loading="lazy"></a><figcaption>Localización del fichero principal. <a href="https://www.jetbrains.com/help/idea/create-your-first-kotlin-app.html" target="_blank" rel="noopener">Fuente: JetBrains</a>. <a href="https://resources.jetbrains.com/help/img/idea/2026.3/kotlin_main_kt_intellij.png" target="_blank" rel="noopener">Abrir imagen completa</a>.</figcaption></figure>
+<h3>Ejecutar el programa</h3>
+<ol><li>Abre <code>Main.kt</code> desde Project.</li><li>Comprueba que contiene una función <code>main()</code>.</li><li>Pulsa el triángulo verde de ejecución junto a la función, o selecciona <strong>Run</strong> en el menú contextual.</li><li>Observa la salida de la consola en la herramienta Run. Si utilizas <code>readln()</code>, escribe la entrada ahí y pulsa Enter.</li></ol>
+<pre><code>fun main() {
+    println("Introduce tu nombre:")
+    val nombre = readln()
+    println("Hola, $nombre")
+}</code></pre>
+<figure class="screenshot"><a href="https://resources.jetbrains.com/help/img/idea/2026.3/kotlin_create_first_app_run_1.png" target="_blank" rel="noopener"><img src="https://resources.jetbrains.com/help/img/idea/2026.3/kotlin_create_first_app_run_1.png" alt="Menú Run mostrado junto a la función main" loading="lazy"></a><figcaption>Ejecutar desde el margen del editor. <a href="https://www.jetbrains.com/help/idea/create-your-first-kotlin-app.html" target="_blank" rel="noopener">Fuente: JetBrains</a>. <a href="https://resources.jetbrains.com/help/img/idea/2026.3/kotlin_create_first_app_run_1.png" target="_blank" rel="noopener">Abrir imagen completa</a>.</figcaption></figure>
+<p>En IntelliJ IDEA, <code>MainKt</code> es el nombre de clase JVM generado normalmente a partir de un fichero <code>Main.kt</code> con funciones de nivel superior. No necesitas escribir esa clase tú mismo.</p>
+</section>
+
+<section id="abrir">
+<h2>6. Abrir un proyecto existente</h2>
+<div class="path"><span>Open</span><span class="arr">→</span><span>Seleccionar raíz</span><span class="arr">→</span><span>Open / OK</span><span class="arr">→</span><span>Configurar si es necesario</span></div>
+<p>En la pantalla de bienvenida elige <strong>Open</strong> (o <code>File → Open</code> si ya tienes un proyecto abierto). Aparecerá el selector de archivos de tu sistema operativo. No se trata de generar un proyecto nuevo.</p>
+<div class="tablewrap"><table><thead><tr><th>Opción en el selector</th><th>Uso</th></tr></thead><tbody>
+<tr><td>Ruta / Location</td><td>Navega hasta el lugar donde guardaste o clonaste la práctica. Puedes introducir la ruta directamente cuando el selector lo permita.</td></tr>
+<tr><td>Carpeta</td><td>Selecciona la <strong>raíz</strong> del proyecto, la que contiene los archivos de configuración (y la carpeta de fuentes). No selecciones únicamente <code>src</code> o <code>Main.kt</code>.</td></tr>
+<tr><td>Open / OK</td><td>Abre la carpeta seleccionada. No copia los archivos ni cambia el repositorio. Si se ofrece <strong>Open as Project</strong> al seleccionar un archivo de construcción, elige esa opción para importarlo como proyecto.</td></tr>
+<tr><td>Cancel</td><td>Cancela el diálogo de apertura.</td></tr>
+</tbody></table></div>
+<div class="split">
+<div class="box"><h3>✅ Correcto</h3><pre><code>📁 gestion-stock/  ← abrir
+   ├── .idea/ o build.gradle.kts
+   └── src/
+       └── Main.kt</code></pre><p>El IDE puede detectar la configuración y las fuentes.</p></div>
+<div class="box"><h3>✕ No abrir solo</h3><pre><code>📁 gestion-stock/
+   └── 📁 src/    ← no
+       └── Main.kt ← no</code></pre><p>Abrir únicamente el archivo no equivale a cargar la configuración del proyecto.</p></div>
+</div>
+<h3>Qué configuración importar</h3>
+<p>Si IntelliJ detecta varias configuraciones existentes, selecciona la que ya usa el repositorio:</p>
+<ul><li><strong>Proyecto IntelliJ:</strong> abre la carpeta con su configuración del IDE.</li><li><strong>Gradle:</strong> abre la raíz con <code>settings.gradle.kts</code> / <code>build.gradle.kts</code> o sus variantes Groovy; deja que Gradle sincronice.</li><li><strong>Maven:</strong> abre la raíz que contiene <code>pom.xml</code> e importa Maven.</li><li><strong>Solo código fuente:</strong> si no hay definición del proyecto, se puede importar desde fuentes existentes mediante el asistente del IDE, seleccionar las raíces de código y el JDK. Si la práctica tiene una plantilla, sigue sus instrucciones.</li></ul>
+<h3>¿Abrir en esta ventana o en otra?</h3>
+<div class="grid">
+<div class="box"><h3>New Window</h3><p>Abre el proyecto en otra ventana y mantiene el anterior abierto. Útil cuando quieres comparar dos prácticas.</p></div>
+<div class="box"><h3>This Window / Current Window</h3><p>Cierra o sustituye el proyecto de la ventana actual. No borra los ficheros del proyecto anterior.</p></div>
+<div class="box"><h3>Cancel / Attach (si aparece)</h3><p>Cancel no abre el proyecto. Attach añade un proyecto al contexto actual si esa opción está disponible; para prácticas independientes, utiliza una ventana distinta o la actual.</p></div>
+</div>
+<h3>Trust Project: confianza y seguridad</h3>
+<figure class="screenshot"><a href="https://resources.jetbrains.com/help/img/idea/2026.3/untrusted_project_first_open.png" target="_blank" rel="noopener"><img src="https://resources.jetbrains.com/help/img/idea/2026.3/untrusted_project_first_open.png" alt="Ventana oficial de confianza de un proyecto sin verificar" loading="lazy"></a><figcaption>Captura del diálogo de confianza. <a href="https://www.jetbrains.com/help/idea/project-security.html" target="_blank" rel="noopener">Fuente: JetBrains, Project security</a>. <a href="https://resources.jetbrains.com/help/img/idea/2026.3/untrusted_project_first_open.png" target="_blank" rel="noopener">Abrir imagen completa</a>.</figcaption></figure>
+<div class="choices">
+<div class="choice good"><div><strong>Trust Project</strong><p>Para un proyecto propio o una plantilla verificada del profesor. Permite cargar plugins y dependencias, ejecutar scripts de construcción y utilizar todas las funciones del IDE.</p></div></div>
+<div class="choice warn"><div><strong>Preview in Safe Mode</strong><p>Para una procedencia desconocida: permite revisar el contenido antes de permitir ejecución y construcción. Si no puedes verificar su origen, no confíes en él.</p></div></div>
+<div class="choice"><div><strong>Don't Open</strong><p>Cancela la apertura.</p></div></div>
+</div>
+<p>Si aparecen opciones para confiar automáticamente en todos los proyectos de una carpeta o excluir rutas de Microsoft Defender, déjalas sin marcar salvo que exista una política explícita del centro. No son necesarias para aprender Kotlin.</p>
+</section>
+
+<section id="clonar">
+<h2>7. Clonar un proyecto desde GitHub Classroom</h2>
+<p>Cuando el profesor entrega una práctica mediante GitHub Classroom, el repositorio ya existe. Si todavía no lo tienes en local, clónalo; si ya lo clonaste, utiliza Open.</p>
+<div class="path"><span>Aceptar práctica</span><span class="arr">→</span><span>Copiar URL del repositorio</span><span class="arr">→</span><span>Clone Repository</span><span class="arr">→</span><span>Clone</span></div>
+<figure class="screenshot"><a href="https://resources.jetbrains.com/help/img/idea/2026.3/get-from-vc-git.png" target="_blank" rel="noopener"><img src="https://resources.jetbrains.com/help/img/idea/2026.3/get-from-vc-git.png" alt="Diálogo oficial de clonado de repositorio Git en IntelliJ IDEA" loading="lazy"></a><figcaption>Captura oficial del diálogo de clonado. <a href="https://www.jetbrains.com/help/idea/set-up-a-git-repository.html" target="_blank" rel="noopener">Fuente: JetBrains, Set up a Git repository</a>. <a href="https://resources.jetbrains.com/help/img/idea/2026.3/get-from-vc-git.png" target="_blank" rel="noopener">Abrir imagen completa</a>.</figcaption></figure>
+<div class="tablewrap"><table><thead><tr><th>Opción</th><th>Qué indicar</th></tr></thead><tbody>
+<tr><td>Repository URL / URL</td><td>URL del repositorio de tu práctica. En el caso de SSH, copia la URL SSH desde GitHub y utiliza la clave que ya tienes configurada. Ejemplo ficticio: <code>git@github.com:organizacion/practica-alumno.git</code>.</td></tr>
+<tr><td>GitHub</td><td>Permite seleccionar repositorios de la cuenta vinculada. Si trabajas con URL SSH y tienes las claves configuradas, normalmente puedes usar el campo URL sin añadir una cuenta al IDE.</td></tr>
+<tr><td>Directory</td><td>Ubicación de la copia local. Comprueba que es una carpeta nueva/vacía y que no existe ya otra copia del ejercicio.</td></tr>
+<tr><td>Shallow clone</td><td>Si aparece, limita el historial descargado. Para las prácticas y el seguimiento de commits, conserva el historial completo (desmarcado).</td></tr>
+<tr><td>Clone</td><td>Descarga el repositorio y lo abre como proyecto. Si ya fue clonado mediante terminal, no repitas el clonado; abre la carpeta.</td></tr>
+</tbody></table></div>
+<p>También puedes seguir utilizando Git desde la terminal, como en las prácticas de Python:</p>
+<pre><code>git clone git@github.com:organizacion/practica-alumno.git
+cd practica-alumno</code></pre>
+<p>Ahora utiliza <strong>Open</strong> sobre esa carpeta. Respeta la configuración de construcción que haya preparado el profesor.</p>
+</section>
+
+<section id="comprobacion">
+<h2>8. Comprobaciones antes de empezar</h2>
+<ul class="checklist"><li><input type="checkbox" id="c1"><label for="c1">He seleccionado el proyecto o repositorio de la práctica correcta.</label></li><li><input type="checkbox" id="c2"><label for="c2">Sé dónde está su carpeta raíz.</label></li><li><input type="checkbox" id="c3"><label for="c3">He elegido el JDK acordado en el aula.</label></li><li><input type="checkbox" id="c4"><label for="c4">El IDE ha terminado la sincronización o configuración inicial.</label></li><li><input type="checkbox" id="c5"><label for="c5">El programa contiene un <code>main()</code> y puedo ejecutarlo.</label></li><li><input type="checkbox" id="c6"><label for="c6">Si uso Classroom, trabajo en el repositorio clonado, no en otra copia.</label></li></ul>
+<h3>Problemas habituales</h3>
+<div class="tablewrap"><table><thead><tr><th>Problema</th><th>Qué revisar</th></tr></thead><tbody>
+<tr><td>No aparece Kotlin</td><td>Comprueba que estás creando un proyecto de lenguaje Kotlin. Si la opción no está disponible, revisa la instalación y la configuración del plugin de Kotlin en Settings → Plugins.</td></tr>
+<tr><td>JDK incorrecto o ausente</td><td>En File → Project Structure, revisa Project SDK y el SDK del módulo. En proyectos Gradle comprueba también el JDK que ejecuta Gradle en Settings → Build, Execution, Deployment → Build Tools → Gradle.</td></tr>
+<tr><td>No aparece el botón Run</td><td>La función <code>main()</code> debe estar en un fichero Kotlin dentro de una raíz de código fuente reconocida. Si es Gradle, espera a que finalice la importación.</td></tr>
+<tr><td>Gradle no sincroniza</td><td>Lee el mensaje de error: JDK incompatible, versión de Gradle, red o dependencias. No borres los archivos del Wrapper ni cambies la versión sin entender la causa.</td></tr>
+<tr><td>El proyecto no tiene mis cambios</td><td>Comprueba la ruta local y el repositorio remoto; quizá abriste otra copia. En Git, revisa <code>git status</code> y <code>git remote -v</code>.</td></tr>
+<tr><td>El IDE está en Safe Mode</td><td>Verifica la procedencia y solo confía en el proyecto si es legítimo. No desactives protecciones generales del equipo para resolverlo.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="fuentes">
+<h2>Documentación oficial</h2>
+<ul>
+<li><a href="https://www.jetbrains.com/help/idea/create-your-first-kotlin-app.html" target="_blank" rel="noopener">JetBrains — Tutorial: Create your first Kotlin application</a>.</li>
+<li><a href="https://www.jetbrains.com/help/idea/new-project-wizard.html" target="_blank" rel="noopener">JetBrains — Create a new project</a>.</li>
+<li><a href="https://kotlinlang.org/docs/jvm-get-started.html" target="_blank" rel="noopener">Kotlin — Create a console app</a>.</li>
+<li><a href="https://kotlinlang.org/docs/get-started-with-jvm-gradle-project.html" target="_blank" rel="noopener">Kotlin — Get started with Gradle and Kotlin/JVM</a>.</li>
+<li><a href="https://www.jetbrains.com/help/idea/import-project-or-module-wizard.html" target="_blank" rel="noopener">JetBrains — Import projects</a>.</li>
+<li><a href="https://www.jetbrains.com/help/idea/open-close-and-move-projects.html" target="_blank" rel="noopener">JetBrains — Open, move, and close projects</a>.</li>
+<li><a href="https://www.jetbrains.com/help/idea/project-security.html" target="_blank" rel="noopener">JetBrains — Project security</a>.</li>
+<li><a href="https://www.jetbrains.com/help/idea/set-up-a-git-repository.html" target="_blank" rel="noopener">JetBrains — Set up a Git repository</a>.</li>
+</ul>
+<p>Capturas enlazadas desde la documentación oficial. Si alguna no carga o la interfaz ha cambiado, consulta el enlace de su fuente.</p>
+</section>
+<footer class="footer">Programación · 1.º DAW · <a href="https://dcsibon.github.io/kotlin-guia/">Volver a la guía de Kotlin</a></footer>
+</main></div>
+<a class="backtop" href="#inicio" aria-label="Volver arriba">↑</a>
+<script>
+(()=>{let d=document.querySelector('#indice');if(matchMedia('(max-width:850px)').matches)d.open=false;let links=[...document.querySelectorAll('nav a')];links.forEach(l=>l.addEventListener('click',()=>{if(matchMedia('(max-width:850px)').matches)d.open=false}));let sections=[...document.querySelectorAll('main section')];let scheduled=false;function active(){let s=sections[0];for(let x of sections){if(x.getBoundingClientRect().top<=155)s=x;else break}links.forEach(l=>{let yes=l.hash==='#'+s.id;l.classList.toggle('active',yes);if(yes)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current')});scheduled=false}window.addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(active)}},{passive:true});active();document.querySelectorAll('figure img').forEach(img=>img.addEventListener('error',()=>{let p=document.createElement('p');p.className='fallback';p.textContent='La captura no está disponible. Abre la imagen o consulta la fuente desde el enlace inferior.';img.replaceWith(p)}));})();
+</script>
+</body></html>

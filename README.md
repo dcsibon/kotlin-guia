@@ -4,7 +4,15 @@ Guía didáctica de referencia para **Programación (1.º DAW)**. Está pensada 
 
 [**Abrir la versión web**](https://dcsibon.github.io/kotlin-guia/) · [Kotlin Playground](https://play.kotlinlang.org/) · [Documentación oficial](https://kotlinlang.org/docs/home.html)
 
-## 1. Características principales
+## 1. Preparación del entorno de desarrollo
+
+Para desarrollar nuestras primeras aplicaciones de consola en Kotlin utilizaremos **IntelliJ IDEA**, seleccionando Kotlin/JVM como entorno de desarrollo.
+
+La siguiente guía visual explica cómo crear, configurar, abrir y ejecutar proyectos, incluyendo la gestión de repositorios de GitHub Classroom.
+
+**[Abrir guía visual de IntelliJ IDEA](intellij-idea.html)**
+
+## 2. Características principales
 
 Kotlin es un lenguaje de programación desarrollado por JetBrains, presentado en 2011 y cuya primera versión estable apareció en 2016.
 
@@ -38,7 +46,7 @@ A diferencia de Python:
 - No es necesario definir una clase para implementar `main()`.
 - Las funciones se declaran mediante `fun`.
 
-## 2. Nomenclatura y convenciones
+## 3. Nomenclatura y convenciones
 
 | Elemento | Nomenclatura | Ejemplo |
 |---|---|---|
@@ -74,9 +82,43 @@ A diferencia de Python:
 
 El sistema de documentación de Kotlin se denomina **KDoc**, equivalente en propósito a Javadoc o a los docstrings de Python.
 
-## 3. Tipos de datos
+### Paquetes e importaciones
 
-### 3.1. Tipos básicos
+Los paquetes organizan las declaraciones (funciones, clases, etc.) en espacios de nombres. Se declaran al inicio del fichero con `package`; las importaciones (`import`) permiten utilizar declaraciones de otros paquetes sin escribir su nombre completo.
+
+| Python | Kotlin |
+|---|---|
+| `import math` | `import kotlin.math.*` |
+| `from math import sqrt` | `import kotlin.math.sqrt` |
+| `from math import sqrt as raiz` | `import kotlin.math.sqrt as raiz` |
+
+La importación con `*` introduce los nombres directamente en el ámbito; no equivale a importar un objeto módulo de Python (`sqrt()` se utiliza sin el prefijo `math`).
+
+Por ejemplo, dentro de la raíz de fuentes del proyecto:
+
+```kotlin
+// utilidades/Operaciones.kt
+package utilidades
+
+fun sumar(a: Int, b: Int): Int {
+    return a + b
+}
+```
+
+```kotlin
+// Main.kt
+import utilidades.sumar
+
+fun main() {
+    println(sumar(5, 3)) // 8
+}
+```
+
+`package` precede a los imports y las declaraciones. Por convención, la estructura de carpetas refleja los nombres de los paquetes; en proyectos pequeños se puede omitir `package` (paquete por defecto). El nombre del fichero o del proyecto no define por sí mismo el paquete.
+
+## 4. Tipos de datos
+
+### 4.1. Tipos básicos
 
 | Tipo | Tamaño | Ejemplo |
 |---|---:|---|
@@ -102,7 +144,7 @@ val letra: Char = 'A'
 val nombre: String = "Diego"
 ```
 
-### 3.2. Inferencia de tipos
+### 4.2. Inferencia de tipos
 
 Kotlin puede deducir el tipo a partir del valor asignado.
 
@@ -122,7 +164,7 @@ dato = 20       // Correcto
 dato = "Hola"   // Error de compilación
 ```
 
-### 3.3. Otros tipos especiales
+### 4.3. Otros tipos especiales
 
 | Tipo | Significado |
 |---|---|
@@ -223,7 +265,7 @@ fun calcularTotal(precio: Double, cantidad: Int): Double {
 
 `TODO()` tiene tipo de retorno `Nothing`, ya que siempre lanza un `NotImplementedError`. Por ello, el compilador acepta temporalmente una función pendiente de implementar aunque todavía no devuelva el tipo de dato indicado en su cabecera.
 
-### 3.4. Cadenas de caracteres
+### 4.4. Cadenas de caracteres
 
 Las cadenas son inmutables y permiten interpolación mediante `$`.
 
@@ -285,7 +327,30 @@ val mensaje = """
 """.trimIndent()
 ```
 
-## 4. Declaración de variables: val vs var
+**Formateo de cadenas y números (Kotlin/JVM)**
+
+La interpolación `$` inserta valores, pero para controlar su presentación —por ejemplo, mostrar un precio con dos decimales— podemos usar `format()`.
+
+```python
+precio = 19.5
+print(f"Precio: {precio:.2f} €")
+```
+
+```kotlin
+val precio = 19.5
+println("Precio: %.2f €".format(precio))
+```
+
+| Formato | Significado |
+|---|---|
+| `%s` | Cadena de caracteres |
+| `%d` | Número entero |
+| `%.2f` | Decimal con dos cifras decimales |
+| `%05d` | Entero de cinco posiciones, rellenado con ceros |
+
+El separador decimal depende de la configuración regional. Si necesitamos que sea siempre un punto, podemos especificarla: `"%.2f".format(java.util.Locale.US, precio)`.
+
+## 5. Declaración de variables: val vs var
 
 ![Comparación visual entre val y var](assets/val-var.svg)
 
@@ -369,7 +434,7 @@ fun main() {
 }
 ```
 
-## 5. Null Safety
+## 6. Null Safety
 
 Una de las características más importantes de Kotlin es el tratamiento de los valores nulos.
 
@@ -473,7 +538,25 @@ También es posible encadenar accesos seguros, como `nombre?.trim()?.uppercase()
 
 El IDE puede ofrecer soluciones automáticas como añadir `?.` o `!!`, pero debemos elegir el comportamiento correcto. `!!` no resuelve el caso nulo: lo convierte en un posible fallo en tiempo de ejecución. El objetivo no es eliminar avisos del IDE a cualquier precio, sino decidir qué significa un valor ausente en nuestro programa.
 
-## 6. Conversiones de tipos
+**Tipos genéricos y elementos nulables**
+
+Los tipos de las colecciones se indican entre `<` y `>` (por ejemplo, `List<Int>` contiene enteros y `Map<String, Double>` asocia cadenas a decimales). La posición de `?` determina qué puede ser nulo:
+
+| Tipo | Significado |
+|---|---|
+| `List<String>` | Lista no nula de cadenas no nulas |
+| `List<String?>` | Lista no nula que admite elementos nulos |
+| `List<String>?` | La propia lista puede ser nula; sus elementos no |
+| `List<String?>?` | Tanto la lista como sus elementos pueden ser nulos |
+
+```kotlin
+val nombres: List<String?> = listOf("Ana", null)
+val longitud: Int? = nombres[1]?.length // null
+val lista: List<String>? = null
+println(lista?.size) // null
+```
+
+## 7. Conversiones de tipos
 
 Kotlin no realiza conversiones numéricas implícitas en las asignaciones entre variables de distintos tipos.
 
@@ -557,7 +640,7 @@ val texto = dato as String
 val numero = dato as? Int // null
 ```
 
-## 7. Entrada y salida de datos
+## 8. Entrada y salida de datos
 
 ### Salida estándar
 
@@ -631,9 +714,9 @@ fun main() {
 
 También existen lectores de Java como `System.in.reader()` que permiten leer un carácter (retornan su código como Int, o -1 al terminar) o bloques de caracteres. En una terminal normal, la entrada suele quedar retenida hasta pulsar Enter; leer directamente una tecla sin Enter necesita manejo específico de terminal. Para evitar problemas de almacenamiento intermedio, no conviene mezclar `Scanner`, `readln()` y otros lectores del mismo flujo en un programa.
 
-## 8. Operadores
+## 9. Operadores
 
-### 8.1. Aritméticos
+### 9.1. Aritméticos
 
 | Operador | Operación |
 |---|---|
@@ -666,7 +749,7 @@ fun main() {
 }
 ```
 
-### 8.2. Relacionales
+### 9.2. Relacionales
 
 | Operador | Operación |
 |---|---|
@@ -681,7 +764,7 @@ fun main() {
 
 `==` compara la igualdad según `equals()`, mientras que `===` comprueba si dos referencias apuntan al mismo objeto. Para tipos primitivos representados como tales, la igualdad referencial puede equivaler a la comparación de valores.
 
-### 8.3. Lógicos
+### 9.3. Lógicos
 
 | Kotlin | Python |
 |---|---|
@@ -697,7 +780,7 @@ val bloqueado = !activo
 
 Los operadores `&&` y `||` realizan una evaluación en cortocircuito: el segundo operando solo se evalúa cuando es necesario determinar el resultado de la expresión.
 
-### 8.4. Asignación
+### 9.4. Asignación
 
 ```kotlin
 var numero = 10
@@ -712,7 +795,7 @@ numero++
 numero--
 ```
 
-### 8.5. Pertenencia y rangos
+### 9.5. Pertenencia y rangos
 
 ```kotlin
 val edad = 25
@@ -728,7 +811,7 @@ val nombres = listOf("Ana", "Luis")
 "Pedro" !in nombres // true
 ```
 
-## 9. Expresiones y sentencias
+## 10. Expresiones y sentencias
 
 Una **expresión** produce un valor. Una **sentencia** realiza una acción.
 
@@ -758,9 +841,9 @@ val numero = try {
 
 Sin embargo, las asignaciones y los bucles `for` y `while` no son expresiones que produzcan un valor utilizable.
 
-## 10. Estructuras de control de flujo
+## 11. Estructuras de control de flujo
 
-### 10.1. Condicional simple
+### 11.1. Condicional simple
 
 ```kotlin
 if (edad >= 18) {
@@ -768,7 +851,7 @@ if (edad >= 18) {
 }
 ```
 
-### 10.2. Condicional doble
+### 11.2. Condicional doble
 
 ```kotlin
 if (edad >= 18) {
@@ -778,7 +861,7 @@ if (edad >= 18) {
 }
 ```
 
-### 10.3. Condicional múltiple
+### 11.3. Condicional múltiple
 
 ```kotlin
 if (nota >= 9) {
@@ -792,7 +875,7 @@ if (nota >= 9) {
 }
 ```
 
-### 10.4. Estructura when
+### 11.4. Estructura when
 
 Equivalente al `switch` de Java, aunque mucho más flexible.
 
@@ -832,9 +915,9 @@ val calificacion = when {
 
 No necesita `break` al finalizar cada alternativa.
 
-## 11. Estructuras repetitivas
+## 12. Estructuras repetitivas
 
-### 11.1. Rangos
+### 12.1. Rangos
 
 Antes de estudiar `for`, es importante conocer los rangos y progresiones.
 
@@ -848,7 +931,7 @@ Antes de estudiar `for`, es importante conocer los rangos y progresiones.
 | `5 downTo 1` | `range(5, 0, -1)` |
 | `1..9 step 2` | `range(1, 10, 2)` |
 
-### 11.2. Bucle for
+### 12.2. Bucle for
 
 ```kotlin
 for (i in 1..5) {
@@ -935,9 +1018,9 @@ val (indice, nombre) = primerElemento
 // val nombre = primerElemento.component2()
 ```
 
-Kotlin no dispone de un tipo tupla general como Python. Sí tiene `Pair<A, B>` y `Triple<A, B, C>`, que también permiten desestructurarse (ver 12.8). Las `data class` generan automáticamente estas funciones para sus propiedades del constructor principal.
+Kotlin no dispone de un tipo tupla general como Python. Sí tiene `Pair<A, B>` y `Triple<A, B, C>`, que también permiten desestructurarse (ver 13.8). Las `data class` generan automáticamente estas funciones para sus propiedades del constructor principal.
 
-### 11.3. Bucle while
+### 12.3. Bucle while
 
 ```kotlin
 var contador = 1
@@ -948,7 +1031,7 @@ while (contador <= 5) {
 }
 ```
 
-### 11.4. Bucle do-while
+### 12.4. Bucle do-while
 
 A diferencia de Python, Kotlin incorpora esta estructura de forma nativa.
 
@@ -963,7 +1046,7 @@ do {
 
 Resulta especialmente útil para menús y validación de entradas sin recurrir a bucles infinitos.
 
-### 11.5. Función repeat()
+### 12.5. Función repeat()
 
 ```kotlin
 repeat(5) {
@@ -979,7 +1062,7 @@ repeat(5) { indice ->
 }
 ```
 
-### 11.6. Alteración del flujo
+### 12.6. Alteración del flujo
 
 | Sentencia | Función |
 |---|---|
@@ -1031,9 +1114,9 @@ Si utilizáramos solo `break`, también se ejecutaría el bucle exterior para `i
 
 Como norma, conviene no abusar de estas construcciones. En ocasiones, separar la búsqueda en una función y usar un `return` puede ser más claro; cuando hay bucles anidados y la intención es terminar uno concreto, las etiquetas permiten expresarla directamente.
 
-## 12. Funciones
+## 13. Funciones
 
-### 12.1. Sintaxis general
+### 13.1. Sintaxis general
 
 ```kotlin
 fun nombreFuncion(parametro: Tipo): TipoRetorno {
@@ -1055,7 +1138,7 @@ fun main() {
 }
 ```
 
-### 12.2. Funciones sin retorno
+### 13.2. Funciones sin retorno
 
 ```kotlin
 fun saludar(nombre: String): Unit {
@@ -1071,7 +1154,7 @@ fun saludar(nombre: String) {
 }
 ```
 
-### 12.3. Funciones de expresión única
+### 13.3. Funciones de expresión única
 
 ```kotlin
 fun sumar(a: Int, b: Int): Int = a + b
@@ -1083,7 +1166,7 @@ También permite inferir el tipo de retorno en este caso.
 fun sumar(a: Int, b: Int) = a + b
 ```
 
-### 12.4. Parámetros con valores por defecto
+### 13.4. Parámetros con valores por defecto
 
 ```kotlin
 fun saludar(nombre: String, saludo: String = "Hola") {
@@ -1094,7 +1177,7 @@ saludar("Diego")
 saludar("Diego", "Buenos días")
 ```
 
-### 12.5. Argumentos nombrados
+### 13.5. Argumentos nombrados
 
 ```kotlin
 fun calcularTotal(
@@ -1114,7 +1197,7 @@ val total = calcularTotal(
 )
 ```
 
-### 12.6. Número variable de argumentos
+### 13.6. Número variable de argumentos
 
 ```kotlin
 fun sumar(vararg numeros: Int): Int {
@@ -1126,7 +1209,7 @@ println(sumar(1, 2, 3, 4))
 
 Similar a `*args` en Python.
 
-### 12.7. Sobrecarga de funciones
+### 13.7. Sobrecarga de funciones
 
 Kotlin permite definir varias funciones con el mismo nombre y diferentes listas de parámetros.
 
@@ -1144,7 +1227,7 @@ fun sumar(a: Int, b: Int, c: Int): Int {
 }
 ```
 
-### 12.8. Retorno de varios valores
+### 13.8. Retorno de varios valores
 
 Kotlin no dispone de tuplas generales como Python, pero incorpora `Pair` y `Triple`.
 
@@ -1158,7 +1241,7 @@ val (suma, resta) = calcular(10, 5)
 
 Para estructuras más complejas, es preferible utilizar una `data class`.
 
-### 12.9. Funciones lambda
+### 13.9. Funciones lambda
 
 ```kotlin
 val sumar: (Int, Int) -> Int = { a, b -> a + b }
@@ -1172,7 +1255,7 @@ Con un único parámetro puede utilizarse el identificador implícito `it`.
 val cuadrado: (Int) -> Int = { it * it }
 ```
 
-### 12.10. Funciones de orden superior
+### 13.10. Funciones de orden superior
 
 Son funciones que reciben otras funciones como parámetros o las devuelven.
 
@@ -1262,7 +1345,7 @@ println(operacion(10, 5)) // 50
 
 La principal diferencia es que Kotlin utiliza `::` para obtener una referencia a una función declarada mediante `fun`, mientras que en Python basta con utilizar su nombre sin paréntesis.
 
-### 12.11. Funciones de extensión
+### 13.11. Funciones de extensión
 
 Permiten añadir funcionalidad a un tipo existente sin modificar su clase ni heredar de ella.
 
@@ -1274,7 +1357,7 @@ fun String.contarVocales(): Int {
 println("Hola".contarVocales()) // 2
 ```
 
-## 13. Estructuras de datos complejas
+## 14. Estructuras de datos complejas
 
 Kotlin diferencia entre arrays y colecciones. Además, las colecciones pueden proporcionar una interfaz de solo lectura o una interfaz mutable.
 
@@ -1294,7 +1377,7 @@ Kotlin diferencia entre arrays y colecciones. Además, las colecciones pueden pr
 
 Los conjuntos y mapas pueden mantener un orden de iteración dependiendo de su implementación, pero no se accede a ellos mediante posiciones como en una lista. La interfaz de solo lectura no garantiza que el objeto subyacente no pueda modificarse desde otra referencia mutable.
 
-### 13.1. Arrays
+### 14.1. Arrays
 
 Estructuras de tamaño fijo cuyos elementos pueden modificarse.
 
@@ -1341,7 +1424,7 @@ println(numeros.contentToString())
 
 Los índices comienzan en cero y no se admiten índices negativos como en Python.
 
-### 13.2. Listas (List y MutableList)
+### 14.2. Listas (List y MutableList)
 
 Colecciones ordenadas que permiten elementos duplicados.
 
@@ -1361,6 +1444,22 @@ Lista vacía:
 
 ```kotlin
 val numeros = mutableListOf<Int>()
+```
+
+Otras formas de inicialización:
+
+```kotlin
+val nombres = emptyList<String>() // Lista de solo lectura vacía
+val ceros = MutableList(5) { 0 } // [0, 0, 0, 0, 0]
+val cuadrados = List(5) { it * it } // [0, 1, 4, 9, 16]
+```
+
+La lambda recibe el índice de cada posición, desde cero. Para acceder sin lanzar una excepción si el índice no existe, usamos `getOrNull()` (también disponible para arrays):
+
+```kotlin
+val numeros = listOf(10, 20, 30)
+println(numeros.getOrNull(1)) // 20
+println(numeros.getOrNull(8)) // null
 ```
 
 Operaciones principales:
@@ -1391,7 +1490,7 @@ numeros.sort()
 println(numeros) // [20, 30, 40]
 ```
 
-### 13.3. Conjuntos (Set y MutableSet)
+### 14.3. Conjuntos (Set y MutableSet)
 
 Colecciones que no permiten elementos duplicados.
 
@@ -1429,7 +1528,7 @@ val diferencia = a subtract b
 // [1, 2]
 ```
 
-### 13.4. Mapas (Map y MutableMap)
+### 14.4. Mapas (Map y MutableMap)
 
 Equivalentes a los diccionarios de Python. Almacenan parejas clave-valor con claves únicas.
 
@@ -1519,7 +1618,7 @@ for ((producto, precio) in productos.entries.sortedBy { it.value }) {
 }
 ```
 
-### 13.5. Arrays bidimensionales
+### 14.5. Estructuras bidimensionales
 
 ```kotlin
 val matriz = Array(3) { IntArray(4) }
@@ -1542,7 +1641,45 @@ for (fila in matriz) {
 }
 ```
 
-## 14. Operaciones funcionales sobre colecciones
+**Listas de listas**
+
+También se pueden representar matrices mediante listas, una estructura familiar en Python:
+
+```kotlin
+val matriz = List(3) { MutableList(4) { 0 } }
+matriz[1][2] = 10
+```
+
+El resultado representa la misma matriz 3 × 4 del esquema anterior. La lista exterior es de solo lectura, pero las filas son mutables. Cada fila se crea de forma independiente.
+
+### 14.6. Conversión y copia de colecciones
+
+![Conversión entre arrays, listas y conjuntos](assets/conversion-colecciones.svg)
+
+```kotlin
+val numeros = listOf(1, 2, 2, 3)
+
+val lista = numeros.toMutableList() // [1, 2, 2, 3]
+val conjunto = numeros.toSet() // [1, 2, 3]
+val array = numeros.toTypedArray() // Array<Int>
+val otraLista = array.toList()
+```
+
+Al igual que en Python, asignar una colección a otra variable no crea una copia independiente:
+
+```kotlin
+val original = mutableListOf(1, 2, 3)
+val referencia = original
+val copia = original.toMutableList()
+
+referencia.add(4)
+println(original)  // [1, 2, 3, 4]
+println(copia)     // [1, 2, 3]
+```
+
+`toMutableList()` crea una nueva lista con los mismos elementos (copia superficial). Si los elementos fueran objetos mutables, seguirían compartiéndose sus referencias.
+
+## 15. Operaciones funcionales sobre colecciones
 
 Este es uno de los puntos fuertes de Kotlin respecto a la programación tradicional en Java.
 
@@ -1575,6 +1712,26 @@ val numeros = listOf(1, 2, 3, 4, 5, 6)
 | `reduce` | Acumular utilizando el primer elemento como valor inicial. |
 | `fold` | Acumular partiendo de un valor inicial explícito. |
 
+**Aplicar lambdas y referencias a funciones en colecciones**
+
+Las operaciones como `filter()` reciben una función que se aplica a cada elemento. En `filter`, el parámetro es un predicado: para una lista de enteros, una función de tipo `(Int) -> Boolean`. Estas tres llamadas son equivalentes:
+
+```kotlin
+fun esPar(numero: Int): Boolean {
+    return numero % 2 == 0
+}
+
+val numeros = listOf(1, 2, 3, 4, 5)
+
+val pares1 = numeros.filter { it % 2 == 0 }
+val pares2 = numeros.filter { numero -> numero % 2 == 0 }
+val pares3 = numeros.filter(::esPar)
+
+// Las tres listas contienen [2, 4].
+```
+
+En una lambda con varios enunciados, su última expresión produce el resultado (sin escribir `return`). Cuando solo tiene un parámetro podemos nombrarlo explícitamente o usar `it`. `filter()` devuelve la lista de elementos para los que el predicado resulta verdadero, sin modificar la colección de origen.
+
 Estas operaciones pueden encadenarse.
 
 ```kotlin
@@ -1588,7 +1745,7 @@ val resultado = numeros
 println(resultado) // 56
 ```
 
-## 15. Gestión de excepciones
+## 16. Gestión de excepciones
 
 ```kotlin
 try {
@@ -1631,7 +1788,7 @@ En la JVM, las aserciones pueden estar desactivadas, por lo que no deben utiliza
 
 A diferencia de Java, Kotlin no obliga a capturar o declarar las excepciones comprobadas (*checked exceptions*).
 
-## 16. Ejemplo completo de programación estructurada
+## 17. Ejemplo completo de programación estructurada
 
 Un pequeño programa de gestión de stock que integra buena parte de los conceptos anteriores, manteniendo la modularización mediante funciones y evitando `while (true)`.
 
@@ -1718,7 +1875,7 @@ fun main() {
 }
 ```
 
-## 17. Resumen de equivalencias entre Python y Kotlin
+## 18. Resumen de equivalencias entre Python y Kotlin
 
 | Concepto | Python | Kotlin |
 |---|---|---|
@@ -1756,3 +1913,5 @@ fun main() {
 - [Convenciones de código](https://kotlinlang.org/docs/coding-conventions.html), [cadenas](https://kotlinlang.org/docs/strings.html), [números y conversiones](https://kotlinlang.org/docs/numbers.html) y [propiedades y constantes](https://kotlinlang.org/docs/properties.html).
 - [Null Safety](https://kotlinlang.org/docs/null-safety.html), [entrada estándar](https://kotlinlang.org/docs/read-standard-input.html), [control de flujo](https://kotlinlang.org/docs/control-flow.html), [rangos](https://kotlinlang.org/docs/ranges.html) y [saltos y etiquetas](https://kotlinlang.org/docs/returns.html).
 - [Desestructuración](https://kotlinlang.org/docs/destructuring-declarations.html), [IndexedValue](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-indexed-value/), [funciones](https://kotlinlang.org/docs/functions.html), [colecciones](https://kotlinlang.org/docs/collections-overview.html), [excepciones](https://kotlinlang.org/docs/exceptions.html).
+
+- [Paquetes e importaciones](https://kotlinlang.org/docs/packages.html), [construcción de colecciones](https://kotlinlang.org/docs/constructing-collections.html), [funciones de orden superior](https://kotlinlang.org/docs/lambdas.html).
