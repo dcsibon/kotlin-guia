@@ -3,16 +3,16 @@ import subprocess,re,html,base64
 root=Path(__file__).resolve().parent
 body=subprocess.run(['pandoc','-f','gfm','-t','html5','--section-divs','--highlight-style=pygments','README.md'],cwd=root,check=True,capture_output=True,text=True).stdout
 sections=re.findall(r'<section id="([^"]+)"\s+class="level2">\s*<h2>(.*?)</h2>',body,re.S)
-assert len(sections)==18,sections
+assert len(sections)==20,sections
 # Keep historical chapter URLs: chapter 1 is new, previous chapters retain their IDs.
 links=[]
 for i,(old,title) in enumerate(sections,1):
- anchor='preparacion-entorno' if i==1 else f'capitulo-{i-1}'
+ anchor={1:'preparacion-entorno',19:'y-ahora',20:'reto'}.get(i,f'capitulo-{i-1}')
  body=body.replace(f'id="{old}"',f'id="{anchor}"',1)
  clean_title=re.sub(r"^\d+\.\s*","",title)
  links.append(f'<a href="#{anchor}"><span class="num">{i:02d}</span><span>{clean_title}</span></a>')
 # Preserve links to the old numbered subsections after renumbering.
-body=re.sub(r'(<section id="([^"]+)" class="level3">\s*)(<h3>(\d+)\.(\d+)\. .*?</h3>)',lambda m: m[1]+f'<span id="{int(m[4])-1}{m[5]}-'+re.sub(r'^\d+-','',m[2])+'" class="legacy-anchor" aria-hidden="true"></span>'+m[3],body,flags=re.S)
+body=re.sub(r'(<section id="([^"]+)" class="level3">\s*)(<h3>(\d+)\.(\d+)\. .*?</h3>)',lambda m: (m[1]+m[3]) if int(m[4])>=19 else m[1]+f'<span id="{int(m[4])-1}{m[5]}-'+re.sub(r'^\d+-','',m[2])+'" class="legacy-anchor" aria-hidden="true"></span>'+m[3],body,flags=re.S)
 body=body.replace('id="135-estructuras-bidimensionales" class="legacy-anchor"','id="135-arrays-bidimensionales" class="legacy-anchor"')
 # Source remains a standard Markdown link; the web version displays a prominent card.
 body,n=re.subn(r'<p><strong><a href="intellij-idea\.html">Abrir guía visual de IntelliJ\s+IDEA</a></strong></p>', '<a class="guide-card" href="intellij-idea.html"><span class="guide-title">Guía de IntelliJ IDEA</span><span class="guide-subtitle">Creación, configuración y apertura de proyectos Kotlin/JVM.</span><span class="guide-button">Abrir guía visual de IntelliJ IDEA</span></a>',body,count=1)
@@ -32,6 +32,12 @@ css=r"""
 @media(max-width:850px){.layout{grid-template-columns:1fr;gap:15px;padding:16px 12px 40px}.sidebar{position:static;max-height:none;padding:14px}.sidebar summary{cursor:pointer;padding:0 4px;display:flex;justify-content:space-between}.sidebar summary:after{content:"▾";font-size:16px;color:var(--accent)}.sidebar details[open] summary{margin-bottom:11px}.sidebar details:not([open]) summary:after{content:"▸"}.sidebar nav{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}.main>section.level1{padding:25px 20px}.topbar .actions{gap:12px}.brand{font-size:15px}.topbar a{font-size:12px}.main .level2{margin-top:32px;padding-top:25px}table{min-width:360px}.main pre{font-size:12.5px;padding:15px}.backtop{width:40px;height:40px}}@media(max-width:430px){.topbar{padding:10px 12px}.topbar .actions a:first-child{display:none}.main>section.level1{padding:23px 15px}.sidebar nav{grid-template-columns:1fr}.main h1{font-size:34px}}
 @media print{body{background:white;color:black;font-size:10pt}.topbar,.sidebar,.backtop,.copy,.footer,.skip{display:none!important}.layout{display:block;padding:0}.main{max-width:none}.main>section.level1{border:none;box-shadow:none;padding:0}.level2{break-before:page;border:0;padding:0}.main h2,.main h3{break-after:avoid}.codeblock,table,figure,blockquote{break-inside:avoid}.codehead{background:#eee;color:#222}pre{background:#f3f5f9;color:#111;white-space:pre-wrap;overflow-wrap:anywhere}pre code span{white-space:pre-wrap!important;color:#111!important}a{color:#222}table{min-width:0}.tablewrap{overflow:visible}.main img{max-height:420px;object-fit:contain}}
 """
+css += r"""
+
+.elias-card{display:grid;grid-template-columns:minmax(180px,0.83fr) minmax(0,1.3fr);gap:20px;align-items:center;background:linear-gradient(135deg,#f3f0ff,#eef5ff);border:1px solid #dcd7f2;border-radius:16px;padding:22px 24px;margin:12px 0 25px;overflow:hidden}.main .elias-img{width:100%;margin:auto;max-height:300px;object-fit:contain;filter:drop-shadow(0 5px 5px #25366213)}.speech{position:relative;background:white;border:1px solid #dcd4f3;border-radius:14px;padding:24px;box-shadow:0 6px 16px #2c23560a}.speech:before{content:"";position:absolute;left:-10px;top:50%;width:18px;height:18px;background:white;border-left:1px solid #dcd4f3;border-bottom:1px solid #dcd4f3;transform:rotate(45deg)}.speech .shout{font-size:clamp(23px,3vw,34px);line-height:1.18;color:#4f319b;font-weight:800;letter-spacing:-.03em}.speech p{margin:12px 0}.speech p:last-child{margin-bottom:0}.speech .sign{font-size:13px;color:var(--muted);font-weight:650}.intro-reto{font-size:17px}.diff{display:inline-block;padding:3px 8px;border-radius:5px;font-weight:650;font-size:12px;white-space:nowrap}.easy{background:#e2f5e9;color:#216644}.medium{background:#fff0d6;color:#81521a}.high{background:#fbe2e2;color:#8f3030}.prompt-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:20px 24px;margin:20px 0;background:#f6f3ff;border:1px solid #dcd1fa;border-radius:12px}.prompt-card h3{margin:0 0 7px!important;color:#352966}.prompt-card p{margin:0!important;font-size:14px;color:#596479}.btn{display:inline-block;padding:10px 15px;border:0;border-radius:8px;color:#fff;background:#5d43b5;text-decoration:none;font-weight:650;font-size:14px;cursor:pointer}.btn:hover{background:#49309b;color:white}.level-boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.level-box{background:#f7f8fb;border:1px solid #dce1ec;border-radius:10px;padding:14px}.level-box strong{color:#4b329d}.level-box p{font-size:14px;color:#596479;margin:7px 0 0}.prompt-tools{position:sticky;top:64px;background:#fff;padding:12px 0 10px;z-index:5;display:flex;align-items:center;gap:12px;border-bottom:1px solid #e8e4f4;margin-bottom:20px}.prompt-content{max-width:80ch}.prompt-content h2{margin-top:25px;font-size:23px;margin-bottom:8px}.prompt-page textarea{position:absolute;left:-9999px}.game-table th:nth-child(2){width:145px}.game-table td:first-child{font-weight:650}.game-table td{vertical-align:middle}
+@media(max-width:680px){.elias-card{grid-template-columns:1fr;gap:9px;padding:18px}.main .elias-img{max-height:230px}.speech:before{display:none}.speech{padding:18px}.prompt-card{grid-template-columns:1fr}.prompt-card .btn{width:fit-content}.level-boxes{grid-template-columns:1fr}.prompt-tools{top:62px}.game-table{min-width:0}.game-table td,.game-table th{padding:8px 7px;font-size:12px}.diff{font-size:11px}}
+
+"""
 js=r"""
 (()=>{const details=document.querySelector('#contents');if(matchMedia('(max-width:850px)').matches)details.open=false;
 const links=[...document.querySelectorAll('#chapter-nav a')];const search=document.querySelector('#chapter-search');const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();search.addEventListener('input',()=>{let q=norm(search.value.trim());let count=0;links.forEach(a=>{a.hidden=!norm(a.innerText).includes(q);if(!a.hidden)count++});document.querySelector('#no-match').hidden=!!count});
@@ -44,4 +50,25 @@ document.querySelectorAll('main pre').forEach(pre=>{let source=pre.parentElement
 out='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Guía de referencia de Kotlin para Programación, 1.º DAW y DAM: tipos, control de flujo, funciones, colecciones y ejemplos."><title>Kotlin · Guía de referencia</title><style>'+css+'</style></head><body id="inicio"><a class="skip" href="#contenido">Saltar al contenido</a><header class="topbar"><div class="brand"><span class="brandmark" aria-hidden="true"></span>Kotlin · Guía</div><div class="actions"><a href="https://play.kotlinlang.org/" target="_blank" rel="noopener">Kotlin Playground ↗</a><a href="https://kotlinlang.org/docs/home.html" target="_blank" rel="noopener">Documentación ↗</a></div></header><div class="layout"><aside class="sidebar"><details id="contents" open><summary>Índice</summary><input type="search" id="chapter-search" placeholder="Buscar apartado…" aria-label="Buscar apartado"><nav id="chapter-nav" aria-label="Capítulos">'+''.join(links)+'</nav><div id="no-match" class="no-match" hidden>Ningún apartado coincide.</div></details></aside><main id="contenido" class="main">'+body+'<footer class="footer">Programación · 1.º DAW y DAM</footer></main></div><a class="backtop" href="#inicio" aria-label="Volver arriba" title="Volver arriba">↑</a><script>'+js+'</script></body></html>'
 (root/'index.html').write_text(out,encoding='utf-8')
 (root/'.nojekyll').write_text('')
-print('18 secciones; ',len(out),'caracteres')
+print('20 secciones; ',len(out),'caracteres')
+
+# Build the independent student prompt from its Markdown source.
+prompt=(root/'prompt-tutor-kotlin.md').read_text(encoding='utf-8')
+prompt_body=subprocess.run(['pandoc','-f','gfm','-t','html5','prompt-tutor-kotlin.md'],cwd=root,check=True,capture_output=True,text=True).stdout
+prompt_title='Mi tutor de programación en Kotlin'
+assert prompt.startswith('# '+prompt_title+'\n')
+prompt_body=re.sub(r'^<h1>.*?</h1>\s*','',prompt_body,count=1,flags=re.S)
+prompt_css=css+r"""
+.layout.prompt-layout{display:block;max-width:1070px}.prompt-page .btn{font:inherit;font-weight:650;font-size:14px;cursor:pointer}.prompt-page .prompt-tools{flex-wrap:wrap;margin-top:8px;top:64px}.prompt-page .prompt-content{max-width:80ch}.prompt-page .prompt-intro{font-size:17px;color:var(--muted)}.prompt-page .return{display:inline-block;font-size:14px;margin-bottom:12px}.prompt-page .prompt-tools .btn:hover{color:white}.prompt-page #copy-status{font-size:13px;color:var(--muted)}@media(max-width:680px){.prompt-page .prompt-tools{top:58px}.prompt-page .prompt-tools .btn{font-size:13px}.topbar .actions a:first-child{display:inline}}
+"""
+prompt_js=r"""
+const promptText=document.getElementById("prompt-raw");
+document.getElementById("copy-prompt").addEventListener("click",async()=>{
+  let copied=false;
+  try { await navigator.clipboard.writeText(promptText.value); copied=true; }
+  catch(e) { try { promptText.select(); copied=document.execCommand("copy"); } catch(e) {} }
+  document.getElementById("copy-status").textContent=copied?"Prompt copiado":"No se pudo copiar. Descarga el archivo.";
+});
+"""
+prompt_out='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Prompt para aprender Kotlin con ayuda guiada y progresiva."><title>'+prompt_title+'</title><style>'+prompt_css+'</style></head><body id="inicio"><a class="skip" href="#contenido">Saltar al contenido</a><header class="topbar"><div class="brand"><span class="brandmark" aria-hidden="true"></span>Kotlin · Tutor</div><div class="actions"><a href="index.html#reto">Volver a la guía</a></div></header><div class="layout prompt-layout"><main class="main" id="contenido"><section class="level1 prompt-page"><a class="return" href="index.html#reto">← Volver al reto</a><h1>'+prompt_title+'</h1><p class="prompt-intro">Copia el prompt completo y pégalo en una nueva conversación con tu IA.</p><div class="prompt-tools"><button class="btn" type="button" id="copy-prompt">Copiar prompt</button><a class="btn" href="prompt-tutor-kotlin.md" download>Descargar Markdown</a><span role="status" id="copy-status" aria-live="polite"></span></div><div class="prompt-content">'+prompt_body+'</div><textarea id="prompt-raw" readonly aria-label="Prompt completo" tabindex="-1">'+html.escape(prompt)+'</textarea><a class="return" href="index.html#reto">← Volver al reto</a><footer class="footer">Programación · 1.º DAW y DAM</footer></section></main></div><script>'+prompt_js+'</script></body></html>'
+(root/'prompt-tutor-kotlin.html').write_text(prompt_out,encoding='utf-8')

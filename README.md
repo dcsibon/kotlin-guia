@@ -1921,3 +1921,41 @@ fun main() {
 - [Desestructuración](https://kotlinlang.org/docs/destructuring-declarations.html), [IndexedValue](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-indexed-value/), [funciones](https://kotlinlang.org/docs/functions.html), [colecciones](https://kotlinlang.org/docs/collections-overview.html), [excepciones](https://kotlinlang.org/docs/exceptions.html).
 
 - [Paquetes e importaciones](https://kotlinlang.org/docs/packages.html), [construcción de colecciones](https://kotlinlang.org/docs/constructing-collections.html), [funciones de orden superior](https://kotlinlang.org/docs/lambdas.html).
+
+## 19. Y ahora…
+
+<div class="elias-card"><img class="elias-img" src="assets/elias-kotlin.webp" alt="ElIAs, el tutor de programación, señala un portátil con el logotipo de Kotlin." loading="lazy">
+<div class="speech"><div class="shout">¡Ya sabes programar!</div><p>No necesitas aprender a programar de nuevo, sino adaptarte a cada lenguaje de programación.</p>
+<p><strong>¡Y OLVÍDATE DE PYTHON MIENTRAS PROGRAMAS EN KOTLIN!</strong></p><p><em>Tranquilo… Python no se va a poner celoso.</em> 😉</p><p class="sign">ElIAs · Tutor IA de Programación</p></div></div>
+
+## 20. Reto para aprender Kotlin básico
+
+<p class="intro-reto">El objetivo de este reto, <strong>voluntario pero muy recomendable</strong>, es poner en práctica los conocimientos de Kotlin antes de comenzar con la programación orientada a objetos (POO).</p>
+
+<p>Desarrolla un pequeño videojuego de consola durante las vacaciones de Navidad utilizando programación estructurada y funciones, sin crear clases propias. Empieza por una versión sencilla y funcional, y amplíala solo cuando funcione correctamente.</p>
+
+### 20.1. Elige tu reto
+
+<table class="game-table"><thead><tr><th>Juego</th><th>Dificultad</th><th>Descripción</th></tr></thead><tbody><tr><td>La carta más alta</td><td><span class="diff easy">Muy baja</span></td><td>Obtén una carta aleatoria y compárala con la del ordenador.</td></tr><tr><td>Piedra, papel o tijeras</td><td><span class="diff easy">Muy baja</span></td><td>Juega rondas contra el ordenador y determina quién gana.</td></tr><tr><td>Adivina el número</td><td><span class="diff easy">Muy baja</span></td><td>Encuentra un número secreto con pistas y un número de intentos.</td></tr><tr><td>Dados: el primero en llegar a 50</td><td><span class="diff easy">Baja</span></td><td>Acumula puntos lanzando dados y compite contra otro jugador o el ordenador.</td></tr><tr><td>El ahorcado</td><td><span class="diff easy">Baja-media</span></td><td>Descubre una palabra letra a letra antes de agotar los intentos.</td></tr><tr><td>Tres en raya</td><td><span class="diff medium">Media</span></td><td>Realiza movimientos en un tablero y comprueba si hay tres fichas en línea.</td></tr><tr><td>Mastermind</td><td><span class="diff medium">Media</span></td><td>Deduce una combinación secreta mediante pistas.</td></tr><tr><td>Blackjack (21)</td><td><span class="diff medium">Media</span></td><td>Acércate a 21 puntos sin pasarte, con reglas simplificadas.</td></tr><tr><td>Busca el tesoro</td><td><span class="diff medium">Media</span></td><td>Explora un tablero, recibe pistas y localiza un tesoro oculto.</td></tr><tr><td>Conecta 4</td><td><span class="diff medium">Media-alta</span></td><td>Coloca fichas en columnas y comprueba cuatro en línea.</td></tr><tr><td>Buscaminas</td><td><span class="diff high">Alta</span></td><td>Descubre casillas de un tablero evitando las minas.</td></tr></tbody></table>
+
+<p>También puedes proponer otro juego. Elige uno que te motive y que puedas desarrollar con los conocimientos que tienes.</p>
+
+### 20.2. Organiza el desarrollo
+
+<ul><li>Define las reglas y las funcionalidades imprescindibles de tu primera versión.</li><li>Divide el problema en funciones pequeñas y elige las estructuras de datos adecuadas.</li><li>Implementa una función cada vez, valida las entradas y comprueba su funcionamiento antes de integrarla.</li><li>Consulta esta guía y la documentación de Kotlin; utiliza el IDE para probar y depurar tu código.</li></ul>
+
+### 20.3. Mi tutor de programación en Kotlin
+
+<p>Intenta resolver el reto por ti mismo. Cuando necesites ayuda, utiliza el siguiente prompt para convertir a la IA en tu tutor de Kotlin. Te orientará según tus necesidades, con pistas, explicaciones y ejemplos, sin darte directamente la solución.</p>
+
+<div class="level-boxes">
+<div class="level-box"><strong>1. Orientación</strong><p>Preguntas, pistas breves y recordatorios de sintaxis.</p></div>
+<div class="level-box"><strong>2. Diseño guiado</strong><p>Reglas, estructuras de datos y organización en funciones.</p></div>
+<div class="level-box"><strong>3. Paso a paso</strong><p>Explicaciones detalladas y ejemplos análogos para que programes tú.</p></div>
+</div>
+
+<div class="prompt-card"><div><h3>Prompt · Mi tutor de programación en Kotlin</h3><p>Ábrelo, cópialo y pégalo en una conversación nueva con tu IA. Elige el juego y tu nivel de ayuda.</p></div><a class="btn" href="prompt-tutor-kotlin.html">Abrir prompt</a></div>
+
+<p>Solo si sigues atascado tras varios intentos, pídele la solución explicada de una función concreta. Debes poder comprenderla, probarla e integrarla en tu programa.</p>
+
+<blockquote><p><strong>Es preferible terminar un juego sencillo que comprendas completamente a desarrollar uno complejo cuyo código no sepas explicar.</strong></p></blockquote>
