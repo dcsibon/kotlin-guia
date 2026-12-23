@@ -4,6 +4,7 @@ Este documento recoge las novedades de **Kotlin - Repaso general del lenguaje** 
 
 ## 2026-12-23 – Documentación, mantenimiento y configuración del JDK
 
+- Integración de estadísticas de uso con GoatCounter en las tres páginas de la guía, con exclusión de previsualizaciones locales y nota de privacidad.
 - Generalización de los nombres utilizados en los ejemplos de código de la guía.
 - Aclaración de la diferencia entre SDK y JDK en la configuración de proyectos Kotlin/JVM en IntelliJ IDEA.
 - Unificación de las referencias a Classroom50 y ajuste de la redacción de la guía de IntelliJ IDEA como material de repaso y adaptación a Kotlin.

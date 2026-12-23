@@ -56,6 +56,12 @@ Abre [http://localhost:8000](http://localhost:8000) para revisar la web. Si tu s
 - Tras cambiar las fuentes Markdown o sus plantillas, ejecuta `python build.py`, revisa los HTML generados y registra los cambios en el changelog.
 - Los cambios incorporados a la rama `main` se publican mediante GitHub Pages.
 
+## Estadísticas de uso
+
+La guía integra [GoatCounter](https://www.goatcounter.com/) para obtener estadísticas de uso agregadas. `assets/analytics.js` limita la integración a las tres páginas del sitio publicado; no registra parámetros de las URL, referencias externas ni eventos, respeta las señales de privacidad del navegador y no se ejecuta en las pruebas locales. La página principal se contabiliza como una única ruta, tanto si se abre con `index.html` como sin él.
+
+El panel de estadísticas debe mantenerse privado y la recogida de páginas vistas individuales desactivada. No se publica ningún contador ni se incorporan credenciales o claves de API al repositorio. La configuración de recogida adicional se gestiona desde el panel del servicio. Consulta su [política de privacidad](https://www.goatcounter.com/help/privacy) y su [documentación para excluir las visitas propias](https://www.goatcounter.com/help/skip-dev).
+
 ## Referencias
 
 - [Documentación oficial de Kotlin](https://kotlinlang.org/docs/home.html).
