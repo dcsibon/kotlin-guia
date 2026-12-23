@@ -12,7 +12,7 @@ Los fragmentos son ejemplos independientes salvo cuando se indica que forman un 
 
 Para desarrollar nuestras primeras aplicaciones de consola en Kotlin utilizaremos **IntelliJ IDEA**, seleccionando Kotlin/JVM como entorno de desarrollo.
 
-La siguiente guía visual explica cómo crear, configurar, abrir y ejecutar proyectos, incluyendo la gestión de repositorios de GitHub Classroom.
+La siguiente guía visual explica cómo crear, configurar, abrir y ejecutar proyectos, incluyendo la gestión de repositorios de Classroom50 en GitHub.
 
 **[Abrir guía visual de IntelliJ IDEA](intellij-idea.html)**
 

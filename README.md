@@ -9,7 +9,7 @@ Guía didáctica de referencia para **Programación (1.º DAW/DAM)**, dirigida a
 | Recurso | Descripción |
 |---|---|
 | **[Guía web de Kotlin](https://dcsibon.github.io/kotlin-guia/)** | Apuntes de referencia, ejemplos, esquemas e índice navegable. |
-| [Guía visual de IntelliJ IDEA](https://dcsibon.github.io/kotlin-guia/intellij-idea.html) | Creación, configuración, apertura y ejecución de proyectos Kotlin/JVM; uso de GitHub Classroom. |
+| [Guía visual de IntelliJ IDEA](https://dcsibon.github.io/kotlin-guia/intellij-idea.html) | Creación, configuración, apertura y ejecución de proyectos Kotlin/JVM; uso de Classroom50. |
 | [Reto de Kotlin básico](https://dcsibon.github.io/kotlin-guia/#reto) | Propuestas de juegos de consola para practicar programación estructurada. |
 | [Mi tutor de programación en Kotlin](https://dcsibon.github.io/kotlin-guia/prompt-tutor-kotlin.html) | Prompt de ayuda progresiva y orientación para utilizarlo en el modo Chat de IntelliJ IDEA. |
 | [Apuntes completos en Markdown](guia-kotlin.md) | Fichero fuente de la guía web principal. |
