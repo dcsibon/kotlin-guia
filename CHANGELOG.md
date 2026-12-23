@@ -4,6 +4,7 @@ Este documento recoge las novedades de **Kotlin - Repaso general del lenguaje** 
 
 ## 2026-12-23 – Documentación, mantenimiento y configuración del JDK
 
+- Aclaración de la diferencia entre SDK y JDK en la configuración de proyectos Kotlin/JVM en IntelliJ IDEA.
 - Unificación de las referencias a Classroom50 y ajuste de la redacción de la guía de IntelliJ IDEA como material de repaso y adaptación a Kotlin.
 - Sustitución de seis capturas de IntelliJ IDEA por las variantes oficiales en modo oscuro; se conserva la captura de opciones avanzadas de Gradle de la documentación de Kotlin.
 - Recomendación de JDK 25 LTS (Eclipse Temurin) en la guía de IntelliJ IDEA, con instalación desde el IDE, instalador y gestores de paquetes de Windows, Linux y macOS.
