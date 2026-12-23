@@ -2,8 +2,9 @@
 
 Este documento recoge las novedades de **Kotlin - Repaso general del lenguaje** a partir del historial real de commits. Los cambios se agrupan por fecha, en orden cronológico inverso. No se asignan números de versión retrospectivos: el historial de Git conserva el detalle de cada modificación.
 
-## 2026-12-23 – Documentación y mantenimiento
+## 2026-12-23 – Documentación, mantenimiento y configuración del JDK
 
+- Recomendación de JDK 25 LTS (Eclipse Temurin) en la guía de IntelliJ IDEA, con instalación desde el IDE, instalador y gestores de paquetes de Windows, Linux y macOS.
 - Reorganización del README como página de presentación del repositorio, con acceso a los materiales, estructura de archivos e instrucciones de generación y publicación.
 - Separación de los apuntes completos en `guia-kotlin.md` y adaptación de `build.py` para utilizar ese fichero, sin modificar la web generada.
 - Incorporación de este historial de cambios.

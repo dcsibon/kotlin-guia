@@ -62,7 +62,7 @@
 <h1>IntelliJ IDEA: crear y abrir proyectos</h1>
 <img class="hero-banner" src="assets/cabecera-intellij-elias.webp" width="1800" height="600" alt="Ilustración de IntelliJ IDEA, un portátil y ElIAs sentado con una tableta">
 <p class="lead">Guía visual para empezar a programar en Kotlin en consola. Aprende a identificar las opciones del IDE, configurar el proyecto y volver a abrir tus prácticas sin duplicarlas.</p>
-<div class="note good"><strong>Configuración recomendada para las primeras prácticas:</strong> Kotlin, sistema de construcción IntelliJ, JDK acordado en el aula y código de ejemplo. Más adelante utilizaremos Gradle cuando necesitemos gestionar bibliotecas, ejecutar pruebas y automatizar la construcción.</div>
+<div class="note good"><strong>Configuración recomendada para las primeras prácticas:</strong> Kotlin, sistema de construcción IntelliJ, <strong>JDK 25 LTS (Eclipse Temurin)</strong> y código de ejemplo. Más adelante utilizaremos Gradle cuando necesitemos gestionar bibliotecas, ejecutar pruebas y automatizar la construcción.</div>
 <p><strong>Referencia de interfaz:</strong> IntelliJ IDEA 2026.3. Las capturas son de la documentación oficial de JetBrains o Kotlin; según la versión y el sistema operativo pueden cambiar el aspecto, los nombres y algunas opciones. Los esquemas y ejemplos de configuración corresponden a esta guía, no a ventanas interactivas del IDE.</p>
 
 <section id="bienvenida">
@@ -87,19 +87,28 @@
 <tr><td>Location</td><td>Carpeta donde se crea/guarda el proyecto. Por ejemplo, <code>C:\Projects\kotlin</code> como carpeta contenedora. El asistente suele crear una subcarpeta con el nombre del proyecto; revisa la ruta final mostrada antes de pulsar Create. No vuelvas a incluir ese nombre en Location si el IDE ya lo añade.</td></tr>
 <tr><td>Create Git repository</td><td>Inicializa Git localmente. Úsalo si estás creando una práctica nueva y quieres control de versiones; si ya tienes un repositorio de Classroom clonado, no necesitas inicializarlo otra vez.</td></tr>
 <tr><td>Build system</td><td><strong>IntelliJ:</strong> construcción nativa del IDE, suficiente para empezar. <strong>Gradle:</strong> gestión reproducible de dependencias, pruebas y construcción. <strong>Maven:</strong> otra alternativa, con configuración XML. El lenguaje sigue siendo Kotlin en los tres casos.</td></tr>
-<tr><td>JDK</td><td>Kit de desarrollo de Java para compilar y ejecutar en la JVM. Selecciona la versión acordada en clase. Si no está disponible, utiliza Add JDK from Disk o Download JDK (apartado siguiente).</td></tr>
+<tr><td>JDK</td><td>Kit de desarrollo de Java para compilar y ejecutar en la JVM. Selecciona <strong>JDK 25 LTS (Eclipse Temurin)</strong>. Si no está disponible, utiliza Add JDK from Disk o Download JDK (apartado siguiente).</td></tr>
 <tr><td>Add sample code</td><td>Genera un fichero inicial con <code>fun main()</code>. Recomendado para comprobar que la instalación funciona. Desactívalo si quieres comenzar con el fichero vacío o ya dispones de código.</td></tr>
 <tr><td>Generate code with onboarding tips</td><td>Si aparece, genera comentarios de ayuda en el ejemplo (no cambia Kotlin ni la configuración). Puedes desactivarlo para mantener limpio el código.</td></tr>
 <tr><td>Use compact project structure</td><td>Si aparece, permite una estructura de carpetas reducida. Para proyecto IntelliJ básico, puede simplificar el inicio; si el profesorado entrega una plantilla, respeta su estructura. Con Gradle preferiremos la distribución estándar de fuentes y pruebas.</td></tr>
 <tr><td>Advanced Settings</td><td>Opciones adicionales según el sistema de construcción, como identificadores, versiones o configuración de Gradle. No necesitas cambiarlas si no corresponden a tu proyecto.</td></tr>
 <tr><td>Create / Cancel</td><td>Create genera el proyecto con los valores elegidos; Cancel vuelve atrás sin crear ese proyecto. Comprueba nombre y ubicación antes de confirmar.</td></tr>
 </tbody></table></div>
-<h3>Seleccionar el JDK</h3>
+<h3 id="jdk">Seleccionar el JDK</h3>
+<div class="note good"><strong>JDK 25 LTS · Eclipse Temurin (Adoptium)</strong><p>Es la versión de soporte a largo plazo (LTS, <em>Long-Term Support</em>) más reciente. Recibirá actualizaciones durante varios años y es compatible con Kotlin/JVM en versiones actuales. Utilizaremos la misma versión en clase para evitar diferencias entre equipos. Si ya tienes instalado JDK 21, también puedes trabajar con él en los ejemplos básicos, pero para nuevos proyectos recomendamos JDK 25.</p><p><a href="https://adoptium.net/es/support">Calendario de soporte de Temurin</a>.</p></div>
 <div class="choices">
-<div class="choice good"><div><strong>JDK ya instalado y detectado</strong><p>Elige la versión del aula. Por ejemplo JDK 21 si es la versión acordada, no necesariamente la más reciente. El JDK es distinto de la versión de Kotlin y de la JVM que ejecuta el propio IDE.</p></div></div>
+<div class="choice good"><div><strong>JDK ya instalado y detectado</strong><p>Selecciona JDK 25. Si instalaste Eclipse Temurin 25 con WinGet al comienzo del curso, no necesitas instalarlo otra vez. El JDK es distinto de la versión de Kotlin y de la JVM que ejecuta el propio IDE.</p></div></div>
 <div class="choice"><div><strong>Add JDK from Disk…</strong><p>Si el JDK está instalado pero no aparece, selecciona su directorio raíz de instalación, no el ejecutable java ni la carpeta bin. El IDE registrará ese SDK.</p></div></div>
-<div class="choice"><div><strong>Download JDK…</strong><p>Si falta, el IDE permite elegir versión, distribución y ubicación. Utiliza la distribución autorizada o recomendada por el centro. Requiere conexión y puede tardar; no es necesario descargar de nuevo un JDK que ya tienes instalado.</p></div></div>
+<div class="choice"><div><strong>Download JDK…</strong><p>Si falta, puedes descargarlo desde el propio IDE (Windows, Linux o macOS). Selecciona <strong>Version: 25</strong> y <strong>Vendor: Eclipse Temurin (Adoptium)</strong>, y confirma la ubicación. Requiere conexión.</p></div></div>
 </div>
+<h3>Instalar JDK 25 en el sistema</h3>
+<p>Como alternativa a Download JDK, puedes instalar el JDK en tu equipo para utilizarlo también desde la terminal. Descarga el instalador o paquete de <a href="https://adoptium.net/es/temurin/releases/?version=25">Eclipse Temurin 25</a> para tu sistema y arquitectura (JDK, no JRE), o usa el gestor de paquetes:</p>
+<ul>
+<li><strong>Windows (WinGet):</strong> <code>winget install EclipseAdoptium.Temurin.25.JDK</code></li>
+<li><strong>Linux (Debian/Ubuntu):</strong> <code>sudo apt update</code> y <code>sudo apt install temurin-25-jdk</code>. En Fedora: <code>sudo dnf install temurin-25-jdk</code>. Para estos comandos, configura primero el <a href="https://adoptium.net/installation/linux/">repositorio oficial de Adoptium</a> de tu distribución, si todavía no lo tienes.</li>
+<li><strong>macOS (Homebrew):</strong> <code>brew install --cask temurin@25</code> (si tienes Homebrew instalado).</li>
+</ul>
+<p>Si lo instalas en el sistema, abre una terminal nueva y comprueba la versión con <code>java -version</code> y <code>javac -version</code>. Selecciona JDK 25 en IntelliJ IDEA; si tienes varias versiones instaladas, la que aparece en la terminal puede ser distinta de la seleccionada para el proyecto.</p>
 <p>Cuando termines, pulsa <strong>Create</strong> y espera a que el IDE complete su configuración inicial. El proyecto queda en la carpeta elegida.</p>
 </section>
 
@@ -146,7 +155,7 @@
 <tr><td>Gradle DSL</td><td>El lenguaje del fichero de configuración de Gradle. <strong>Kotlin DSL</strong> genera archivos <code>.gradle.kts</code>; Groovy DSL genera <code>.gradle</code>. Recomendamos Kotlin DSL por coherencia con el lenguaje del curso.</td></tr>
 <tr><td>Group / Artifact / Version</td><td>Si aparecen, introduce los identificadores descritos en el apartado 3. No son obligatorios como datos adicionales en todas las variantes del asistente; consulta el valor generado en el script y en <code>settings.gradle.kts</code>.</td></tr>
 <tr><td>Gradle distribution</td><td><strong>Wrapper:</strong> usa la versión de Gradle configurada en el proyecto. Local installation: usa una instalación existente en el equipo, lo cual exige acordar y mantener esa versión. Recomendamos Wrapper.</td></tr>
-<tr><td>Auto-select / Gradle version</td><td>Deja la selección compatible por defecto salvo que el profesorado fije una versión concreta. Puedes desactivar Auto-select para indicar una versión soportada. No elijas versiones al azar.</td></tr>
+<tr><td>Auto-select / Gradle version</td><td>Deja la selección compatible por defecto salvo que el profesorado fije una versión concreta. Para ejecutar Gradle con JDK 25 necesitas Gradle 9.1 o posterior y un plugin de Kotlin compatible. Consulta la <a href="https://docs.gradle.org/current/userguide/compatibility.html">tabla de compatibilidad de Gradle</a> si es necesario.</td></tr>
 <tr><td>Gradle location</td><td>Si seleccionas una instalación local, indica su directorio. Con Wrapper no es necesario disponer de una instalación global de Gradle.</td></tr>
 <tr><td>Use compact project structure</td><td>Para trabajar con librerías y pruebas, conserva o elige la estructura estándar de Gradle cuando el asistente lo permita: <code>src/main/kotlin</code> y <code>src/test/kotlin</code>.</td></tr>
 </tbody></table></div>
@@ -248,7 +257,7 @@ cd practica-alumno</code></pre>
 
 <section id="comprobacion">
 <h2>8. Comprobaciones antes de empezar</h2>
-<ul class="checklist"><li><input type="checkbox" id="c1"><label for="c1">He seleccionado el proyecto o repositorio de la práctica correcta.</label></li><li><input type="checkbox" id="c2"><label for="c2">Sé dónde está su carpeta raíz.</label></li><li><input type="checkbox" id="c3"><label for="c3">He elegido el JDK acordado en el aula.</label></li><li><input type="checkbox" id="c4"><label for="c4">El IDE ha terminado la sincronización o configuración inicial.</label></li><li><input type="checkbox" id="c5"><label for="c5">El programa contiene un <code>main()</code> y puedo ejecutarlo.</label></li><li><input type="checkbox" id="c6"><label for="c6">Si uso Classroom, trabajo en el repositorio clonado, no en otra copia.</label></li></ul>
+<ul class="checklist"><li><input type="checkbox" id="c1"><label for="c1">He seleccionado el proyecto o repositorio de la práctica correcta.</label></li><li><input type="checkbox" id="c2"><label for="c2">Sé dónde está su carpeta raíz.</label></li><li><input type="checkbox" id="c3"><label for="c3">He elegido JDK 25 LTS (o la versión indicada en la práctica).</label></li><li><input type="checkbox" id="c4"><label for="c4">El IDE ha terminado la sincronización o configuración inicial.</label></li><li><input type="checkbox" id="c5"><label for="c5">El programa contiene un <code>main()</code> y puedo ejecutarlo.</label></li><li><input type="checkbox" id="c6"><label for="c6">Si uso Classroom, trabajo en el repositorio clonado, no en otra copia.</label></li></ul>
 <h3>Problemas habituales</h3>
 <div class="tablewrap"><table><thead><tr><th>Problema</th><th>Qué revisar</th></tr></thead><tbody>
 <tr><td>No aparece Kotlin</td><td>Comprueba que estás creando un proyecto de lenguaje Kotlin. Si la opción no está disponible, revisa la instalación y la configuración del plugin de Kotlin en Settings → Plugins.</td></tr>
