@@ -320,7 +320,7 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb5-1"><a hr
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">precio</span><span class="op">:</span> <span class="kw">Double</span> <span class="op">=</span> <span class="fl">19.99</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">activo</span><span class="op">:</span> <span class="kw">Boolean</span> <span class="op">=</span> <span class="kw">true</span></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">letra</span><span class="op">:</span> <span class="kw">Char</span> <span class="op">=</span> <span class="ch">&#39;A&#39;</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">nombre</span><span class="op">:</span> <span class="kw">String</span> <span class="op">=</span> <span class="st">&quot;Diego&quot;</span></span></code></pre></div>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">nombre</span><span class="op">:</span> <span class="kw">String</span> <span class="op">=</span> <span class="st">&quot;Lucas&quot;</span></span></code></pre></div>
 </section>
 <section id="42-inferencia-de-tipos" class="level3">
 <span id="32-inferencia-de-tipos" class="legacy-anchor" aria-hidden="true"></span><h3>4.2. Inferencia de tipos</h3>
@@ -328,7 +328,7 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb5-1"><a hr
 <div class="sourceCode" id="cb6"><pre
 class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">edad</span> <span class="op">=</span> <span class="dv">25</span>          <span class="co">// Int</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">precio</span> <span class="op">=</span> <span class="fl">19.99</span>     <span class="co">// Double</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">nombre</span> <span class="op">=</span> <span class="st">&quot;Diego&quot;</span>   <span class="co">// String</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">nombre</span> <span class="op">=</span> <span class="st">&quot;Lucas&quot;</span>   <span class="co">// String</span></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">activo</span> <span class="op">=</span> <span class="kw">true</span>      <span class="co">// Boolean</span></span></code></pre></div>
 <p>A diferencia de Python, una vez determinado el tipo estático de una
 variable, no puede cambiarse.</p>
@@ -464,7 +464,7 @@ aunque todavía no devuelva el tipo de dato indicado en su cabecera.</p>
 <p>Las cadenas son inmutables y permiten interpolación mediante
 <code>$</code>.</p>
 <div class="sourceCode" id="cb14"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">nombre</span> <span class="op">=</span> <span class="st">&quot;Diego&quot;</span></span>
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">nombre</span> <span class="op">=</span> <span class="st">&quot;Lucas&quot;</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">edad</span> <span class="op">=</span> <span class="dv">25</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>println<span class="op">(</span><span class="st">&quot;Hola, </span><span class="ss">$nombre</span><span class="st">&quot;</span><span class="op">)</span></span>
@@ -686,7 +686,7 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb25-1"><a h
 tratamiento de los valores nulos.</p>
 <p>Por defecto, una variable no admite <code>null</code>.</p>
 <div class="sourceCode" id="cb26"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> <span class="va">nombre</span><span class="op">:</span> <span class="kw">String</span> <span class="op">=</span> <span class="st">&quot;Diego&quot;</span></span>
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> <span class="va">nombre</span><span class="op">:</span> <span class="kw">String</span> <span class="op">=</span> <span class="st">&quot;Lucas&quot;</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>nombre <span class="op">=</span> <span class="kw">null</span> <span class="co">// Error</span></span></code></pre></div>
 <p>Para permitirlo, se añade <code>?</code> al tipo.</p>
 <div class="sourceCode" id="cb27"><pre
@@ -726,7 +726,7 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb28-1"><a h
 <p>También permite la conversión inteligente de tipos (<em>smart
 cast</em>).</p>
 <div class="sourceCode" id="cb29"><pre
-class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">nombre</span><span class="op">:</span> <span class="kw">String</span><span class="op">?</span> <span class="op">=</span> <span class="st">&quot;Diego&quot;</span></span>
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> <span class="va">nombre</span><span class="op">:</span> <span class="kw">String</span><span class="op">?</span> <span class="op">=</span> <span class="st">&quot;Lucas&quot;</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>nombre <span class="op">!=</span> <span class="kw">null</span><span class="op">)</span> <span class="op">{</span></span>
 <span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span>nombre<span class="op">.</span>length<span class="op">)</span></span>
@@ -1621,8 +1621,8 @@ class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb85-1"><a h
 <span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a>    println<span class="op">(</span><span class="st">&quot;</span><span class="ss">$saludo</span><span class="st">, </span><span class="ss">$nombre</span><span class="st">&quot;</span><span class="op">)</span></span>
 <span id="cb85-3"><a href="#cb85-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
 <span id="cb85-4"><a href="#cb85-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb85-5"><a href="#cb85-5" aria-hidden="true" tabindex="-1"></a>saludar<span class="op">(</span><span class="st">&quot;Diego&quot;</span><span class="op">)</span></span>
-<span id="cb85-6"><a href="#cb85-6" aria-hidden="true" tabindex="-1"></a>saludar<span class="op">(</span><span class="st">&quot;Diego&quot;</span><span class="op">,</span> <span class="st">&quot;Buenos días&quot;</span><span class="op">)</span></span></code></pre></div>
+<span id="cb85-5"><a href="#cb85-5" aria-hidden="true" tabindex="-1"></a>saludar<span class="op">(</span><span class="st">&quot;Lucas&quot;</span><span class="op">)</span></span>
+<span id="cb85-6"><a href="#cb85-6" aria-hidden="true" tabindex="-1"></a>saludar<span class="op">(</span><span class="st">&quot;Lucas&quot;</span><span class="op">,</span> <span class="st">&quot;Buenos días&quot;</span><span class="op">)</span></span></code></pre></div>
 </section>
 <section id="135-argumentos-nombrados" class="level3">
 <span id="125-argumentos-nombrados" class="legacy-anchor" aria-hidden="true"></span><h3>13.5. Argumentos nombrados</h3>

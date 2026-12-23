@@ -145,7 +145,7 @@ val temperatura: Float = 23.5F
 val precio: Double = 19.99
 val activo: Boolean = true
 val letra: Char = 'A'
-val nombre: String = "Diego"
+val nombre: String = "Lucas"
 ```
 
 ### 4.2. Inferencia de tipos
@@ -155,7 +155,7 @@ Kotlin puede deducir el tipo a partir del valor asignado.
 ```kotlin
 val edad = 25          // Int
 val precio = 19.99     // Double
-val nombre = "Diego"   // String
+val nombre = "Lucas"   // String
 val activo = true      // Boolean
 ```
 
@@ -274,7 +274,7 @@ fun calcularTotal(precio: Double, cantidad: Int): Double {
 Las cadenas son inmutables y permiten interpolación mediante `$`.
 
 ```kotlin
-val nombre = "Diego"
+val nombre = "Lucas"
 val edad = 25
 
 println("Hola, $nombre")
@@ -445,7 +445,7 @@ Una de las características más importantes de Kotlin es el tratamiento de los 
 Por defecto, una variable no admite `null`.
 
 ```kotlin
-var nombre: String = "Diego"
+var nombre: String = "Lucas"
 nombre = null // Error
 ```
 
@@ -473,7 +473,7 @@ val nombreFinal = nombre ?: "Desconocido"
 También permite la conversión inteligente de tipos (*smart cast*).
 
 ```kotlin
-val nombre: String? = "Diego"
+val nombre: String? = "Lucas"
 
 if (nombre != null) {
     println(nombre.length)
@@ -1177,8 +1177,8 @@ fun saludar(nombre: String, saludo: String = "Hola") {
     println("$saludo, $nombre")
 }
 
-saludar("Diego")
-saludar("Diego", "Buenos días")
+saludar("Lucas")
+saludar("Lucas", "Buenos días")
 ```
 
 ### 13.5. Argumentos nombrados
